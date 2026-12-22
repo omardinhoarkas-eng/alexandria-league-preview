@@ -1,68 +1,1258 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دوري نجوم الإسكندرية للهواة — نسخة معاينة</title>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" />
+<title>دوري نجوم الإسكندرية للهواة — نسخة معاينة</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#07131f;color:#eef6f1}
-header{position:sticky;top:0;z-index:5;background:rgba(7,19,31,.94);backdrop-filter:blur(10px);padding:14px 16px 10px;border-bottom:1px solid #17344a}
-h1{font-size:20px;margin:0;text-align:center}.sub{text-align:center;color:#9fc3ae;font-size:13px;margin-top:4px}
-.badge{display:inline-block;background:#f5c542;color:#231a00;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
-nav{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-button{border:1px solid #24506e;background:#0d2438;color:#d9ecdf;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer;transition:.2s}
-button.on{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:700}
-main{max-width:760px;margin:0 auto;padding:16px 12px 90px}
-.sec{margin:22px 4px 10px;font-size:17px;color:#7ee2a3}
-.card{background:linear-gradient(160deg,#0d2438,#0a1c2c);border:1px solid #1b3d57;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:up .35s ease both}
-@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.league{text-align:center;color:#9fc3ae;font-size:13px;font-weight:700}
-.meta{text-align:center;color:#7d9db3;font-size:12px;margin-top:3px}
-.status{text-align:center;margin:10px 0 2px}.status span{background:#123a26;color:#7ee2a3;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700}
-.status.next span{background:#2a2a12;color:#f5c542}
-.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center;margin-top:6px}
-.team{font-size:17px;font-weight:800}.nums{font-size:30px;font-weight:900;letter-spacing:2px;direction:ltr}
-.scorers{margin-top:10px;border-top:1px dashed #1b3d57;padding-top:8px;font-size:13px;color:#c7dcd0;line-height:1.9}
-.scorers b{color:#fff}.fb{color:#6db3f2;text-decoration:none;font-size:13px}
-table{width:100%;border-collapse:collapse;background:#0d2438;border-radius:16px;overflow:hidden;font-size:14px}
-th,td{padding:9px 6px;text-align:center;border-bottom:1px solid #17344a}th{color:#7ee2a3;background:#0a1c2c}
-td.t{text-align:right;font-weight:700}.pos{color:#f5c542;font-weight:900}
-.legend{color:#7d9db3;font-size:12px;margin:8px 4px;line-height:1.8}
-.banner{margin:34px 0 10px;background:linear-gradient(135deg,#16a34a,#0e7a38);border-radius:20px;padding:22px;text-align:center}
-.banner h2{margin:0 0 6px}.banner p{margin:0;color:#dcf5e3}
-footer{text-align:center;color:#5f7f93;font-size:12px;padding:18px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<header><h1>⚽ دوري نجوم الإسكندرية للهواة</h1><div class="sub">الكورة للجميع &nbsp;<span class="badge">نسخة معاينة</span></div>
-<nav id="nav"></nav></header>
-<main id="app"></main>
-<footer>نسخة معاينة للعرض فقط — البيانات من صفحة الدوري على فيسبوك، وقابلة للتعديل في النسخة الكاملة.</footer>
+  /* Alexandria Amateur Stars League — read-only guest preview.
+     Design parity with the approved app: navy + pitch green, Cairo type,
+     shield crests, pentagon soccer ball. Cairo (400–900) loaded from
+     Google Fonts exactly as in the approved app; data embedded below. */
+  :root{
+    color-scheme:dark;
+    --bg:#081426; --surface:#0f2242; --surface2:#13294e;
+    --text:#f2f6fc; --dim:#93a7c4; --border:#1d3560;
+    --accent:#22c55e; --on-accent:#04150a; --gold:#eab308; --danger:#f87171;
+    --header-dim:#a9bedd; --sheet:#0f2242; --nav-bg:rgba(15,34,66,.95);
+    --shadow:0 1px 2px rgba(0,0,0,.25);
+  }
+  :root[data-theme="light"]{
+    color-scheme:light;
+    --bg:#eef3fa; --surface:#ffffff; --surface2:#e6eef9;
+    --text:#0b1e3a; --dim:#54698a; --border:#cfddf0;
+    --accent:#16a34a; --on-accent:#ffffff; --gold:#b45309; --danger:#dc2626;
+    --sheet:#ffffff; --nav-bg:rgba(255,255,255,.95);
+    --shadow:0 1px 3px rgba(11,30,58,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Cairo",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    transition:background-color .25s ease,color .25s ease}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:2.5rem}
+  a{color:inherit}
+  h1,h2,h3,p,ol,ul,dl,dd,dt{margin:0}
+  ol,ul{padding:0;list-style:none}
+  .pressable{transition:transform .15s ease,background-color .2s ease,border-color .2s ease,opacity .2s ease,color .2s ease}
+  .pressable:active{transform:scale(.97)}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes sheetIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes softPulse{0%,100%{opacity:1}50%{opacity:.45}}
+  @keyframes spinBall{to{transform:rotate(360deg)}}
+  @keyframes starPop{0%{transform:scale(1) rotate(0)}45%{transform:scale(1.35) rotate(18deg)}100%{transform:scale(1) rotate(0)}}
+  .view-in{animation:viewIn .22s ease-out both}
+  .card-in{animation:cardIn .25s ease-out both}
+  .sheet-in{animation:sheetIn .25s cubic-bezier(.2,.9,.25,1) both}
+  .fade-in{animation:fadeIn .18s ease-out both}
+  .pending-pulse{animation:softPulse 1.6s ease-in-out infinite}
+  .star-pop svg{animation:starPop .32s ease-out}
+  @media (prefers-reduced-motion:reduce){
+    .view-in,.card-in,.sheet-in,.fade-in,.pending-pulse,.star-pop svg{animation:none}
+    .pressable{transition:none} html{scroll-behavior:auto}
+  }
+  main{max-width:48rem;margin:0 auto;padding:0 1rem 10rem}
+  .dim{color:var(--dim)} .accent{color:var(--accent)} .gold{color:var(--gold)}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+  /* ---------- header ---------- */
+  .hero{position:relative;margin:0 -1rem;padding:2rem 1rem 1.25rem;overflow:hidden;color:#f2f6fc;
+    background:linear-gradient(160deg,#0b2a52 0%,#081426 55%,#052e16 130%)}
+  .hero .arc{position:absolute;bottom:-6rem;inset-inline-start:50%;width:130%;height:14rem;
+    border:2px solid rgba(255,255,255,.1);border-radius:100%;pointer-events:none}
+  [dir="rtl"] .hero .arc{transform:translateX(50%)}
+  [dir="ltr"] .hero .arc{transform:translateX(-50%)}
+  .hero .glow{position:absolute;top:-4rem;inset-inline-end:0;width:10rem;height:10rem;border-radius:999px;
+    background:rgba(34,197,94,.2);filter:blur(48px);pointer-events:none}
+  .hero-inner{position:relative}
+  .hero-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+  .season-pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.05);border-radius:999px;padding:.25rem .75rem;font-size:.875rem;
+    font-weight:700;color:#a7f3c9}
+  .lang-btn{display:inline-flex;align-items:center;gap:.375rem;border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.05);border-radius:999px;padding:.375rem .75rem;font-size:.875rem;font-weight:900;color:#f2f6fc}
+  .hero h1{margin-top:1rem;font-size:1.875rem;line-height:1.25;font-weight:900}
+  .hero .sub{margin-top:.125rem;font-weight:700;color:var(--header-dim)}
+  /* ---------- generic controls ---------- */
+  .seg{display:grid;gap:.25rem;border:1px solid var(--border);background:var(--surface);
+    border-radius:1rem;padding:.25rem}
+  .seg button{position:relative;border-radius:.75rem;padding:.625rem .5rem;font-weight:900;color:var(--dim)}
+  .seg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+  .seg-3{grid-template-columns:repeat(3,1fr)} .seg-2{grid-template-columns:repeat(2,1fr)}
+  .seg-4{grid-template-columns:repeat(4,1fr)} .seg-5{grid-template-columns:repeat(5,1fr)}
+  .seg-5 button{font-size:.875rem;padding-inline:.25rem}
+  .seg-4 button{font-size:.875rem;padding-inline:.25rem;display:flex;align-items:center;justify-content:center;gap:.25rem}
+  .icon-btn{flex-shrink:0;border:1px solid var(--border);background:var(--surface);border-radius:.75rem;padding:.625rem;display:flex}
+  .day-row{margin-top:.75rem;display:flex;align-items:center;gap:.375rem}
+  .day-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:.375rem}
+  .day-grid button{border-radius:.75rem;padding:.625rem .25rem;font-size:.875rem;font-weight:900;
+    border:1px solid var(--border);background:var(--surface);color:var(--dim)}
+  .day-grid button[aria-checked="true"]{background:var(--surface2);color:var(--accent);
+    border-color:transparent;box-shadow:0 0 0 1px rgba(34,197,94,.5)}
+  .date-row{margin-top:.5rem;display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+  .date-pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.5rem .875rem;
+    font-size:.875rem;font-weight:900;border:1px solid var(--border);background:var(--surface);color:var(--dim)}
+  .date-pill.has{background:rgba(16,185,129,.15);color:#6ee7b7;border-color:transparent;
+    box-shadow:0 0 14px rgba(34,197,94,.35),inset 0 0 0 1px rgba(52,211,153,.5)}
+  :root[data-theme="light"] .date-pill.has{color:#047857}
+  .dot{width:.375rem;height:.375rem;border-radius:999px;background:#34d399;box-shadow:0 0 8px rgba(52,211,153,.95)}
+  .today-btn{border-radius:999px;background:rgba(34,197,94,.15);padding:.5rem .75rem;font-size:.875rem;font-weight:900;color:var(--accent)}
+  .chips{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.5rem}
+  .chips button{display:inline-flex;align-items:center;gap:.375rem;border-radius:999px;padding:.5rem .875rem;
+    font-size:.875rem;font-weight:900;border:1px solid var(--border);background:var(--surface);color:var(--dim)}
+  .chips button[aria-checked="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .chips button.live-chip[aria-checked="true"]{background:#ef4444;color:#fff}
+  .live-dot{width:.5rem;height:.5rem;border-radius:999px;background:#ef4444}
+  .chips button.live-chip[aria-checked="true"] .live-dot{background:#fff}
+  /* ---------- competition section + match card ---------- */
+  .comp-section{margin-top:1.25rem;overflow:hidden;border:1px solid var(--border);border-radius:1rem;
+    background:color-mix(in srgb,var(--surface) 60%,transparent)}
+  .comp-head{display:flex;align-items:center;gap:.25rem;background:var(--surface);padding:.5rem .75rem}
+  .comp-head-main{display:flex;min-width:0;flex:1;align-items:center;gap:.625rem;padding:.25rem 0;text-align:start}
+  .comp-badge{display:flex;flex-shrink:0;align-items:center;justify-content:center;border-radius:999px}
+  .comp-name{display:block;font-weight:900;line-height:1.35}
+  .comp-venue{display:flex;align-items:center;gap:.25rem;font-size:.75rem;font-weight:700;color:var(--dim);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .star-btn{flex-shrink:0;border-radius:999px;padding:.625rem;color:var(--dim);display:flex}
+  .star-btn.followed{color:var(--gold)}
+  .comp-body{padding:.75rem;display:flex;flex-direction:column;gap:.75rem}
+  .empty-line{padding:1.25rem 0;text-align:center;font-weight:700;color:var(--dim)}
+  .match-card{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:1rem;
+    background:var(--surface);box-shadow:var(--shadow);text-align:center;width:100%;padding:0;display:block}
+  .match-inner{padding:.875rem 1rem}
+  .match-comp{display:block;text-align:center;font-size:.875rem;font-weight:900;line-height:1.4;color:var(--accent)}
+  .match-meta{margin:.25rem 0 .625rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+    gap:.25rem .625rem;text-align:center;font-size:.75rem;font-weight:900;color:var(--dim)}
+  .match-meta .venue{display:inline-flex;align-items:center;gap:.125rem}
+  .match-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:.5rem}
+  .match-team{display:flex;min-width:0;flex-direction:column;align-items:center;gap:.375rem;text-align:center}
+  .match-team .tname{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900;line-height:1.25}
+  .crest{display:flex;flex-shrink:0;align-items:center;justify-content:center;font-weight:900;color:#fff;
+    clip-path:polygon(50% 0%,100% 12%,100% 62%,50% 100%,0% 62%,0% 12%);
+    text-shadow:0 1px 3px rgba(0,0,0,.55);filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+  .scorers{display:flex;width:100%;flex-direction:column;align-items:center;gap:.125rem}
+  .scorer{display:inline-flex;max-width:100%;align-items:flex-start;justify-content:center;gap:.25rem;
+    border-radius:.5rem;padding:.25rem .375rem;font-size:.75rem;font-weight:700;line-height:1.4;color:var(--dim);
+    text-decoration:underline dotted rgba(34,197,94,.6);text-underline-offset:2px;min-height:2rem}
+  .scorer svg{margin-top:.125rem;flex-shrink:0;color:var(--accent)}
+  .match-center{display:flex;min-width:4rem;flex-direction:column;align-items:center;gap:.25rem;padding-top:.125rem;text-align:center}
+  .status-pill{border-radius:999px;padding:.25rem .75rem;font-size:.875rem;font-weight:900;background:var(--surface2);color:var(--dim)}
+  .status-pill.upcoming{background:rgba(34,197,94,.15);color:var(--accent)}
+  .status-pill.live{background:rgba(239,68,68,.15);color:#f87171;display:inline-flex;align-items:center;gap:.375rem}
+  .score{font-size:1.875rem;font-weight:900;line-height:1.2}
+  .vs{font-size:1.125rem;font-weight:900;color:var(--dim)}
+  /* ---------- register CTA ---------- */
+  .register-cta{position:relative;margin-top:1.5rem;display:block;width:100%;overflow:hidden;border-radius:1.5rem;
+    padding:1.25rem;text-align:start;color:#fff;box-shadow:0 12px 36px rgba(34,197,94,.35);
+    background:linear-gradient(135deg,#16a34a 0%,#15803d 45%,#052e16 115%)}
+  .register-cta .ring{position:absolute;bottom:-4rem;inset-inline-end:0;width:10rem;height:10rem;
+    border:2px solid rgba(255,255,255,.15);border-radius:999px;pointer-events:none}
+  .register-cta .blob{position:absolute;top:-2.5rem;inset-inline-start:2.5rem;width:6rem;height:6rem;
+    border-radius:999px;background:rgba(255,255,255,.1);filter:blur(24px);pointer-events:none}
+  .register-cta .row{position:relative;display:flex;align-items:center;gap:1rem}
+  .register-cta .ball-box{display:flex;width:4rem;height:4rem;flex-shrink:0;align-items:center;justify-content:center;
+    border-radius:1rem;background:rgba(255,255,255,.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+  .register-cta .big{display:block;font-size:1.5rem;font-weight:900;line-height:1.2}
+  .register-cta .pitch{margin-top:.25rem;display:block;font-weight:900;line-height:1.4;color:#ecfdf5}
+  .register-cta .pitch-sub{margin-top:.125rem;display:block;font-size:.875rem;font-weight:700;line-height:1.4;color:rgba(209,250,229,.85)}
+  /* ---------- page titles / switcher ---------- */
+  .page{padding-top:1.5rem}
+  .page-title{display:flex;align-items:flex-start;gap:.5rem;font-size:1.5rem;font-weight:900;line-height:1.4}
+  .page-title svg{margin-top:.25rem;flex-shrink:0;color:var(--accent)}
+  .page-title.big{font-size:1.875rem}
+  .switcher{position:sticky;top:0;z-index:20;margin:0 -1rem;background:color-mix(in srgb,var(--bg) 95%,transparent);
+    padding:.5rem 1rem;backdrop-filter:blur(8px)}
+  .switcher-label{margin-bottom:.375rem;display:flex;align-items:center;gap:.375rem;font-size:.875rem;font-weight:900;color:var(--dim)}
+  .switcher-label svg{color:var(--gold)}
+  .switcher-row{display:flex;gap:.5rem;padding-bottom:.25rem}
+  .switcher-row button{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:1rem;
+    border:2px solid var(--border);background:var(--surface);padding:.625rem .75rem;text-align:start;box-shadow:var(--shadow)}
+  .switcher-row button[aria-checked="true"]{border-color:transparent;box-shadow:inset 0 0 0 4px rgba(255,255,255,.25)}
+  .switcher-row .opt{display:flex;align-items:flex-start;gap:.5rem}
+  .switcher-row .cdot{margin-top:.25rem;width:.875rem;height:.875rem;flex-shrink:0;border-radius:999px;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+  .switcher-row .oname{display:block;font-size:.875rem;font-weight:900;line-height:1.3}
+  .switcher-row .oseason{margin-top:.125rem;display:block;font-size:.75rem;font-weight:700;color:var(--dim)}
+  .switcher-row button[aria-checked="true"] .oseason{color:inherit;opacity:.8}
+  /* ---------- standings ---------- */
+  .table{overflow:hidden;border:1px solid var(--border);border-radius:1rem;background:var(--surface)}
+  .tgrid{display:grid;grid-template-columns:2.45rem minmax(0,1fr) repeat(4,1.25rem) 2.45rem 1.6rem 1.7rem;
+    align-items:center;gap:.125rem;padding:.5rem .5rem;text-align:center}
+  .thead{background:var(--surface2);font-size:.75rem;font-weight:900;color:var(--dim)}
+  .thead .team-col{text-align:start}
+  .trow{width:100%;font-size:13px;font-weight:700;padding-top:.625rem;padding-bottom:.625rem}
+  .trow.alt{background:color-mix(in srgb,var(--surface2) 50%,transparent)}
+  .trow .pos{display:flex;align-items:center;justify-content:center;gap:.125rem}
+  .trow .pos .num{font-weight:900;color:var(--dim)} .trow .pos .num.first{color:var(--gold)}
+  .move{font-size:11px;font-weight:900;color:var(--dim)} .move.up{color:#34d399} .move.down{color:#f87171}
+  :root[data-theme="light"] .move.up{color:#059669} :root[data-theme="light"] .move.down{color:#dc2626}
+  .trow .team-cell{display:flex;min-width:0;align-items:center;gap:.375rem;text-align:start}
+  .trow .team-cell .tname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:900}
+  .trow .gfga{font-weight:900} .trow .pts{font-size:1rem;font-weight:900;color:var(--accent)}
+  .legend{margin-top:.5rem;text-align:center;font-size:.75rem;font-weight:700;line-height:1.7;color:var(--dim)}
+  /* ---------- leaders / stats ---------- */
+  .leader-list{display:flex;flex-direction:column;gap:.5rem}
+  .leader{display:flex;width:100%;align-items:center;gap:.75rem;border-radius:.75rem;background:var(--surface2);
+    padding:.625rem .75rem;text-align:start}
+  .leader .rank{width:1.5rem;text-align:center;font-weight:900;color:var(--dim)}
+  .leader .rank.first{color:var(--gold)}
+  .avatar{display:flex;flex-shrink:0;align-items:center;justify-content:center;border-radius:999px;
+    background:rgba(34,197,94,.15);font-weight:900;color:var(--accent);box-shadow:inset 0 0 0 2px rgba(34,197,94,.25)}
+  .leader .who{min-width:0;flex:1}
+  .leader .pname{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900}
+  .leader .tname{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.875rem;font-weight:600;color:var(--dim)}
+  .leader .count{font-size:1.25rem;font-weight:900;color:var(--accent)}
+  .susp-badge{border-radius:999px;background:rgba(239,68,68,.15);padding:.125rem .5rem;font-size:.75rem;font-weight:900;color:#fca5a5}
+  :root[data-theme="light"] .susp-badge{color:#b91c1c}
+  .card-rect{display:inline-block;width:.75rem;height:1rem;border-radius:2px}
+  .card-rect.yellow{background:#facc15} .card-rect.red{background:#ef4444}
+  .card-rect.sm{width:.625rem;height:.875rem}
+  /* ---------- cards / lists ---------- */
+  .panel{border:1px solid var(--border);border-radius:1rem;background:var(--surface);padding:1.25rem;box-shadow:var(--shadow)}
+  .empty-box{margin-top:1.25rem;border:1px dashed var(--border);border-radius:1rem;background:var(--surface);
+    padding:3rem 1rem;text-align:center}
+  .empty-box svg{margin:0 auto;color:var(--dim)}
+  .empty-box .t1{margin-top:.75rem;font-size:1.125rem;font-weight:900}
+  .empty-box .t2{margin-top:.25rem;font-weight:700;color:var(--dim)}
+  .list-card{display:flex;width:100%;align-items:center;gap:.25rem;border:1px solid var(--border);
+    border-radius:1rem;background:var(--surface);padding:1rem;padding-inline-end:.5rem;box-shadow:var(--shadow)}
+  .list-card-main{display:flex;min-width:0;flex:1;align-items:center;gap:.75rem;text-align:start;padding:0}
+  .comp-tile{display:flex;width:3.5rem;height:3.5rem;flex-shrink:0;align-items:center;justify-content:center;border-radius:1rem}
+  .chev{flex-shrink:0;color:var(--dim)} [dir="ltr"] .chev{transform:rotate(180deg)}
+  .section-title{margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;font-size:1.25rem;font-weight:900}
+  .section-title svg{color:var(--accent)}
+  .back-btn{display:inline-flex;align-items:center;gap:.25rem;font-weight:900;color:var(--accent);padding:.25rem 0}
+  /* ---------- featured ---------- */
+  .featured-row{display:flex;gap:.75rem;overflow-x:auto;padding-bottom:.5rem;scroll-snap-type:x mandatory;
+    scrollbar-width:none} .featured-row::-webkit-scrollbar{display:none}
+  .featured-card{width:11rem;flex-shrink:0;scroll-snap-align:start;border:1px solid var(--border);
+    border-radius:1rem;background:var(--surface);padding:.875rem;text-align:start;box-shadow:var(--shadow)}
+  .featured-badge{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;padding:.125rem .5rem;
+    font-size:.75rem;font-weight:900;background:rgba(234,179,8,.15);color:var(--gold)}
+  .featured-who{margin-top:.75rem;display:flex;align-items:center;gap:.625rem}
+  .featured-detail{margin-top:.5rem;display:block;font-weight:900;color:var(--accent)}
+  /* ---------- rules ---------- */
+  .rules-list{margin-top:.75rem;display:flex;flex-direction:column;gap:.5rem}
+  .rules-list .line{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;
+    border-radius:.75rem;background:var(--surface2);padding:.625rem .75rem}
+  .rules-list dt{font-weight:700;color:var(--dim)} .rules-list dd{text-align:end;font-weight:900}
+  /* ---------- team page ---------- */
+  .team-head{margin-top:.75rem;display:flex;align-items:flex-start;gap:1rem;border:1px solid var(--border);
+    border-radius:1.5rem;background:var(--surface);padding:1.25rem}
+  .comp-chip{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;background:rgba(34,197,94,.15);
+    padding:.125rem .5rem;font-size:.75rem;font-weight:900;color:var(--accent)}
+  .form-dots{margin-top:.5rem;display:flex;align-items:center;gap:.375rem;font-size:.875rem;font-weight:900}
+  .form-dot{display:flex;width:1.5rem;height:1.5rem;align-items:center;justify-content:center;border-radius:999px;
+    font-size:.75rem;font-weight:900;color:#fff}
+  .stat-grid{margin-top:1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;text-align:center}
+  .stat-cell{border:1px solid var(--border);border-radius:1rem;background:var(--surface);padding:.75rem .25rem}
+  .stat-cell .n{font-size:1.25rem;font-weight:900;color:var(--accent)}
+  .stat-cell .l{font-size:.75rem;font-weight:900;color:var(--dim)}
+  .squad-row{display:flex;align-items:center;gap:.5rem;border-radius:.75rem;background:var(--surface);
+    padding:.625rem .75rem;box-shadow:inset 0 0 0 1px var(--border);width:100%;text-align:start}
+  .mini-stats{margin-top:.125rem;display:flex;flex-wrap:wrap;align-items:center;gap:.125rem .75rem;
+    font-size:.75rem;font-weight:900;color:var(--dim)}
+  .mini-stats span{display:inline-flex;align-items:center;gap:.25rem}
+  /* ---------- bottom nav ---------- */
+  .bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:30;border-top:1px solid var(--border);
+    background:var(--nav-bg);backdrop-filter:blur(8px);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .bottom-nav .inner{max-width:48rem;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+  .bottom-nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:.125rem;
+    padding:.625rem 0;font-size:.75rem;font-weight:900;color:var(--dim);transition:color .2s ease}
+  .bottom-nav button[aria-current="page"]{color:var(--accent)}
+  .bottom-nav button[aria-current="page"]::before{content:"";position:absolute;top:0;inset-inline:2rem;
+    height:.125rem;border-radius:999px;background:var(--accent)}
+  /* ---------- sheets ---------- */
+  .overlay{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+  @media (min-width:640px){.overlay{align-items:center}}
+  .sheet{max-height:92dvh;width:100%;max-width:32rem;overflow-y:auto;border-radius:1.5rem 1.5rem 0 0;
+    background:var(--sheet);padding:1.25rem;
+    padding-bottom:calc(1.25rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  @media (min-width:640px){.sheet{border-radius:1.5rem}}
+  .sheet-head{margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+  .sheet-head h2{font-size:1.25rem;font-weight:900}
+  .close-btn{border-radius:999px;background:var(--surface2);padding:.5rem;display:flex;flex-shrink:0}
+  .fb-btn{display:inline-flex;align-items:center;gap:.375rem;border-radius:999px;background:#1877f2;color:#fff;
+    padding:.375rem .75rem;font-size:.875rem;font-weight:900;text-decoration:none;min-height:2.25rem}
+  .event-row{display:flex;align-items:center;gap:.75rem;border-radius:.75rem;background:var(--surface2);padding:.625rem .75rem}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem}
+  .cal-grid .wd{padding:.25rem 0;text-align:center;font-size:.75rem;font-weight:900;color:var(--dim)}
+  .cal-day{position:relative;display:flex;aspect-ratio:1;flex-direction:column;align-items:center;justify-content:center;
+    border-radius:.75rem;font-size:.875rem;font-weight:900;color:var(--dim);opacity:.6;min-height:2.5rem}
+  .cal-day.has{background:rgba(16,185,129,.15);color:#6ee7b7;opacity:1;
+    box-shadow:0 0 14px rgba(34,197,94,.35),inset 0 0 0 1px rgba(52,211,153,.5)}
+  :root[data-theme="light"] .cal-day.has{color:#047857}
+  .cal-day.selected{background:var(--accent);color:var(--on-accent);opacity:1;box-shadow:0 0 18px rgba(34,197,94,.55)}
+  .cal-day.today:not(.selected){box-shadow:inset 0 0 0 2px var(--gold)}
+  .cal-day .dot{margin-top:.125rem}
+  .cal-day.selected .dot{background:var(--on-accent);box-shadow:none}
+  .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:.75rem;
+    background:var(--accent);padding:.75rem 1.25rem;font-weight:900;color:var(--on-accent)}
+  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:.75rem;
+    border:1px solid var(--border);background:var(--surface2);padding:.625rem 1rem;font-weight:700}
+  .preview-badge{display:inline-flex;align-items:center;gap:.375rem;border-radius:999px;
+    background:rgba(234,179,8,.15);border:1px solid rgba(234,179,8,.5);padding:.25rem .75rem;
+    font-size:.8125rem;font-weight:900;color:var(--gold)}
+  .oauth-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .oauth-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;border:1px solid var(--border);
+    border-radius:.75rem;background:var(--surface2);padding:.5rem .75rem;font-size:.875rem;font-weight:900;opacity:.45}
+  .oauth-btn .g{display:flex;width:1.25rem;height:1.25rem;align-items:center;justify-content:center;
+    border-radius:999px;background:#fff;font-size:.75rem;font-weight:900;color:#4285f4}
+  .oauth-btn .f{display:flex;width:1.25rem;height:1.25rem;align-items:center;justify-content:center;
+    border-radius:999px;background:#1877f2;font-size:.75rem;font-weight:900;color:#fff}
+  .stack{display:flex;flex-direction:column;gap:.75rem}
+  .mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}
+  .mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}
+</style>
+</head>
+<body>
+<div id="app"></div>
 <script>
-const DATA=[{"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-01", "home": "اتحاد العوائد", "away": "بلو ستار", "home_score": 3, "away_score": 1, "scorers": [{"team": "اتحاد العوائد", "player": "أحمد محمد", "minute": 14}, {"team": "اتحاد العوائد", "player": "خميس", "minute": 43}, {"team": "اتحاد العوائد", "player": "خميس", "minute": 77}, {"team": "بلو ستار", "player": "هدف عكسي", "minute": 50, "own_goal": true}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02GWMKcqB95NBDs37PD6ofbFhXJ6eLeNsczdHtDi2fDv8hMZwrMFzcDkWeXcJt9Dpdl&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-02", "home": "النصر", "away": "ريد كينج", "home_score": 3, "away_score": 0, "scorers": [{"team": "النصر", "player": "مصطفى عبده", "minute": 18}, {"team": "النصر", "player": "محمد علي", "minute": 20}, {"team": "النصر", "player": "عبد النبي", "minute": 52}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0C9rnuxQZoA7jDFreRQAwYux425f9UmQSpRfbkfXz7DKFPQXq3nbuXS6pAsMULQral&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-03", "home": "يونايتد", "away": "الأرسنال", "home_score": 2, "away_score": 0, "scorers": [{"team": "يونايتد", "player": "علاء", "minute": 36}, {"team": "يونايتد", "player": "رأفت", "minute": 70}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1509676308019515/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-07", "home": "الورديان", "away": "برشلونة", "home_score": 2, "away_score": 2, "scorers": [{"team": "الورديان", "player": "بازوكا", "minute": 5}, {"team": "برشلونة", "player": "محمد جابر", "minute": 8}, {"team": "الورديان", "player": "بازوكا", "minute": 58}, {"team": "برشلونة", "player": "هشام", "minute": 58, "penalty": true}], "cards": [{"team": "الورديان", "player": "عربي الورديان (كما قُرئ)", "type": "yellow"}, {"team": "برشلونة", "player": "أبو حبيبة (كما قُرئ)", "type": "yellow"}], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02PSTy9hb2CvjR75CJhK8KiAgDeehhLJtbC6AKPLua6nHMcifR1ergSEYX18ERnEdDl&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-08", "home": "الأرسنال", "away": "فرنسا", "home_score": 2, "away_score": 0, "scorers": [{"team": "الأرسنال", "player": "بودة", "minute": 8}, {"team": "الأرسنال", "player": "علي", "minute": 72}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02UvbUhJmcPUxkFewKiqbCzKon71nAo3T2MzmsRhASdow7V59fhP78761zfzkskyg2l&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-08", "home": "وادي دجلة", "away": "جيم أوفر", "home_score": 3, "away_score": 3, "scorers": [{"team": "وادي دجلة", "player": "يوسف", "minute": 2}, {"team": "وادي دجلة", "player": "محمد علي", "minute": 24}, {"team": "جيم أوفر", "player": "مروان", "minute": 27}, {"team": "وادي دجلة", "player": "أسامة", "minute": 34}, {"team": "جيم أوفر", "player": "الباجوري", "minute": 53}, {"team": "جيم أوفر", "player": "فادي", "minute": 78}], "cards": [{"team": "وادي دجلة", "player": "الكومي", "type": "yellow"}, {"team": "جيم أوفر", "player": "فادي", "type": "yellow"}, {"team": "جيم أوفر", "player": "شيكو", "type": "yellow"}, {"team": "وادي دجلة", "player": "الميحة (كما قُرئ)", "type": "red", "note": "second yellow"}, {"team": "جيم أوفر", "player": "أشرف نيجيريا", "type": "red"}], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0277HbXCQnJMpSjdk9b4CoQWiHaNAGpD7ko2Ypg4JvYhWtScU1qKxLDssNLDMHjSp1l&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-09", "home": "الفقي", "away": "سبورتنج لشبونة", "home_score": 6, "away_score": 1, "scorers": [{"player": "أحمد صافي", "team": "الفقي", "goals": 3}, {"player": "أبو الجنين", "team": "الفقي", "goals": 1}, {"player": "محمد حسني", "team": "الفقي", "goals": 1}, {"player": "باهي", "team": "الفقي", "goals": 1}, {"player": "بدر", "team": "سبورتنج لشبونة", "goals": 1}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1630809771584956/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-12", "home": "إنتر ميامي", "away": "الترسانة", "home_score": 1, "away_score": 4, "scorers": [{"team": "إنتر ميامي", "player": "سايكو"}, {"team": "الترسانة", "player": "أحمد عباس"}, {"team": "الترسانة", "player": "كريم عيسى"}, {"team": "الترسانة", "player": "مارسيلو"}, {"team": "الترسانة", "player": "هنري"}], "cards": [{"team": "الترسانة", "player": "هنري", "type": "yellow"}], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0SA4S423g9ucXWLyno6p2kvyg6fiHpeJmQHoK4w9qwqteZXkWCZ3fFkG2MarfDGPCl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-12", "home": "أليكس ستورم", "away": "فلسطين", "home_score": 3, "away_score": 2, "scorers": [{"team": "أليكس ستورم", "player": "عاشور"}, {"team": "أليكس ستورم", "player": "سليمان"}, {"team": "أليكس ستورم", "player": "عبده حسام"}, {"team": "فلسطين", "player": "إسلام مصطى (كما قُرئ)"}, {"team": "فلسطين", "player": "خالد"}], "cards": [{"team": "أليكس ستورم", "player": "خالد", "type": "yellow"}, {"team": "أليكس ستورم", "player": "سليمان", "type": "yellow"}, {"team": "أليكس ستورم", "player": "زياد", "type": "yellow"}], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0JZWKpTSq7KeZWwxxb6kXSDwBfEsDmTthvYqR1RFMdHoPCbFd945K3yo5q6Cx2jpBl&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-16", "home": "الرائد", "away": "ريدز يونايتد", "home_score": 4, "away_score": 4, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/2653678178466735/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-16", "home": "مان يونايتد", "away": "بلو ستار", "home_score": 5, "away_score": 1, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/2277957966485192/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-16", "home": "جرين ميلان", "away": "ريد كينج", "home_score": 4, "away_score": 3, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1130070853402811/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-16", "home": "الفقي", "away": "شباب النيل / فيكتوريا", "home_score": 6, "away_score": 2, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1781213453643414/"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-18", "home": "زوم", "away": "لشبونة", "home_score": 0, "away_score": 1, "scorers": [{"team": "لشبونة", "player": "عمرو"}], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0Tm12JNSguptR17zM5RQYyaudAEJ7y2HxEAF47GxvaKmKt9LxHm7adoDYfXZuCPStl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-18", "home": "فلسطين", "away": "مدريد", "home_score": 1, "away_score": 5, "scorers": [{"team": "فلسطين", "player": "إسلام جمعة"}, {"team": "مدريد", "player": "أحمد عصام"}, {"team": "مدريد", "player": "بلال جمعة"}, {"team": "مدريد", "player": "أحمد أيمن", "goals": 2}, {"team": "مدريد", "player": "محمد العلوي (كما قُرئ)"}], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid08PZDxHqzwGSLDsdoNsC2yeWrreuG24xat9i1vvHm6r9Bm8Bt9ovi3Cq7kP4GQCtdl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-18", "home": "المفتش", "away": "أليكس ستورم", "home_score": 4, "away_score": 3, "scorers": [{"team": "المفتش", "player": "لاظا (كما قُرئ)"}, {"team": "المفتش", "player": "بلوظة (كما قُرئ)"}, {"team": "المفتش", "player": "عبد الوهاب"}, {"team": "المفتش", "player": "السكري (كما قُرئ)"}, {"team": "أليكس ستورم", "player": "العجوز"}, {"team": "أليكس ستورم", "player": "عاشور"}, {"team": "أليكس ستورم", "player": "عبده"}], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid033s871JhSt1mzkYewMy9ZpH7Jme5RC1C4Zejqw3ZwZLFXLnqN4DHcG65Mjp34kPGSl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-18", "home": "الشباب", "away": "السويسي", "home_score": 1, "away_score": 3, "scorers": [{"team": "الشباب", "player": "أحمد السيد"}, {"team": "السويسي", "player": "محمد رجب", "goals": 2}, {"team": "السويسي", "player": "السويسي (كما ورد)"}], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0NDbWhvFxir6aSZgK1zwEVEZeyDwoMpJrWykXiqe9UsH42r67Zf2B8n4PHZcKAFuvl&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-19", "home": "الترسانة", "away": "نابولي", "home_score": 11, "away_score": 2, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1067334706384135/"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-19", "home": "أنشيلوتي", "away": "كاسل", "home_score": 2, "away_score": 1, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02FDsyZ2AAEgR8bSj6qejUZoY2mC5Ng88rJsKt256xFeQr4kqn4XbvAg1YPiiZt2Xgl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-19", "home": "باريس", "away": "مان سيتي", "home_score": 3, "away_score": 0, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid021N6PYcx1GzGf9ngfSe1uG5iGqEGS7jCQtzF5zAQXwkyEYQG8b2qssWRuCxDbBhGbl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-20", "home": "BMC", "away": "الفراعنة", "home_score": 5, "away_score": 3, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02U9VrZNJJQKXwY5sQc52rnYB7B9Pw3S9P2p7BqE4KSN64qwj1en3AUicMm2qmS8Axl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-20", "home": "زوم", "away": "الجانرز", "home_score": 2, "away_score": 3, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1644827700132739/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-21", "home": "إنتر ميامي", "away": "AC Milan", "home_score": 8, "away_score": 1, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1218790314152509/"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-21", "home": "المحترفين", "away": "بحري", "home_score": 0, "away_score": 3, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/4587446098160321/"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-23", "home": "بحري", "away": "BMC", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": null}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-23", "home": "مدريد", "away": "أليكس ستورم", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": null}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-24", "home": "الترسانة", "away": "الفقي", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": null, "source_url": null}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-24", "home": "النصر", "away": "اتحاد العوائد", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": null, "source_url": null}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-25", "home": "الجانرز", "away": "لشبونة", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": null}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-25", "home": "إنتر ميامي", "away": "مان يونايتد", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": null, "source_url": null}];
-const comps=[...new Set(DATA.map(m=>m.competition))];
-let tab='matches',comp=comps[0];
-const $=s=>document.querySelector(s);
-function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function grouped(m){const g={};(m.scorers||[]).forEach(s=>{const k=s.team+'|'+s.player;(g[k]=g[k]||{team:s.team,player:s.player,mins:[]});if(s.minute)g[k].mins.push(s.minute)});return Object.values(g)}
-function card(m){const done=m.home_score!=null;const sc=grouped(m).map(s=>`<div>⚽ <b>${esc(s.player)}</b> (${esc(s.team)})${s.mins.length?' — '+s.mins.join('، '):''}</div>`).join('');
-return `<article class="card"><div class="league">${esc(m.competition)}</div><div class="meta">${esc(m.date)}${m.venue?' · '+esc(m.venue):''}</div>
-<div class="status ${done?'':'next'}"><span>${done?'انتهى':'الجاية'}</span></div>
-<div class="score"><div class="team">${esc(m.home)}</div><div class="nums">${done?m.home_score+' - '+m.away_score:'ضد'}</div><div class="team">${esc(m.away)}</div></div>
-${sc?`<div class="scorers">${sc}</div>`:''}${m.source_url?`<div style="margin-top:8px"><a class="fb" href="${esc(m.source_url)}" target="_blank" rel="noopener">بوست الماتش على فيسبوك ↗</a></div>`:''}</article>`}
-function standings(c){const t={};DATA.filter(m=>m.competition===c&&m.home_score!=null).forEach(m=>{[m.home,m.away].forEach(x=>t[x]=t[x]||{name:x,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
-const h=t[m.home],a=t[m.away];h.p++;a.p++;h.gf+=m.home_score;h.ga+=m.away_score;a.gf+=m.away_score;a.ga+=m.home_score;
-if(m.home_score>m.away_score){h.w++;a.l++;h.pts+=3}else if(m.home_score<m.away_score){a.w++;h.l++;a.pts+=3}else{h.d++;a.d++;h.pts++;a.pts++}});
-return Object.values(t).sort((x,y)=>y.pts-x.pts||(y.gf-y.ga)-(x.gf-x.ga)||y.gf-x.gf)}
-function stats(c){const g={},y={},r={};DATA.filter(m=>m.competition===c).forEach(m=>{(m.scorers||[]).forEach(s=>{if(s.own_goal)return;const k=s.player+'|'+s.team;g[k]=(g[k]||0)+1});
-(m.cards||[]).forEach(s=>{const k=s.player+'|'+s.team;if(s.type==='yellow')y[k]=(y[k]||0)+1;if(s.type==='red')r[k]=(r[k]||0)+1})});
-const list=o=>Object.entries(o).map(([k,v])=>{const[p,t]=k.split('|');return{p,t,v}}).sort((a,b)=>b.v-a.v).slice(0,15);
-return{goals:list(g),yellow:list(y),red:list(r)}}
-function render(){const nav=[['matches','الماتشات'],['standings','جدول الترتيب'],['stats','الإحصائيات']];
-$('#nav').innerHTML=nav.map(([k,v])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
-let h='';
-if(tab==='matches'){const sorted=[...DATA].sort((a,b)=>b.date.localeCompare(a.date));
-comps.forEach(c=>{h+=`<h2 class="sec">${esc(c)}</h2>`+sorted.filter(m=>m.competition===c).map(card).join('')});
-h+=`<div class="banner"><h2>سجّل فريقك</h2><p>التسجيل هيفتح في النسخة الكاملة من التطبيق — دي نسخة معاينة للعرض بس.</p></div>`}
-else{h+='<nav>'+comps.map(c=>`<button class="${comp===c?'on':''}" onclick="comp=${JSON.stringify(c)};render()">${esc(c)}</button>`).join('')+'</nav>';
-if(tab==='standings'){h+=`<h2 class="sec">جدول ترتيب ${esc(comp)}</h2><table><tr><th>#</th><th>الفريق</th><th>ل</th><th>ف</th><th>ت</th><th>ه</th><th>⚽</th><th>ف</th><th>ن</th></tr>`+
-standings(comp).map((t,i)=>`<tr><td class="pos">${i+1}</td><td class="t">${esc(t.name)}</td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td dir="ltr">${t.gf}:${t.ga}</td><td>${t.gf-t.ga>0?'+':''}${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join('')+'</table><div class="legend">ل لعب · ف فوز · ت تعادل · ه هزيمة · ⚽ له:عليه · ف الفارق · ن النقاط</div>'}
-else{const s=stats(comp);const block=(title,rows,icon)=>`<h2 class="sec">${title}</h2>`+(rows.length?`<table><tr><th>#</th><th>اللاعب</th><th>الفريق</th><th>${icon}</th></tr>`+rows.map((x,i)=>`<tr><td class="pos">${i+1}</td><td class="t">${esc(x.p)}</td><td>${esc(x.t)}</td><td><b>${x.v}</b></td></tr>`).join('')+'</table>':'<div class="legend">مفيش بيانات مسجلة لحد دلوقتي.</div>');
-h+=block('الأهداف',s.goals,'⚽')+block('الإنذارات',s.yellow,'🟨')+block('الطرد',s.red,'🟥')+'<div class="legend">الأسيستات لسه مش بتتسجل في بوستات الدوري.</div>'}}
-$('#app').innerHTML=h}
+"use strict";
+/* Embedded snapshot data (30 matches) — exported from the league app. */
+const MATCHES = [{"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-01", "home": "اتحاد العوائد", "away": "بلو ستار", "home_score": 3, "away_score": 1, "scorers": [{"team": "اتحاد العوائد", "player": "أحمد محمد", "minute": 14}, {"team": "اتحاد العوائد", "player": "خميس", "minute": 43}, {"team": "اتحاد العوائد", "player": "خميس", "minute": 77}, {"team": "بلو ستار", "player": "هدف عكسي", "minute": 50, "own_goal": true}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02GWMKcqB95NBDs37PD6ofbFhXJ6eLeNsczdHtDi2fDv8hMZwrMFzcDkWeXcJt9Dpdl&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-02", "home": "النصر", "away": "ريد كينج", "home_score": 3, "away_score": 0, "scorers": [{"team": "النصر", "player": "مصطفى عبده", "minute": 18}, {"team": "النصر", "player": "محمد علي", "minute": 20}, {"team": "النصر", "player": "عبد النبي", "minute": 52}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0C9rnuxQZoA7jDFreRQAwYux425f9UmQSpRfbkfXz7DKFPQXq3nbuXS6pAsMULQral&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-03", "home": "يونايتد", "away": "الأرسنال", "home_score": 2, "away_score": 0, "scorers": [{"team": "يونايتد", "player": "علاء", "minute": 36}, {"team": "يونايتد", "player": "رأفت", "minute": 70}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1509676308019515/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-07", "home": "الورديان", "away": "برشلونة", "home_score": 2, "away_score": 2, "scorers": [{"team": "الورديان", "player": "بازوكا", "minute": 5}, {"team": "برشلونة", "player": "محمد جابر", "minute": 8}, {"team": "الورديان", "player": "بازوكا", "minute": 58}, {"team": "برشلونة", "player": "هشام", "minute": 58, "penalty": true}], "cards": [{"team": "الورديان", "player": "عربي الورديان (كما قُرئ)", "type": "yellow"}, {"team": "برشلونة", "player": "أبو حبيبة (كما قُرئ)", "type": "yellow"}], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02PSTy9hb2CvjR75CJhK8KiAgDeehhLJtbC6AKPLua6nHMcifR1ergSEYX18ERnEdDl&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-08", "home": "الأرسنال", "away": "فرنسا", "home_score": 2, "away_score": 0, "scorers": [{"team": "الأرسنال", "player": "بودة", "minute": 8}, {"team": "الأرسنال", "player": "علي", "minute": 72}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02UvbUhJmcPUxkFewKiqbCzKon71nAo3T2MzmsRhASdow7V59fhP78761zfzkskyg2l&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-08", "home": "وادي دجلة", "away": "جيم أوفر", "home_score": 3, "away_score": 3, "scorers": [{"team": "وادي دجلة", "player": "يوسف", "minute": 2}, {"team": "وادي دجلة", "player": "محمد علي", "minute": 24}, {"team": "جيم أوفر", "player": "مروان", "minute": 27}, {"team": "وادي دجلة", "player": "أسامة", "minute": 34}, {"team": "جيم أوفر", "player": "الباجوري", "minute": 53}, {"team": "جيم أوفر", "player": "فادي", "minute": 78}], "cards": [{"team": "وادي دجلة", "player": "الكومي", "type": "yellow"}, {"team": "جيم أوفر", "player": "فادي", "type": "yellow"}, {"team": "جيم أوفر", "player": "شيكو", "type": "yellow"}, {"team": "وادي دجلة", "player": "الميحة (كما قُرئ)", "type": "red", "note": "second yellow"}, {"team": "جيم أوفر", "player": "أشرف نيجيريا", "type": "red"}], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0277HbXCQnJMpSjdk9b4CoQWiHaNAGpD7ko2Ypg4JvYhWtScU1qKxLDssNLDMHjSp1l&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-09", "home": "الفقي", "away": "سبورتنج لشبونة", "home_score": 6, "away_score": 1, "scorers": [{"player": "أحمد صافي", "team": "الفقي", "goals": 3}, {"player": "أبو الجنين", "team": "الفقي", "goals": 1}, {"player": "محمد حسني", "team": "الفقي", "goals": 1}, {"player": "باهي", "team": "الفقي", "goals": 1}, {"player": "بدر", "team": "سبورتنج لشبونة", "goals": 1}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1630809771584956/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-12", "home": "إنتر ميامي", "away": "الترسانة", "home_score": 1, "away_score": 4, "scorers": [{"team": "إنتر ميامي", "player": "سايكو"}, {"team": "الترسانة", "player": "أحمد عباس"}, {"team": "الترسانة", "player": "كريم عيسى"}, {"team": "الترسانة", "player": "مارسيلو"}, {"team": "الترسانة", "player": "هنري"}], "cards": [{"team": "الترسانة", "player": "هنري", "type": "yellow"}], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0SA4S423g9ucXWLyno6p2kvyg6fiHpeJmQHoK4w9qwqteZXkWCZ3fFkG2MarfDGPCl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-12", "home": "أليكس ستورم", "away": "فلسطين", "home_score": 3, "away_score": 2, "scorers": [{"team": "أليكس ستورم", "player": "عاشور"}, {"team": "أليكس ستورم", "player": "سليمان"}, {"team": "أليكس ستورم", "player": "عبده حسام"}, {"team": "فلسطين", "player": "إسلام مصطى (كما قُرئ)"}, {"team": "فلسطين", "player": "خالد"}], "cards": [{"team": "أليكس ستورم", "player": "خالد", "type": "yellow"}, {"team": "أليكس ستورم", "player": "سليمان", "type": "yellow"}, {"team": "أليكس ستورم", "player": "زياد", "type": "yellow"}], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0JZWKpTSq7KeZWwxxb6kXSDwBfEsDmTthvYqR1RFMdHoPCbFd945K3yo5q6Cx2jpBl&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-16", "home": "الرائد", "away": "ريدز يونايتد", "home_score": 4, "away_score": 4, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/2653678178466735/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-16", "home": "مان يونايتد", "away": "بلو ستار", "home_score": 5, "away_score": 1, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/2277957966485192/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-16", "home": "جرين ميلان", "away": "ريد كينج", "home_score": 4, "away_score": 3, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1130070853402811/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-16", "home": "الفقي", "away": "شباب النيل / فيكتوريا", "home_score": 6, "away_score": 2, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1781213453643414/"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-18", "home": "زوم", "away": "لشبونة", "home_score": 0, "away_score": 1, "scorers": [{"team": "لشبونة", "player": "عمرو"}], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0Tm12JNSguptR17zM5RQYyaudAEJ7y2HxEAF47GxvaKmKt9LxHm7adoDYfXZuCPStl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-18", "home": "فلسطين", "away": "مدريد", "home_score": 1, "away_score": 5, "scorers": [{"team": "فلسطين", "player": "إسلام جمعة"}, {"team": "مدريد", "player": "أحمد عصام"}, {"team": "مدريد", "player": "بلال جمعة"}, {"team": "مدريد", "player": "أحمد أيمن", "goals": 2}, {"team": "مدريد", "player": "محمد العلوي (كما قُرئ)"}], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid08PZDxHqzwGSLDsdoNsC2yeWrreuG24xat9i1vvHm6r9Bm8Bt9ovi3Cq7kP4GQCtdl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-18", "home": "المفتش", "away": "أليكس ستورم", "home_score": 4, "away_score": 3, "scorers": [{"team": "المفتش", "player": "لاظا (كما قُرئ)"}, {"team": "المفتش", "player": "بلوظة (كما قُرئ)"}, {"team": "المفتش", "player": "عبد الوهاب"}, {"team": "المفتش", "player": "السكري (كما قُرئ)"}, {"team": "أليكس ستورم", "player": "العجوز"}, {"team": "أليكس ستورم", "player": "عاشور"}, {"team": "أليكس ستورم", "player": "عبده"}], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid033s871JhSt1mzkYewMy9ZpH7Jme5RC1C4Zejqw3ZwZLFXLnqN4DHcG65Mjp34kPGSl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-18", "home": "الشباب", "away": "السويسي", "home_score": 1, "away_score": 3, "scorers": [{"team": "الشباب", "player": "أحمد السيد"}, {"team": "السويسي", "player": "محمد رجب", "goals": 2}, {"team": "السويسي", "player": "السويسي (كما ورد)"}], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0NDbWhvFxir6aSZgK1zwEVEZeyDwoMpJrWykXiqe9UsH42r67Zf2B8n4PHZcKAFuvl&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-19", "home": "الترسانة", "away": "نابولي", "home_score": 11, "away_score": 2, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1067334706384135/"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-19", "home": "أنشيلوتي", "away": "كاسل", "home_score": 2, "away_score": 1, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02FDsyZ2AAEgR8bSj6qejUZoY2mC5Ng88rJsKt256xFeQr4kqn4XbvAg1YPiiZt2Xgl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-19", "home": "باريس", "away": "مان سيتي", "home_score": 3, "away_score": 0, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid021N6PYcx1GzGf9ngfSe1uG5iGqEGS7jCQtzF5zAQXwkyEYQG8b2qssWRuCxDbBhGbl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-20", "home": "BMC", "away": "الفراعنة", "home_score": 5, "away_score": 3, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02U9VrZNJJQKXwY5sQc52rnYB7B9Pw3S9P2p7BqE4KSN64qwj1en3AUicMm2qmS8Axl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-20", "home": "زوم", "away": "الجانرز", "home_score": 2, "away_score": 3, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1644827700132739/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-21", "home": "إنتر ميامي", "away": "AC Milan", "home_score": 8, "away_score": 1, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1218790314152509/"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-21", "home": "المحترفين", "away": "بحري", "home_score": 0, "away_score": 3, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/4587446098160321/"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-23", "home": "بحري", "away": "BMC", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": null}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-23", "home": "مدريد", "away": "أليكس ستورم", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": null}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-24", "home": "الترسانة", "away": "الفقي", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": null, "source_url": null}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-24", "home": "النصر", "away": "اتحاد العوائد", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": null, "source_url": null}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-25", "home": "الجانرز", "away": "لشبونة", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": null}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-25", "home": "إنتر ميامي", "away": "مان يونايتد", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": null, "source_url": null}];
+
+/* ---------------- competitions & teams ---------------- */
+const COMPS = [
+  { id:"pro", nameAr:"دوري المحترفين (السن المفتوح)", nameEn:"Professionals League (Open Age)",
+    shortAr:"دوري المحترفين", seasonAr:"السن المفتوح", seasonEn:"Open age",
+    venueAr:"ملعب بشاير الخير", accent:"#22c55e", tiebreakers:["gd","gf","h2h","fairplay"],
+    extraTeams:[],
+    rulesAr:[["سن اللاعب","سن مفتوح"],["أقل عدد لعيبة في القائمة","7"],["أكبر عدد لعيبة في القائمة","25"],
+      ["تسجيل الفرق واللعيبة","مفتوح"],["اللاعب يقدر يلعب في أكتر من بطولة","أيوه"],
+      ["نقط الفوز","3"],["نقط التعادل","1"],
+      ["ترتيب كسر التعادل","فارق الأهداف ← الأهداف المسجلة ← المواجهات المباشرة ← اللعب النظيف"],
+      ["الإيقاف بعد كام إنذار","3"],["إيقاف الطرد كام ماتش","1 ماتشات"],
+      ["عدد لعيبة التشكيل الأساسي","11"],["قفل التشكيل قبل الماتش بكام دقيقة","30"],
+      ["أقصى عدد بدلاء","7"],["المجموعات مفعّلة","لأ"]],
+    rulesEn:[["Player age","Open age"],["Squad minimum","7"],["Squad maximum","25"],
+      ["Registration","Open"],["Player in multiple competitions","Yes"],
+      ["Points for a win","3"],["Points for a draw","1"],
+      ["Tiebreakers","Goal difference → Goals scored → Head-to-head → Fair play"],
+      ["Suspension after yellows","3"],["Red-card suspension","1 match"],
+      ["Starting lineup size","11"],["Lineup lock (minutes before kickoff)","30"],
+      ["Max substitutes","7"],["Groups enabled","No"]] },
+  { id:"alex", nameAr:"Alex Pro Liga — دوري النخبة (الموسم الثالث)", nameEn:"Alex Pro Liga — Elite League (Season 3)",
+    shortAr:"Alex Pro Liga", seasonAr:"دوري النخبة · الموسم الثالث", seasonEn:"Elite League · Season 3",
+    venueAr:"", accent:"#38bdf8", tiebreakers:["h2h","gd","gf","fairplay"],
+    extraTeams:["البيطاش","أتلتيكو كرموز","إيني"],
+    rulesAr:[["أقل سن للاعب","18 سنة"],["سن الناشئين (أقل من)","21 سنة"],
+      ["أقصى عدد ناشئين في القائمة","8"],["أقصى عدد ناشئين في التشكيل الأساسي","3"],
+      ["أقل عدد لعيبة في القائمة","10"],["أكبر عدد لعيبة في القائمة","30"],
+      ["تسجيل الفرق واللعيبة","مقفول"],["اللاعب يقدر يلعب في أكتر من بطولة","أيوه"],
+      ["نقط الفوز","3"],["نقط التعادل","1"],
+      ["ترتيب كسر التعادل","المواجهات المباشرة ← فارق الأهداف ← الأهداف المسجلة ← اللعب النظيف"],
+      ["الإيقاف بعد كام إنذار","3"],["إيقاف الطرد كام ماتش","2 ماتشات"],
+      ["عدد لعيبة التشكيل الأساسي","11"],["قفل التشكيل قبل الماتش بكام دقيقة","30"],
+      ["أقصى عدد بدلاء","9"],["المجموعات مفعّلة","أيوه"]],
+    rulesEn:[["Minimum player age","18"],["Underage threshold (under)","21"],
+      ["Max underage in squad","8"],["Max underage in starting lineup","3"],
+      ["Squad minimum","10"],["Squad maximum","30"],
+      ["Registration","Closed"],["Player in multiple competitions","Yes"],
+      ["Points for a win","3"],["Points for a draw","1"],
+      ["Tiebreakers","Head-to-head → Goal difference → Goals scored → Fair play"],
+      ["Suspension after yellows","3"],["Red-card suspension","2 matches"],
+      ["Starting lineup size","11"],["Lineup lock (minutes before kickoff)","30"],
+      ["Max substitutes","9"],["Groups enabled","Yes"]] },
+];
+const COMP_BY_DATA_NAME = {
+  "دوري المحترفين (السن المفتوح)":"pro",
+  "Alex Pro Liga - دوري النخبة (الموسم الثالث)":"alex",
+};
+const PALETTE = [
+  ["#7c3aed","#4c1d95"],["#ea580c","#9a3412"],["#0284c7","#0c4a6e"],["#dc2626","#7f1d1d"],
+  ["#059669","#064e3b"],["#d97706","#78350f"],["#db2777","#831843"],["#2563eb","#1e3a8a"],
+  ["#65a30d","#365314"],["#0891b2","#164e63"],["#9333ea","#581c87"],["#b91c1c","#450a0a"],
+  ["#0d9488","#134e4a"],["#c026d3","#701a75"],["#4f46e5","#312e81"],["#ca8a04","#713f12"],
+];
+function hashCode(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
+const TEAMS = {}; /* key: compId + "|" + name */
+function teamOf(compId,name){
+  const key=compId+"|"+name;
+  if(!TEAMS[key]){
+    const c=PALETTE[hashCode(key)%PALETTE.length];
+    TEAMS[key]={key,compId,name,primary:c[0],secondary:c[1]};
+  }
+  return TEAMS[key];
+}
+for(const m of MATCHES){
+  m.compId=COMP_BY_DATA_NAME[m.competition]||"pro";
+  m.finished=m.home_score!=null&&m.away_score!=null;
+  teamOf(m.compId,m.home); teamOf(m.compId,m.away);
+}
+for(const c of COMPS) for(const n of c.extraTeams) teamOf(c.id,n);
+const compById=id=>COMPS.find(c=>c.id===id);
+const teamsOf=compId=>Object.values(TEAMS).filter(t=>t.compId===compId)
+  .sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+const matchesOf=compId=>MATCHES.filter(m=>m.compId===compId);
+
+/* ---------------- i18n ---------------- */
+const DICT={
+ ar:{league:"دوري نجوم الإسكندرية للهواة",leagueSub:"Alexandria Amateur Stars League",season:"الموسم الأول",
+  matches:"الماتشات",standings:"جدول الترتيب",stats:"الإحصائيات",news:"الأخبار",account:"حسابي",
+  all:"الكل",favourites:"المفضلة",competitions:"البطولات",today:"النهاردة",yesterday:"امبارح",tomorrow:"بكره",
+  live:"لايف",finishedChip:"انتهت",upcomingChip:"الجاية",finished:"انتهى",liveWord:"مباشر",
+  scheduled:"لسه هيتلعب",vs:"ضد",noMatchesDay:"مفيش ماتشات في اليوم ده",noLive:"مفيش ماتشات لايف دلوقتي",
+  noFavourites:"لسه ما تابعتش حاجة — دوس النجمة عشان تتابع بطولة أو فريق",
+  chooseCompetition:"اختار البطولة",allCompetitions:"كل البطولات",grouped:"كل بطولة لوحدها",
+  pickDate:"اختار يوم",hasMatches:"فيه ماتشات",backToToday:"ارجع للنهاردة",
+  prevDay:"اليوم اللي قبله",nextDay:"اليوم اللي بعده",collapse:"اقفل",expand:"افتح",back:"رجوع",
+  follow:"تابع",unfollow:"شيل المتابعة",registerTeam:"سجّل فريقك",
+  registerPitch:"عندك فريق وعايز تشترك؟ ابعت بياناتك وهنكلمك",
+  registerPitchSub:"سيب اسم فريقك ورقمك، والإدارة هتتواصل معاك عشان تكمل الاشتراك.",
+  standingsOf:"جدول ترتيب",statsOf:"إحصائيات",newsOf:"أخبار",teamCol:"الفريق",
+  legend:"ل لعب · ف فوز · ت تعادل · ه هزيمة · ⚽ له:عليه · ف فارق الأهداف · ن نقاط",
+  movementLegend:"الأسهم مقارنة بترتيب الأسبوع اللي فات",
+  goalsTab:"الأهداف",assistsTab:"الأسيستات",yellowTab:"الإنذارات",redTab:"الطرد",
+  noStats:"لسه مفيش إحصائيات",noNews:"مفيش أخبار منشورة لحد دلوقتي",latestNews:"آخر الأخبار",
+  featuredPlayers:"اللاعبين المميزين",topScorer:"هدّاف البطولة",goalWord:"هدف",assistWord:"أسيست",
+  teams:"الفرق",teamsInCompetition:"فرق البطولة",rules:"قواعد البطولة",rulesVersion:"نسخة القواعد",
+  lineupRulesNote:"التشكيل بيتبعت من صفحة الماتش وبيتراجع من الإدارة قبل ما يظهر للجمهور.",
+  noMatches:"مفيش ماتشات لحد دلوقتي",noTeams:"مفيش فرق مسجلة لحد دلوقتي",noPlayers:"مفيش لعيبة مسجلة لحد دلوقتي",
+  matchDetails:"تفاصيل الماتش",lineup:"التشكيل",lineupNotAnnounced:"التشكيل لسه ما اتعلنش",
+  events:"أحداث الماتش",noEvents:"مفيش أحداث متسجلة لحد دلوقتي",fbPost:"بوست فيسبوك",
+  ownGoal:"هدف عكسي",penalty:"ضربة جزاء",playerProfile:"بيانات اللاعب",age:"السن",ageNotRecorded:"السن غير مسجل",
+  position:"المركز",notRecorded:"غير مسجل",shirt:"رقم التيشيرت",team:"الفريق",
+  goals:"الأهداف",assists:"الأسيستات",total:"الإجمالي",suspended:"موقوف",close:"اقفل",
+  positionWord:"المركز",points:"النقط",played:"لعب",won:"كسب",drawn:"تعادل",lost:"خسر",
+  goalsForAgainst:"له:عليه",goalDifference:"فارق الأهداف",formWord:"آخر النتائج",teamMatches:"ماتشات الفريق",
+  upcoming:"الماتشات الجاية",latestResults:"آخر النتائج",squad:"قائمة الفريق",playersWord:"لاعب",
+  welcome:"أهلاً بيك",guestNote:"إنت بتتصفح كزائر في نسخة المعاينة دي. دي نسخة للعرض بس، من غير تسجيل دخول ولا إدارة.",
+  previewBadge:"نسخة معاينة",previewNote:"دي نسخة معاينة للعرض بس، فطلب «سجّل فريقك» مش بيتبعت من هنا. كلّم إدارة الدوري على صفحة الفيسبوك عشان تسجّل فريقك.",
+  fbPage:"صفحة الدوري على فيسبوك",done:"تمام",
+  oauthPending:"تسجيل جوجل وفيسبوك لسه محتاج إعداد من مسؤول الدوري (بيانات تطبيق من جوجل وفيسبوك)، فمش شغال دلوقتي.",
+  google:"كمّل بجوجل",facebook:"كمّل بفيسبوك",language:"اللغة",appearance:"المظهر",
+  themeLight:"فاتح",themeDark:"غامق",themeSystem:"حسب الجهاز"},
+ en:{league:"Alexandria Amateur Stars League",leagueSub:"دوري نجوم الإسكندرية للهواة",season:"Season One",
+  matches:"Matches",standings:"Standings",stats:"Stats",news:"News",account:"My account",
+  all:"All",favourites:"Favourites",competitions:"Competitions",today:"Today",yesterday:"Yesterday",tomorrow:"Tomorrow",
+  live:"Live",finishedChip:"Finished",upcomingChip:"Upcoming",finished:"Finished",liveWord:"Live",
+  scheduled:"Scheduled",vs:"vs",noMatchesDay:"No matches on this day",noLive:"No live matches right now",
+  noFavourites:"Nothing followed yet — tap the star to follow a competition or a team",
+  chooseCompetition:"Choose competition",allCompetitions:"All competitions",grouped:"Each competition separately",
+  pickDate:"Pick a day",hasMatches:"Has matches",backToToday:"Back to today",
+  prevDay:"Previous day",nextDay:"Next day",collapse:"Collapse",expand:"Expand",back:"Back",
+  follow:"Follow",unfollow:"Unfollow",registerTeam:"Register your team",
+  registerPitch:"Got a team and want in? Send your details and we'll call you",
+  registerPitchSub:"Leave your team name and number, and the league admins will contact you to complete registration.",
+  standingsOf:"Standings —",statsOf:"Stats —",newsOf:"News —",teamCol:"Team",
+  legend:"P played · W won · D drawn · L lost · ⚽ GF:GA · GD goal difference · Pts points",
+  movementLegend:"Arrows compare with last week's positions",
+  goalsTab:"Goals",assistsTab:"Assists",yellowTab:"Yellows",redTab:"Reds",
+  noStats:"No stats yet",noNews:"No published news yet",latestNews:"Latest news",
+  featuredPlayers:"Featured players",topScorer:"Top scorer",goalWord:"goals",assistWord:"assists",
+  teams:"Teams",teamsInCompetition:"Competition teams",rules:"Competition rules",rulesVersion:"Rules version",
+  lineupRulesNote:"Lineups are submitted from the match page and reviewed by the admins before fans see them.",
+  noMatches:"No matches yet",noTeams:"No registered teams yet",noPlayers:"No registered players yet",
+  matchDetails:"Match details",lineup:"Lineup",lineupNotAnnounced:"Lineup not announced yet",
+  events:"Match events",noEvents:"No events recorded yet",fbPost:"Facebook post",
+  ownGoal:"Own goal",penalty:"Penalty",playerProfile:"Player profile",age:"Age",ageNotRecorded:"Age not recorded",
+  position:"Position",notRecorded:"Not recorded",shirt:"Shirt number",team:"Team",
+  goals:"Goals",assists:"Assists",total:"Total",suspended:"Suspended",close:"Close",
+  positionWord:"Position",points:"Points",played:"Played",won:"Won",drawn:"Drawn",lost:"Lost",
+  goalsForAgainst:"GF:GA",goalDifference:"Goal difference",formWord:"Recent form",teamMatches:"Team matches",
+  upcoming:"Upcoming matches",latestResults:"Latest results",squad:"Squad",playersWord:"players",
+  welcome:"Welcome",guestNote:"You are browsing as a guest in this preview. It is view-only, with no sign-in or admin.",
+  previewBadge:"Preview version",previewNote:"This is a view-only preview, so the Register your team request is not sent from here. Message the league admins on the Facebook page to register your team.",
+  fbPage:"League Facebook page",done:"Done",
+  oauthPending:"Google and Facebook sign-in still needs setup by the league admin (app credentials from Google and Facebook), so it is not working yet.",
+  google:"Continue with Google",facebook:"Continue with Facebook",language:"Language",appearance:"Appearance",
+  themeLight:"Light",themeDark:"Dark",themeSystem:"System"},
+};
+/* ---------------- state ---------------- */
+function dayKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function todayKey(){return dayKey(new Date())}
+function offsetKey(n){const d=new Date();d.setDate(d.getDate()+n);return dayKey(d)}
+const S={
+  lang:"ar", theme:"dark", view:"matches", homeTab:"all",
+  selectedDay:todayKey(), statusFilter:"all",
+  favComps:new Set(), favTeams:new Set(), collapsed:new Set(),
+  standingsComp:"pro", statsComp:"pro", statsTab:"goals", newsComp:null,
+  openComp:null, compTab:"matches", openTeam:null, teamReturn:"standings",
+  sheet:null, sheetMatch:null, sheetTab:"details", sheetPlayer:null, calCursor:null,
+};
+const t=()=>DICT[S.lang];
+const compName=c=>S.lang==="ar"?c.nameAr:c.nameEn;
+const compSeason=c=>S.lang==="ar"?c.seasonAr:c.seasonEn;
+const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function fmtDay(key){
+  const [y,m,d]=key.split("-").map(Number);
+  return new Intl.DateTimeFormat(S.lang==="ar"?"ar-EG":"en-GB",
+    {weekday:"long",day:"numeric",month:"long",timeZone:"UTC"})
+    .format(new Date(Date.UTC(y,m-1,d)));
+}
+const MATCH_DAYS=new Set(MATCHES.map(m=>m.date));
+
+/* ---------------- icons (lucide-style strokes) ---------------- */
+const ICONS={
+  trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  calendar:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/>',
+  list:'<path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="M18 9h4"/><path d="M18 15h4"/>',
+  chart:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  news:'<path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/>',
+  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  chevL:'<path d="m15 18-6-6 6-6"/>', chevR:'<path d="m9 18 6-6-6-6"/>',
+  chevU:'<path d="m18 15-6-6-6 6"/>', chevD:'<path d="m6 9 6 6 6-6"/>',
+  pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  sparkles:'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
+  clipboard:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+  external:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  goal:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  eye:'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  monitor:'<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
+};
+function icon(name,size,cls){
+  return '<svg width="'+(size||20)+'" height="'+(size||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'+(cls?' class="'+cls+'"':'')+'>'+ICONS[name]+'</svg>';
+}
+/* Proper football: pentagon patches (same mark as the approved app). */
+function soccerBall(size,cls){
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'+(cls?' class="'+cls+'"':'')+'>'
+    +'<circle cx="12" cy="12" r="9"/>'
+    +'<path d="M12 7.6 16.2 10.6 14.6 15.6H9.4L7.8 10.6Z" fill="currentColor" stroke="none"/>'
+    +'<path d="M12 7.6V3M16.2 10.6l4.4-1.4M14.6 15.6l2.7 3.7M9.4 15.6l-2.7 3.7M7.8 10.6 3.4 9.2"/></svg>';
+}
+function crest(team,size){
+  size=size||52;
+  const initials=team.name.trim().slice(0,2);
+  return '<span aria-hidden="true" class="crest" style="width:'+size+'px;height:'+size+'px;font-size:'+(size*0.34)+'px;background:linear-gradient(145deg,'+team.primary+','+team.secondary+')">'+esc(initials)+'</span>';
+}
+function avatar(name,size){
+  size=size||44;
+  const ini=name.trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("")||"؟";
+  return '<span aria-hidden="true" class="avatar" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.max(13,size*0.36)+'px">'+esc(ini)+'</span>';
+}
+function starBtn(followed,label,action,arg){
+  return '<button type="button" class="star-btn pressable'+(followed?" followed":"")+'" data-action="'+action+'" data-arg="'+esc(arg)+'" aria-pressed="'+followed+'" aria-label="'+esc((followed?t().unfollow:t().follow)+": "+label)+'">'
+    +'<svg width="21" height="21" viewBox="0 0 24 24" fill="'+(followed?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS.star+'</svg></button>';
+}
+
+/* ---------------- computations (same rules as the app) ---------------- */
+function computeStandings(compId,beforeKey){
+  const comp=compById(compId);
+  const rows=new Map(teamsOf(compId).map(tm=>[tm.name,{team:tm,p:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0}]));
+  const fin=matchesOf(compId).filter(m=>m.finished&&(!beforeKey||m.date<=beforeKey));
+  for(const m of fin){
+    const h=rows.get(m.home),a=rows.get(m.away); if(!h||!a)continue;
+    h.p++;a.p++;h.gf+=m.home_score;h.ga+=m.away_score;a.gf+=m.away_score;a.ga+=m.home_score;
+    if(m.home_score>m.away_score){h.w++;h.pts+=3;a.l++}
+    else if(m.home_score<m.away_score){a.w++;a.pts+=3;h.l++}
+    else{h.d++;a.d++;h.pts++;a.pts++}
+  }
+  const list=[...rows.values()]; for(const r of list)r.gd=r.gf-r.ga;
+  const fairPlay=name=>fin.reduce((n,m)=>n+(m.cards||[]).filter(c=>c.team===name)
+    .reduce((s,c)=>s+(c.type==="red"?2:1),0),0);
+  const h2h=(x,y)=>{let xp=0,yp=0;
+    for(const m of fin){
+      const pair=(m.home===x&&m.away===y)||(m.home===y&&m.away===x); if(!pair)continue;
+      if(m.home_score===m.away_score){xp++;yp++}
+      else if((m.home_score>m.away_score)===(m.home===x))xp+=3; else yp+=3;
+    } return yp-xp};
+  list.sort((x,y)=>{
+    if(y.pts!==x.pts)return y.pts-x.pts;
+    for(const tb of comp.tiebreakers){
+      const diff=tb==="gd"?y.gd-x.gd:tb==="gf"?y.gf-x.gf
+        :tb==="h2h"?h2h(x.team.name,y.team.name)
+        :fairPlay(x.team.name)-fairPlay(y.team.name);
+      if(diff!==0)return diff;
+    }
+    return x.team.name.localeCompare(y.team.name,"ar");
+  });
+  return list;
+}
+function computeLeaders(compId){
+  const buckets={goals:new Map(),assists:new Map(),yellow:new Map(),red:new Map()};
+  const bump=(bucket,name,team)=>{
+    const key=team+"|"+name;
+    const cur=bucket.get(key)||{name,teamName:team,count:0};
+    cur.count++;bucket.set(key,cur);
+  };
+  for(const m of matchesOf(compId)){
+    for(const s of (m.scorers||[])) if(!s.own_goal) bump(buckets.goals,s.player,s.team);
+    for(const c of (m.cards||[])) bump(c.type==="red"?buckets.red:buckets.yellow,c.player,c.team);
+  }
+  const sorted=b=>[...b.values()].sort((x,y)=>y.count-x.count||x.name.localeCompare(y.name,"ar"));
+  const yellow=sorted(buckets.yellow).map(l=>({...l,suspended:l.count>=3}));
+  const red=sorted(buckets.red).map(l=>({...l,suspended:true}));
+  return{goals:sorted(buckets.goals),assists:[],yellow,red};
+}
+function groupedScorers(m,teamName){
+  const by=new Map();
+  for(const s of (m.scorers||[])){
+    if(s.team!==teamName)continue;
+    const label=s.own_goal?t().ownGoal:s.player;
+    const cur=by.get(label)||{name:label,player:s.player,team:s.team,minutes:[],own:!!s.own_goal,pen:!!s.penalty};
+    if(s.minute!=null)cur.minutes.push(s.minute);
+    by.set(label,cur);
+  }
+  return[...by.values()].map(g=>({...g,minutes:g.minutes.sort((a,b)=>a-b)}));
+}
+function scorerLine(g){
+  const sep=S.lang==="ar"?"، ":", ";
+  let s=g.name;
+  if(g.minutes.length)s+=" "+g.minutes.map(x=>x+"'").join(sep);
+  if(g.pen)s+=" ("+t().penalty+")";
+  return s;
+}
+function playerTotals(name,teamName,compId){
+  let goals=0,yellow=0,red=0;
+  for(const m of MATCHES){
+    if(compId&&m.compId!==compId)continue;
+    for(const s of (m.scorers||[])) if(!s.own_goal&&s.player===name&&s.team===teamName)goals++;
+    for(const c of (m.cards||[])) if(c.player===name&&c.team===teamName){if(c.type==="red")red++;else yellow++}
+  }
+  return{goals,assists:0,yellow,red};
+}
+function squadOf(team){
+  const names=new Map();
+  for(const m of matchesOf(team.compId)){
+    for(const s of (m.scorers||[])) if(s.team===team.name&&!s.own_goal)names.set(s.player,true);
+    for(const c of (m.cards||[])) if(c.team===team.name)names.set(c.player,true);
+  }
+  return[...names.keys()].sort((a,b)=>a.localeCompare(b,"ar"))
+    .map(name=>({name,...playerTotals(name,team.name,team.compId)}));
+}
+/* ---------------- match card (approved layout) ---------------- */
+function matchCard(m,index){
+  const comp=compById(m.compId);
+  const home=teamOf(m.compId,m.home),away=teamOf(m.compId,m.away);
+  const scorerBtns=(list)=>list.length
+    ? '<span class="scorers">'+list.map(g=>
+        '<span class="scorer" role="button" tabindex="0" data-action="player" data-name="'+esc(g.player)+'" data-team="'+esc(g.team)+'" data-comp="'+m.compId+'" aria-label="'+esc(t().playerProfile+": "+g.player)+'">'
+        +icon("goal",12)+'<span>'+esc(scorerLine(g))+'</span></span>').join("")+'</span>'
+    : "";
+  const meta='<span>'+esc(fmtDay(m.date))+'</span>'
+    +(m.venue?'<span class="venue">'+icon("pin",12)+esc(m.venue)+'</span>':"");
+  const center=m.finished
+    ? '<span class="status-pill">'+t().finished+'</span>'
+      +'<span class="score ltr">'+m.home_score+" - "+m.away_score+'</span>'
+    : '<span class="status-pill upcoming">'+t().scheduled+'</span>'
+      +'<span class="vs">'+t().vs+'</span>';
+  return '<div class="match-card card-in" role="button" tabindex="0" data-action="match" data-id="'+MATCHES.indexOf(m)+'" aria-label="'+esc(m.home+" "+t().vs+" "+m.away)+'" style="animation-delay:'+(Math.min(index,8)*40)+'ms">'
+    +'<div class="match-inner">'
+    +'<span class="match-comp">'+esc(compName(comp))+'</span>'
+    +'<span class="match-meta">'+meta+'</span>'
+    +'<span class="match-grid">'
+    +'<span class="match-team">'+crest(home,46)+'<span class="tname">'+esc(m.home)+'</span>'+scorerBtns(groupedScorers(m,m.home))+'</span>'
+    +'<span class="match-center">'+center+'</span>'
+    +'<span class="match-team">'+crest(away,46)+'<span class="tname">'+esc(m.away)+'</span>'+scorerBtns(groupedScorers(m,m.away))+'</span>'
+    +'</span></div></div>';
+}
+function competitionSection(comp,list){
+  const collapsed=S.collapsed.has(comp.id);
+  const body=collapsed?""
+    :'<div class="comp-body">'
+      +(list.length===0
+        ?'<p class="empty-line">'+(S.statusFilter==="live"?t().noLive:t().noMatchesDay)+'</p>'
+        :list.map((m,i)=>matchCard(m,i)).join(""))
+      +'</div>';
+  return '<section class="comp-section">'
+    +'<div class="comp-head">'
+    +'<button type="button" class="comp-head-main pressable" data-action="collapse" data-arg="'+comp.id+'" aria-expanded="'+(!collapsed)+'" aria-label="'+esc((collapsed?t().expand:t().collapse)+": "+compName(comp))+'">'
+    +'<span class="comp-badge" style="width:2.25rem;height:2.25rem;background:'+comp.accent+'26;color:'+comp.accent+'">'+icon("trophy",18)+'</span>'
+    +'<span style="min-width:0;flex:1"><span class="comp-name">'+esc(compName(comp))+'</span>'
+    +'</span>'
+    +icon(collapsed?"chevD":"chevU",20,"dim")
+    +'</button>'
+    +starBtn(S.favComps.has(comp.id),compName(comp),"fav-comp",comp.id)
+    +'</div>'+body+'</section>';
+}
+function registerCta(){
+  return '<button type="button" class="register-cta pressable card-in" data-action="register" aria-label="'+esc(t().registerTeam)+'">'
+    +'<span class="ring" aria-hidden="true"></span><span class="blob" aria-hidden="true"></span>'
+    +'<span class="row"><span class="ball-box">'+soccerBall(38)+'</span>'
+    +'<span style="min-width:0;flex:1"><span class="big">'+t().registerTeam+'</span>'
+    +'<span class="pitch">'+t().registerPitch+'</span>'
+    +'<span class="pitch-sub">'+t().registerPitchSub+'</span></span>'
+    +icon("chevL",26,"chev")+'</span></button>';
+}
+function visibleDayMatches(){
+  return MATCHES.filter(m=>{
+    if(m.date!==S.selectedDay)return false;
+    if(S.statusFilter==="finished")return m.finished;
+    if(S.statusFilter==="upcoming")return !m.finished;
+    if(S.statusFilter==="live")return false;
+    return true;
+  }).sort((a,b)=>a.compId.localeCompare(b.compId));
+}
+function matchesView(){
+  const dayOffset=S.selectedDay===todayKey()?0:S.selectedDay===offsetKey(-1)?-1:S.selectedDay===offsetKey(1)?1:null;
+  let h='<header class="hero"><div class="arc" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>'
+    +'<div class="hero-inner"><div class="hero-row">'
+    +'<span class="season-pill">'+icon("trophy",15,"gold")+t().season+'</span>'
+    +'<button type="button" class="lang-btn pressable" data-action="lang" aria-label="'+esc(t().language)+'">'
+    +icon("globe",15)+(S.lang==="ar"?"EN":"عربي")+'</button>'
+    +'</div><h1>'+t().league+'</h1><p class="sub">'+t().leagueSub+'</p></div></header>';
+  h+='<div class="seg seg-3" style="margin-top:1rem" role="tablist" aria-label="'+esc(t().matches)+'">'
+    +[["all",t().all],["favourites",t().favourites],["competitions",t().competitions]].map(([v,l])=>
+      '<button type="button" role="tab" class="pressable" data-action="home-tab" data-arg="'+v+'" aria-selected="'+(S.homeTab===v)+'" aria-label="'+esc(l)+'">'+l+'</button>').join("")
+    +'</div>';
+  if(S.homeTab!=="competitions"){
+    h+='<div class="day-row">'
+      +'<button type="button" class="icon-btn pressable" data-action="shift-day" data-arg="-1" aria-label="'+esc(t().prevDay)+'">'+icon(S.lang==="ar"?"chevR":"chevL",19)+'</button>'
+      +'<div class="day-grid" role="radiogroup" aria-label="'+esc(t().today)+'">'
+      +[[-1,t().yesterday],[0,t().today],[1,t().tomorrow]].map(([o,l])=>
+        '<button type="button" role="radio" class="pressable" data-action="day-offset" data-arg="'+o+'" aria-checked="'+(dayOffset===o)+'" aria-label="'+esc(l)+'">'+l+'</button>').join("")
+      +'</div>'
+      +'<button type="button" class="icon-btn pressable" data-action="shift-day" data-arg="1" aria-label="'+esc(t().nextDay)+'">'+icon(S.lang==="ar"?"chevL":"chevR",19)+'</button>'
+      +'</div>';
+    const has=MATCH_DAYS.has(S.selectedDay);
+    h+='<div class="date-row">'
+      +'<button type="button" class="date-pill pressable'+(has?" has":"")+'" data-action="open-calendar" aria-label="'+esc(t().pickDate)+'">'
+      +icon("calendar",16)+esc(fmtDay(S.selectedDay))+(has?'<span class="dot" aria-hidden="true"></span>':"")+'</button>'
+      +(dayOffset!==0?'<button type="button" class="today-btn pressable" data-action="day-offset" data-arg="0" aria-label="'+esc(t().backToToday)+'">'+t().today+'</button>':"")
+      +'</div>';
+    h+='<div class="chips" role="radiogroup" aria-label="'+esc(t().matches)+'">'
+      +[["all",t().all],["live",t().live],["finished",t().finishedChip],["upcoming",t().upcomingChip]].map(([v,l])=>
+        '<button type="button" role="radio" class="pressable'+(v==="live"?" live-chip":"")+'" data-action="status-filter" data-arg="'+v+'" aria-checked="'+(S.statusFilter===v)+'" aria-label="'+esc(l)+'">'
+        +(v==="live"?'<span class="live-dot" aria-hidden="true"></span>':"")+l+'</button>').join("")
+      +'</div>';
+  }
+  const vis=visibleDayMatches();
+  if(S.homeTab==="all"){
+    for(const comp of COMPS) h+=competitionSection(comp,vis.filter(m=>m.compId===comp.id));
+  }else if(S.homeTab==="favourites"){
+    if(S.favComps.size===0&&S.favTeams.size===0){
+      h+='<div class="empty-box" style="margin-top:1.5rem"><span class="gold" style="display:block">'
+        +'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin:0 auto">'+ICONS.star+'</svg></span>'
+        +'<p class="t1" style="font-size:1rem">'+t().noFavourites+'</p></div>';
+    }else{
+      const followed=m=>S.favComps.has(m.compId)
+        ||S.favTeams.has(m.compId+"|"+m.home)||S.favTeams.has(m.compId+"|"+m.away);
+      let any=false;
+      for(const comp of COMPS){
+        const list=vis.filter(m=>m.compId===comp.id&&followed(m));
+        if(S.favComps.has(comp.id)||list.length){h+=competitionSection(comp,list);any=true}
+      }
+      if(!vis.some(followed))h+='<p class="empty-line" style="margin-top:1.5rem;background:var(--surface);border-radius:1rem;padding:2rem 1rem">'
+        +(S.statusFilter==="live"?t().noLive:t().noMatchesDay)+'</p>';
+    }
+  }else{
+    h+='<div class="stack" style="margin-top:1rem">';
+    COMPS.forEach((comp,i)=>{
+      h+='<div class="list-card card-in" style="animation-delay:'+(i*40)+'ms">'
+        +'<button type="button" class="list-card-main pressable" data-action="open-comp" data-arg="'+comp.id+'" aria-label="'+esc(compName(comp))+'">'
+        +'<span class="comp-tile" style="background:'+comp.accent+'26;color:'+comp.accent+'">'+icon("trophy",27)+'</span>'
+        +'<span style="min-width:0;flex:1"><span style="display:block;font-size:1.125rem;font-weight:900;line-height:1.4">'+esc(compName(comp))+'</span>'
+        +'<span class="dim" style="display:block;font-size:.875rem;font-weight:700">'+esc(compSeason(comp))+'</span>'
+        +(comp.venueAr&&S.lang==="ar"?'<span class="dim" style="display:flex;align-items:center;gap:.25rem;font-size:.875rem;font-weight:700">'+icon("pin",14)+esc(comp.venueAr)+'</span>':"")
+        +'</span>'+icon("chevL",20,"chev")+'</button>'
+        +starBtn(S.favComps.has(comp.id),compName(comp),"fav-comp",comp.id)
+        +'</div>';
+    });
+    h+='</div>';
+  }
+  h+=registerCta();
+  return h;
+}
+/* ---------------- competition switcher / standings / stats ---------------- */
+function readableOn(hex){
+  const n=parseInt(hex.slice(1),16);
+  const lum=(0.299*((n>>16)&255)+0.587*((n>>8)&255)+0.114*(n&255))/255;
+  return lum>0.55?"#04150a":"#ffffff";
+}
+function switcher(value,action,includeAll){
+  const opts=[];
+  if(includeAll)opts.push({id:"",name:t().allCompetitions,season:t().grouped,color:"#22c55e"});
+  for(const c of COMPS)opts.push({id:c.id,name:compName(c),season:compSeason(c),color:c.accent});
+  return '<div class="switcher"><p class="switcher-label">'+icon("trophy",15)+t().chooseCompetition+'</p>'
+    +'<div class="switcher-row" role="radiogroup" aria-label="'+esc(t().chooseCompetition)+'">'
+    +opts.map(o=>{
+      const sel=(value||"")===o.id;
+      const style=sel?' style="background:'+o.color+';color:'+readableOn(o.color)+'"':"";
+      return '<button type="button" role="radio" class="pressable" data-action="'+action+'" data-arg="'+o.id+'" aria-checked="'+sel+'" aria-label="'+esc(o.name)+'"'+style+'>'
+        +'<span class="opt"><span class="cdot" aria-hidden="true" style="background:'+(sel?readableOn(o.color):o.color)+'"></span>'
+        +'<span style="min-width:0;flex:1"><span class="oname">'+esc(o.name)+'</span>'
+        +'<span class="oseason">'+esc(o.season)+'</span></span>'
+        +(sel?icon("check",19):"")+'</span></button>';
+    }).join("")
+    +'</div></div>';
+}
+function standingsTable(compId){
+  const rows=computeStandings(compId);
+  const cutoff=offsetKey(-7);
+  const prev=computeStandings(compId,cutoff);
+  const prevPos=new Map(); prev.forEach((r,i)=>{if(r.p>0)prevPos.set(r.team.name,i+1)});
+  const headers=S.lang==="ar"?["ل","ف","ت","ه",null,"ف","ن"]:["P","W","D","L",null,"GD","Pts"];
+  let h='<div class="table"><div class="tgrid thead"><span>#</span><span class="team-col">'+t().teamCol+'</span>'
+    +headers.map(x=>x===null
+      ?'<span role="img" aria-label="'+esc(t().goalsForAgainst)+'" style="display:flex;justify-content:center">'+soccerBall(16,"accent")+'</span>'
+      :'<span>'+x+'</span>').join("")
+    +'</div>';
+  rows.forEach((r,i)=>{
+    const p=prevPos.get(r.team.name);
+    const diff=p==null?null:p-(i+1);
+    const move=diff==null||diff===0?'<span class="move" aria-label="—">—</span>'
+      :diff>0?'<span class="move up">▲'+diff+'</span>'
+      :'<span class="move down">▼'+Math.abs(diff)+'</span>';
+    h+='<button type="button" class="tgrid trow pressable'+(i%2?" alt":"")+'" data-action="open-team" data-arg="'+esc(r.team.key)+'" aria-label="'+esc(r.team.name)+'">'
+      +'<span class="pos ltr"><span class="num'+(i===0?" first":"")+'">'+(i+1)+'</span>'+move+'</span>'
+      +'<span class="team-cell">'+crest(r.team,22)+'<span class="tname">'+esc(r.team.name)+'</span></span>'
+      +[r.p,r.w,r.d,r.l].map(n=>'<span class="ltr">'+n+'</span>').join("")
+      +'<span class="gfga ltr">'+r.gf+":"+r.ga+'</span>'
+      +'<span class="ltr">'+(r.gd>0?"+"+r.gd:r.gd)+'</span>'
+      +'<span class="pts ltr">'+r.pts+'</span></button>';
+  });
+  h+='</div><p class="legend">'+t().legend+'<br>'+t().movementLegend+'</p>';
+  return h;
+}
+function standingsView(){
+  const comp=compById(S.standingsComp);
+  return '<div class="page"><h1 class="page-title">'+icon("list",26)
+    +'<span>'+t().standingsOf+" "+esc(compName(comp))+'</span></h1>'
+    +'<div style="margin-top:.75rem">'+switcher(S.standingsComp,"standings-comp",false)+'</div>'
+    +'<div style="margin-top:1rem">'+standingsTable(comp.id)+'</div></div>';
+}
+function leaderList(leaders,compId){
+  if(leaders.length===0)return '<p class="empty-line">'+t().noStats+'</p>';
+  const rankOf=i=>1+leaders.filter(l=>l.count>leaders[i].count).length;
+  return '<ol class="leader-list">'+leaders.map((l,i)=>
+    '<li class="card-in" style="animation-delay:'+(Math.min(i,8)*30)+'ms">'
+    +'<button type="button" class="leader pressable" data-action="player" data-name="'+esc(l.name)+'" data-team="'+esc(l.teamName)+'" data-comp="'+compId+'" aria-label="'+esc(t().playerProfile+": "+l.name)+'">'
+    +'<span class="rank ltr'+(rankOf(i)===1?" first":"")+'">'+rankOf(i)+'</span>'
+    +avatar(l.name,38)
+    +'<span class="who"><span class="pname">'+esc(l.name)
+    +(l.suspended?' <span class="susp-badge">'+t().suspended+'</span>':"")+'</span>'
+    +'<span class="tname">'+esc(l.teamName)+'</span></span>'
+    +'<span class="count ltr">'+l.count+'</span></button></li>').join("")+'</ol>';
+}
+function statsTabs(compId){
+  const leaders=computeLeaders(compId);
+  const tabs=[["goals",t().goalsTab,icon("goal",16)],
+    ["assists",t().assistsTab,icon("users",16)],
+    ["yellow",t().yellowTab,'<span class="card-rect yellow" aria-hidden="true"></span>'],
+    ["red",t().redTab,'<span class="card-rect red" aria-hidden="true"></span>']];
+  return '<div class="seg seg-4" role="tablist" aria-label="'+esc(t().stats)+'">'
+    +tabs.map(([v,l,ic])=>'<button type="button" role="tab" class="pressable" data-action="stats-tab" data-arg="'+v+'" aria-selected="'+(S.statsTab===v)+'" aria-label="'+esc(l)+'">'+ic+l+'</button>').join("")
+    +'</div><div class="view-in" style="margin-top:1rem">'+leaderList(leaders[S.statsTab],compId)+'</div>';
+}
+function statsView(){
+  const comp=compById(S.statsComp);
+  return '<div class="page"><h1 class="page-title">'+icon("chart",26)
+    +'<span>'+t().statsOf+" "+esc(compName(comp))+'</span></h1>'
+    +'<div style="margin-top:.75rem">'+switcher(S.statsComp,"stats-comp",false)+'</div>'
+    +'<div style="margin-top:1rem">'+statsTabs(comp.id)+'</div></div>';
+}
+function newsView(){
+  const comp=S.newsComp?compById(S.newsComp):null;
+  return '<div class="page"><h1 class="page-title big">'+icon("news",28)
+    +'<span>'+(comp?t().newsOf+" "+esc(compName(comp)):t().news)+'</span></h1>'
+    +'<div style="margin-top:.75rem">'+switcher(S.newsComp,"news-comp",true)+'</div>'
+    +'<div class="empty-box" style="margin-top:1.5rem">'+icon("news",40)
+    +'<p class="t1" style="font-size:1rem">'+t().noNews+'</p></div></div>';
+}
+function accountView(){
+  const themeBtn=(v,l,ic)=>'<button type="button" role="radio" class="pressable" data-action="theme" data-arg="'+v+'" aria-checked="'+(S.theme===v)+'" aria-label="'+esc(l)+'" style="display:flex;align-items:center;justify-content:center;gap:.375rem;border-radius:.75rem;padding:.75rem;font-weight:900;'
+    +(S.theme===v?'background:var(--accent);color:var(--on-accent)':'border:1px solid var(--border);background:var(--surface2)')+'">'+icon(ic,17)+l+'</button>';
+  const langBtn=(v,l)=>'<button type="button" role="radio" class="pressable" data-action="set-lang" data-arg="'+v+'" aria-checked="'+(S.lang===v)+'" aria-label="'+esc(l)+'" style="border-radius:.75rem;padding:.75rem;font-weight:900;'
+    +(S.lang===v?'background:var(--accent);color:var(--on-accent)':'border:1px solid var(--border);background:var(--surface2)')+'">'+l+'</button>';
+  return '<div class="page"><h1 class="page-title big" style="font-size:1.875rem">'+t().account+'</h1>'
+    +'<div class="panel" style="margin-top:1rem">'
+    +'<p style="display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:900">'
+    +soccerBall(26,"accent")+t().welcome+'</p>'
+    +'<p style="margin-top:.75rem"><span class="preview-badge">'+icon("eye",15)+t().previewBadge+'</span></p>'
+    +'<p class="dim" style="margin-top:.75rem;font-weight:700">'+t().guestNote+'</p>'
+    +'<div style="margin-top:1.25rem;border-top:1px solid var(--border);padding-top:1rem">'
+    +'<p class="dim" style="font-size:.75rem;font-weight:600">'+t().oauthPending+'</p>'
+    +'<div class="oauth-row" style="margin-top:.5rem">'
+    +'<button type="button" class="oauth-btn" disabled aria-label="'+esc(t().google)+'"><span class="g" aria-hidden="true">G</span>'+t().google+'</button>'
+    +'<button type="button" class="oauth-btn" disabled aria-label="'+esc(t().facebook)+'"><span class="f" aria-hidden="true">f</span>'+t().facebook+'</button>'
+    +'</div></div></div>'
+    +registerCta()
+    +'<div class="panel" style="margin-top:1.25rem"><h2 style="display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:900">'
+    +icon("globe",19,"accent")+t().language+'</h2>'
+    +'<div style="margin-top:.75rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem" role="radiogroup" aria-label="'+esc(t().language)+'">'
+    +langBtn("ar","العربية (عامية مصرية)")+langBtn("en","English")+'</div></div>'
+    +'<div class="panel" style="margin-top:1.25rem"><h2 style="display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:900">'
+    +icon("sun",19,"accent")+t().appearance+'</h2>'
+    +'<div style="margin-top:.75rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem" role="radiogroup" aria-label="'+esc(t().appearance)+'">'
+    +themeBtn("light",t().themeLight,"sun")+themeBtn("dark",t().themeDark,"moon")+themeBtn("system",t().themeSystem,"monitor")
+    +'</div></div></div>';
+}
+/* ---------------- competition & team pages ---------------- */
+function featuredStrip(comp){
+  const leaders=computeLeaders(comp.id).goals;
+  if(leaders.length===0)return "";
+  const top=leaders[0].count;
+  const cards=leaders.filter(l=>l.count===top);
+  return '<section aria-label="'+esc(t().featuredPlayers)+'" style="margin-top:1.25rem">'
+    +'<h2 class="section-title">'+icon("sparkles",20,"gold")+t().featuredPlayers+'</h2>'
+    +'<div class="featured-row">'+cards.map((l,i)=>
+      '<button type="button" class="featured-card pressable card-in" style="animation-delay:'+(i*50)+'ms" data-action="player" data-name="'+esc(l.name)+'" data-team="'+esc(l.teamName)+'" data-comp="'+comp.id+'" aria-label="'+esc(t().topScorer+": "+l.name)+'">'
+      +'<span class="featured-badge">'+icon("sparkles",12)+t().topScorer+'</span>'
+      +'<span class="featured-who">'+avatar(l.name,44)
+      +'<span style="min-width:0"><span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900;line-height:1.3">'+esc(l.name)+'</span>'
+      +'<span class="dim" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.75rem;font-weight:700">'+esc(l.teamName)+'</span></span></span>'
+      +'<span class="featured-detail"><span class="ltr">'+l.count+'</span> '+t().goalWord+'</span>'
+      +'<span class="dim" style="margin-top:.125rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.75rem;font-weight:700">'+esc(compName(comp))+'</span>'
+      +'</button>').join("")
+    +'</div></section>';
+}
+function rulesSummary(comp){
+  const lines=S.lang==="ar"?comp.rulesAr:comp.rulesEn;
+  return '<div class="panel"><h3 style="display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:900">'
+    +icon("clipboard",19,"accent")+t().rules
+    +'<span class="dim" style="font-size:.875rem;font-weight:700">'+t().rulesVersion+' <span class="ltr">2</span></span></h3>'
+    +'<dl class="rules-list">'+lines.map(([l,v])=>
+      '<div class="line"><dt>'+esc(l)+'</dt><dd>'+esc(v)+'</dd></div>').join("")
+    +'</dl><p class="dim" style="margin-top:.75rem;font-size:.875rem;font-weight:600">'+t().lineupRulesNote+'</p></div>';
+}
+function competitionView(){
+  const comp=compById(S.openComp);
+  let h='<div class="page">'
+    +'<button type="button" class="back-btn pressable" data-action="back-competitions" aria-label="'+esc(t().back)+'">'
+    +icon(S.lang==="ar"?"chevR":"chevL",19)+t().competitions+'</button>'
+    +'<div style="margin-top:.75rem;display:flex;align-items:flex-start;gap:.75rem">'
+    +'<span class="comp-tile" style="background:'+comp.accent+'26;color:'+comp.accent+'">'+icon("trophy",27)+'</span>'
+    +'<div style="min-width:0;flex:1"><h1 style="font-size:1.5rem;font-weight:900;line-height:1.3">'+esc(compName(comp))+'</h1>'
+    +'<p class="dim" style="margin-top:.125rem;font-weight:700">'+esc(compSeason(comp))+'</p>'
+    +(comp.venueAr&&S.lang==="ar"?'<p class="dim" style="margin-top:.125rem;display:flex;align-items:center;gap:.25rem;font-weight:700">'+icon("pin",15)+esc(comp.venueAr)+'</p>':"")
+    +'</div>'
+    +starBtn(S.favComps.has(comp.id),compName(comp),"fav-comp",comp.id)
+    +'</div>'
+    +'<div style="margin-top:1rem">'+switcher(comp.id,"comp-page-switch",false)+'</div>'
+    +featuredStrip(comp)
+    +'<div class="seg seg-5" style="margin-top:1.25rem" role="tablist" aria-label="'+esc(compName(comp))+'">'
+    +[["matches",t().matches],["standings",t().standings],["stats",t().stats],["teams",t().teams],["rules",t().rules]]
+      .map(([v,l])=>'<button type="button" role="tab" class="pressable" data-action="comp-tab" data-arg="'+v+'" aria-selected="'+(S.compTab===v)+'" aria-label="'+esc(l)+'">'+l+'</button>').join("")
+    +'</div>';
+  if(S.compTab==="matches"){
+    const list=[...matchesOf(comp.id)].sort((a,b)=>b.date.localeCompare(a.date));
+    h+='<div class="stack" style="margin-top:1rem">'+list.map((m,i)=>matchCard(m,i)).join("")+'</div>'
+      +'<section aria-label="'+esc(t().latestNews)+'" style="margin-top:1.5rem">'
+      +'<h2 class="section-title">'+icon("news",20)+t().latestNews+'</h2>'
+      +'<p class="dim" style="border:1px dashed var(--border);border-radius:1rem;background:var(--surface);padding:1.5rem 1rem;text-align:center;font-weight:700">'+t().noNews+'</p></section>';
+  }else if(S.compTab==="standings"){
+    h+='<div style="margin-top:1rem">'+standingsTable(comp.id)+'</div>';
+  }else if(S.compTab==="stats"){
+    h+='<div style="margin-top:1rem">'+statsTabs(comp.id)+'</div>';
+  }else if(S.compTab==="teams"){
+    const list=teamsOf(comp.id);
+    h+='<section aria-label="'+esc(t().teamsInCompetition)+'" style="margin-top:1rem">'
+      +'<h2 class="section-title">'+icon("shield",20)+t().teamsInCompetition
+      +' <span class="dim ltr" style="font-size:1rem">('+list.length+')</span></h2>'
+      +'<div class="stack">'+list.map((tm,i)=>{
+        const n=squadOf(tm).length;
+        return '<div class="list-card card-in" style="animation-delay:'+(Math.min(i,8)*40)+'ms">'
+          +'<button type="button" class="list-card-main pressable" data-action="open-team" data-arg="'+esc(tm.key)+'" aria-label="'+esc(tm.name)+'">'
+          +crest(tm,52)
+          +'<span style="min-width:0;flex:1"><span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.125rem;font-weight:900">'+esc(tm.name)+'</span>'
+          +'<span class="dim" style="margin-top:.125rem;display:flex;flex-wrap:wrap;align-items:center;gap:.125rem .75rem;font-size:.875rem;font-weight:600">'
+          +'<span style="display:inline-flex;align-items:center;gap:.25rem">'+icon("users",14)+'<span class="ltr">'+n+'</span> '+t().playersWord+'</span>'
+          +'</span></span>'+icon("chevL",20,"chev")+'</button>'
+          +starBtn(S.favTeams.has(tm.key),tm.name,"fav-team",tm.key)
+          +'</div>';
+      }).join("")+'</div></section>';
+  }else if(S.compTab==="rules"){
+    h+='<div style="margin-top:1rem">'+rulesSummary(comp)+'</div>';
+  }
+  return h+'</div>';
+}
+function teamView(){
+  const team=TEAMS[S.openTeam]; if(!team)return matchesView();
+  const comp=compById(team.compId);
+  const table=computeStandings(team.compId);
+  const pos=table.findIndex(r=>r.team.name===team.name)+1;
+  const row=table.find(r=>r.team.name===team.name);
+  const teamMatches=MATCHES.filter(m=>m.compId===team.compId&&(m.home===team.name||m.away===team.name));
+  const upcoming=teamMatches.filter(m=>!m.finished).sort((a,b)=>a.date.localeCompare(b.date));
+  const finished=teamMatches.filter(m=>m.finished).sort((a,b)=>b.date.localeCompare(a.date));
+  const form=[...finished].sort((a,b)=>a.date.localeCompare(b.date)).slice(-5).map(m=>{
+    const gf=m.home===team.name?m.home_score:m.away_score;
+    const ga=m.home===team.name?m.away_score:m.home_score;
+    return gf>ga?"W":gf<ga?"L":"D";
+  });
+  const squad=squadOf(team);
+  let h='<div class="page">'
+    +'<button type="button" class="back-btn pressable" data-action="back-team" aria-label="'+esc(t().back)+'">'
+    +icon(S.lang==="ar"?"chevR":"chevL",19)+t().back+'</button>'
+    +'<div class="team-head">'+crest(team,76)
+    +'<div style="min-width:0;flex:1"><h1 style="font-size:1.5rem;font-weight:900;line-height:1.3">'+esc(team.name)+'</h1>'
+    +'<p style="margin-top:.375rem"><span class="comp-chip">'+icon("trophy",12)+esc(compName(comp))+'</span></p>'
+    +(form.length?'<p class="form-dots"><span class="dim">'+t().formWord+'</span>'
+      +form.map(f=>'<span class="form-dot" style="background:'+(f==="W"?"#10b981":f==="D"?"#64748b":"#ef4444")+'" aria-label="'+(f==="W"?t().won:f==="D"?t().drawn:t().lost)+'">'
+        +(S.lang==="ar"?(f==="W"?"ف":f==="D"?"ت":"ه"):f)+'</span>').join("")+'</p>':"")
+    +'</div>'
+    +starBtn(S.favTeams.has(team.key),team.name,"fav-team",team.key)
+    +'</div>';
+  if(row){
+    const cells=[[pos||"—",t().positionWord],[row.pts,t().points],[row.p,t().played],
+      [row.gf+":"+row.ga,t().goalsForAgainst],[row.w,t().won],[row.d,t().drawn],[row.l,t().lost],
+      [row.gd>0?"+"+row.gd:row.gd,t().goalDifference]];
+    h+='<section class="stat-grid" aria-label="'+esc(t().teamMatches)+'">'
+      +cells.map(([n,l])=>'<div class="stat-cell"><p class="n ltr">'+n+'</p><p class="l">'+l+'</p></div>').join("")
+      +'</section>';
+  }
+  h+='<h2 class="section-title" style="margin-top:1.75rem">'+icon("calendar",20)+t().teamMatches+'</h2>';
+  if(teamMatches.length===0){
+    h+='<p class="dim" style="border:1px dashed var(--border);border-radius:1rem;background:var(--surface);padding:2.5rem 1rem;text-align:center;font-weight:700">'+t().noMatches+'</p>';
+  }else{
+    if(upcoming.length)h+='<h3 class="dim" style="margin-bottom:.5rem;font-weight:900">'+t().upcoming+'</h3>'
+      +'<div class="stack">'+upcoming.map((m,i)=>matchCard(m,i)).join("")+'</div>';
+    if(finished.length)h+='<h3 class="dim" style="margin:1.25rem 0 .5rem;font-weight:900">'+t().latestResults+'</h3>'
+      +'<div class="stack">'+finished.map((m,i)=>matchCard(m,i)).join("")+'</div>';
+  }
+  h+='<h2 class="section-title" style="margin-top:1.75rem">'+icon("users",20)+t().squad
+    +' <span class="dim ltr" style="font-size:1rem">('+squad.length+')</span></h2>';
+  if(squad.length===0){
+    h+='<p class="dim" style="border:1px dashed var(--border);border-radius:1rem;background:var(--surface);padding:2.5rem 1rem;text-align:center;font-weight:700">'+t().noPlayers+'</p>';
+  }else{
+    h+='<div style="display:flex;flex-direction:column;gap:.5rem">'+squad.map(pl=>
+      '<button type="button" class="squad-row pressable" data-action="player" data-name="'+esc(pl.name)+'" data-team="'+esc(team.name)+'" data-comp="'+team.compId+'" aria-label="'+esc(t().playerProfile+": "+pl.name)+'">'
+      +avatar(pl.name,46)
+      +'<span style="min-width:0;flex:1"><span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900">'+esc(pl.name)+'</span>'
+      +'<span class="mini-stats">'
+      +'<span>'+icon("goal",13,"accent")+'<span class="ltr">'+pl.goals+'</span> '+t().goalWord+'</span>'
+      +'<span>'+icon("users",13)+'<span class="ltr">'+pl.assists+'</span> '+t().assistWord+'</span>'
+      +'<span><span class="card-rect yellow sm" aria-hidden="true"></span><span class="ltr">'+pl.yellow+'</span></span>'
+      +'<span><span class="card-rect red sm" aria-hidden="true"></span><span class="ltr">'+pl.red+'</span></span>'
+      +'</span></span></button>').join("")+'</div>';
+  }
+  return h+'</div>';
+}
+/* ---------------- sheets ---------------- */
+function sheetWrap(title,body){
+  return '<div class="overlay fade-in" data-action="close-sheet" role="dialog" aria-modal="true" aria-label="'+esc(title)+'">'
+    +'<div class="sheet sheet-in" data-stop="1">'
+    +'<div class="sheet-head"><h2>'+esc(title)+'</h2>'
+    +'<button type="button" class="close-btn pressable" data-action="close-sheet" aria-label="'+esc(t().close)+'">'+icon("x",20)+'</button></div>'
+    +body+'</div></div>';
+}
+function matchSheet(m){
+  const comp=compById(m.compId);
+  const home=teamOf(m.compId,m.home),away=teamOf(m.compId,m.away);
+  let body='<p class="accent" style="text-align:center;font-size:1rem;font-weight:900;line-height:1.4">'+esc(compName(comp))+'</p>'
+    +'<p class="dim" style="margin:.25rem 0 .75rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25rem .75rem;text-align:center;font-size:.875rem;font-weight:900">'
+    +'<span>'+esc(fmtDay(m.date))+'</span>'
+    +(m.venue?'<span style="display:inline-flex;align-items:center;gap:.25rem">'+icon("pin",14)+esc(m.venue)+'</span>':"")
+    +'</p>'
+    +'<div class="match-grid">'
+    +'<div class="match-team">'+crest(home,64)+'<p style="font-weight:900;line-height:1.3">'+esc(m.home)+'</p></div>'
+    +'<div class="match-center" style="min-width:5rem">'
+    +(m.finished
+      ?'<span class="status-pill">'+t().finished+'</span><span class="score ltr" style="font-size:2.25rem">'+m.home_score+" - "+m.away_score+'</span>'
+      :'<span class="status-pill upcoming">'+t().scheduled+'</span><span class="vs" style="font-size:1.25rem">'+t().vs+'</span>')
+    +'</div>'
+    +'<div class="match-team">'+crest(away,64)+'<p style="font-weight:900;line-height:1.3">'+esc(m.away)+'</p></div>'
+    +'</div>';
+  if(m.source_url){
+    body+='<div style="margin-top:.75rem;display:flex;justify-content:center">'
+      +'<a class="fb-btn pressable" href="'+esc(m.source_url)+'" target="_blank" rel="noreferrer" aria-label="'+esc(t().fbPost)+'">'
+      +icon("external",16)+t().fbPost+'</a></div>';
+  }
+  body+='<div class="seg seg-2" style="margin-top:1rem" role="tablist" aria-label="'+esc(t().lineup)+'">'
+    +[["details",t().matchDetails],["lineup",t().lineup]].map(([v,l])=>
+      '<button type="button" role="tab" class="pressable" data-action="sheet-tab" data-arg="'+v+'" aria-selected="'+(S.sheetTab===v)+'" aria-label="'+esc(l)+'">'+l+'</button>').join("")
+    +'</div>';
+  if(S.sheetTab==="lineup"){
+    body+='<p class="dim" style="margin-top:1rem;border-radius:.75rem;background:var(--surface2);padding:1.5rem .75rem;text-align:center;font-weight:700">'+t().lineupNotAnnounced+'</p>';
+  }else{
+    const hg=groupedScorers(m,m.home),ag=groupedScorers(m,m.away);
+    if(hg.length||ag.length){
+      body+='<div style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:.75rem">'
+        +[[m.home,hg],[m.away,ag]].map(([name,list])=>
+          '<div style="border-radius:.75rem;background:var(--surface2);padding:.625rem .75rem">'
+          +'<p class="dim" style="margin-bottom:.25rem;display:flex;align-items:center;gap:.25rem;font-size:.875rem;font-weight:900">'
+          +icon("goal",14,"accent")+esc(name)+'</p>'
+          +list.map(g=>'<button type="button" class="pressable" data-action="player" data-name="'+esc(g.player)+'" data-team="'+esc(g.team)+'" data-comp="'+m.compId+'" aria-label="'+esc(t().playerProfile+": "+g.player)+'" style="display:block;border-radius:.5rem;padding:.25rem 0;text-align:start;font-weight:700;line-height:1.4;text-decoration:underline dotted rgba(34,197,94,.6);text-underline-offset:2px">'+esc(scorerLine(g))+'</button>').join("")
+          +'</div>').join("")
+        +'</div>';
+    }
+    const events=[];
+    for(const s of (m.scorers||[]))events.push({type:"goal",name:s.own_goal?t().ownGoal:s.player,player:s.player,team:s.team,minute:s.minute,pen:s.penalty});
+    for(const c of (m.cards||[]))events.push({type:c.type,name:c.player,player:c.player,team:c.team,minute:c.minute});
+    events.sort((a,b)=>(a.minute??999)-(b.minute??999));
+    body+='<h3 style="margin:1rem 0 .5rem;font-size:1.125rem;font-weight:900">'+t().events+'</h3>';
+    if(events.length===0){
+      body+='<p class="dim" style="border-radius:.75rem;background:var(--surface2);padding:1.5rem .75rem;text-align:center;font-weight:700">'+t().noEvents+'</p>';
+    }else{
+      body+='<ul style="display:flex;flex-direction:column;gap:.5rem">'+events.map((e,i)=>
+        '<li class="event-row card-in" style="animation-delay:'+(Math.min(i,10)*40)+'ms">'
+        +(e.type==="goal"?icon("goal",18,"accent"):'<span class="card-rect '+e.type+'" style="height:1.25rem;width:.875rem;border-radius:3px;flex-shrink:0" aria-hidden="true"></span>')
+        +'<span style="min-width:0;flex:1">'
+        +'<button type="button" class="pressable" data-action="player" data-name="'+esc(e.player)+'" data-team="'+esc(e.team)+'" data-comp="'+m.compId+'" aria-label="'+esc(t().playerProfile+": "+e.player)+'" style="display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.125rem 0;text-align:start;font-weight:900;text-decoration:underline dotted rgba(34,197,94,.6);text-underline-offset:2px">'+esc(e.name)+(e.pen?" ("+t().penalty+")":"")+'</button>'
+        +'<span class="dim" style="font-size:.875rem;font-weight:600">'+esc(e.team)+'</span></span>'
+        +(e.minute!=null?'<span class="dim ltr" style="flex-shrink:0;font-weight:900">'+e.minute+"'</span>":"")
+        +'</li>').join("")+'</ul>';
+    }
+  }
+  return sheetWrap(m.home+" "+t().vs+" "+m.away,body);
+}
+function playerSheet(p){
+  const comp=compById(p.compId);
+  const inComp=playerTotals(p.name,p.team,p.compId);
+  const total=playerTotals(p.name,p.team,null);
+  const row=(l,v)=>'<div class="line" style="display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;border-radius:.75rem;background:var(--surface2);padding:.625rem .75rem">'
+    +'<dt class="dim" style="font-weight:700">'+l+'</dt><dd style="text-align:end;font-weight:900">'+v+'</dd></div>';
+  let body='<div style="display:flex;align-items:center;gap:1rem">'+avatar(p.name,64)
+    +'<div style="min-width:0"><p style="font-size:1.25rem;font-weight:900;line-height:1.3">'+esc(p.name)+'</p>'
+    +'<p class="dim" style="font-weight:700">'+esc(p.team)+' · '+esc(compName(comp))+'</p></div></div>'
+    +'<dl style="margin-top:1rem;display:flex;flex-direction:column;gap:.5rem">'
+    +row(t().age,t().ageNotRecorded)
+    +row(t().position,t().notRecorded)
+    +row(t().team,esc(p.team))
+    +row(t().shirt,"–")
+    +row(t().goals+' ('+esc(comp.shortAr||compName(comp))+')','<span class="ltr">'+inComp.goals+'</span>')
+    +row(t().assists,'<span class="ltr">'+inComp.assists+'</span>')
+    +(total.goals!==inComp.goals?row(t().goals+" · "+t().total,'<span class="ltr">'+total.goals+'</span>'):"")
+    +'</dl>';
+  return sheetWrap(t().playerProfile,body);
+}
+function calendarSheet(){
+  const cur=S.calCursor;
+  const first=new Date(Date.UTC(cur.y,cur.m,1));
+  const daysIn=new Date(Date.UTC(cur.y,cur.m+1,0)).getUTCDate();
+  const blanks=(first.getUTCDay()+6)%7;
+  const monthLabel=new Intl.DateTimeFormat(S.lang==="ar"?"ar-EG":"en-GB",{month:"long",year:"numeric",timeZone:"UTC"}).format(first);
+  const wdFmt=new Intl.DateTimeFormat(S.lang==="ar"?"ar-EG":"en-GB",{weekday:"short",timeZone:"UTC"});
+  const weekdays=Array.from({length:7},(_,i)=>wdFmt.format(new Date(Date.UTC(2024,0,1+i))));
+  let cells="";
+  for(let i=0;i<blanks;i++)cells+='<span></span>';
+  for(let d=1;d<=daysIn;d++){
+    const key=cur.y+"-"+String(cur.m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    const has=MATCH_DAYS.has(key),sel=key===S.selectedDay,isToday=key===todayKey();
+    cells+='<button type="button" class="cal-day pressable'+(has?" has":"")+(sel?" selected":"")+(isToday?" today":"")+'" data-action="pick-day" data-arg="'+key+'" aria-pressed="'+sel+'" aria-label="'+esc(fmtDay(key)+(has?" — "+t().hasMatches:""))+'">'
+      +'<span class="ltr">'+d+'</span>'+(has?'<span class="dot" aria-hidden="true"></span>':"")+'</button>';
+  }
+  const body='<div style="margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between">'
+    +'<button type="button" class="pressable" data-action="cal-shift" data-arg="-1" aria-label="'+esc(t().prevDay)+'" style="border-radius:.75rem;background:var(--surface2);padding:.625rem;display:flex">'+icon(S.lang==="ar"?"chevR":"chevL",19)+'</button>'
+    +'<p style="font-size:1.125rem;font-weight:900">'+esc(monthLabel)+'</p>'
+    +'<button type="button" class="pressable" data-action="cal-shift" data-arg="1" aria-label="'+esc(t().nextDay)+'" style="border-radius:.75rem;background:var(--surface2);padding:.625rem;display:flex">'+icon(S.lang==="ar"?"chevL":"chevR",19)+'</button>'
+    +'</div>'
+    +'<div class="cal-grid">'+weekdays.map(w=>'<span class="wd">'+esc(w)+'</span>').join("")+'</div>'
+    +'<div class="cal-grid view-in" style="margin-top:.25rem">'+cells+'</div>'
+    +'<div style="margin-top:1rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem">'
+    +'<p class="dim" style="display:flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:700"><span class="dot" aria-hidden="true"></span>'+t().hasMatches+'</p>'
+    +'<button type="button" class="btn-ghost pressable" data-action="pick-day" data-arg="'+todayKey()+'">'+t().backToToday+'</button>'
+    +'</div>';
+  return sheetWrap(t().pickDate,body);
+}
+function registerSheet(){
+  const body='<div style="text-align:center;padding:.5rem 0">'
+    +'<span class="gold" style="display:flex;justify-content:center">'+icon("eye",40)+'</span>'
+    +'<p style="margin-top:.75rem"><span class="preview-badge">'+t().previewBadge+'</span></p>'
+    +'<p style="margin-top:.75rem;font-weight:700;line-height:1.7">'+t().previewNote+'</p>'
+    +'<a class="fb-btn pressable" style="margin-top:1rem" href="https://www.facebook.com/profile.php?id=100093576049033" target="_blank" rel="noreferrer" aria-label="'+esc(t().fbPage)+'">'
+    +icon("external",16)+t().fbPage+'</a>'
+    +'<button type="button" class="btn-primary pressable" data-action="close-sheet" style="margin-top:1rem;width:100%">'+t().done+'</button>'
+    +'</div>';
+  return sheetWrap(t().registerTeam,body);
+}
+
+/* ---------------- render & events ---------------- */
+function applyTheme(){
+  const dark=S.theme==="dark"||(S.theme==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme=dark?"dark":"light";
+}
+function render(){
+  document.documentElement.lang=S.lang;
+  document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";
+  applyTheme();
+  let main="";
+  if(S.view==="matches")main=matchesView();
+  else if(S.view==="standings")main=standingsView();
+  else if(S.view==="stats")main=statsView();
+  else if(S.view==="news")main=newsView();
+  else if(S.view==="account")main=accountView();
+  else if(S.view==="competition")main=competitionView();
+  else if(S.view==="team")main=teamView();
+  const navView=["competition","team"].includes(S.view)
+    ?(S.view==="team"&&S.teamReturn==="competition"?"matches":S.teamReturn==="competition"?"matches":S.teamReturn)
+    :S.view;
+  const nav=[["matches",t().matches,"calendar"],["standings",t().standings,"list"],
+    ["stats",t().stats,"chart"],["news",t().news,"news"],["account",t().account,"user"]];
+  let sheet="";
+  if(S.sheet==="match"&&S.sheetMatch!=null)sheet=matchSheet(MATCHES[S.sheetMatch]);
+  else if(S.sheet==="player"&&S.sheetPlayer)sheet=playerSheet(S.sheetPlayer);
+  else if(S.sheet==="calendar")sheet=calendarSheet();
+  else if(S.sheet==="register")sheet=registerSheet();
+  document.getElementById("app").innerHTML=
+    '<main><div class="view-in" key="'+S.view+'">'+main+'</div></main>'
+    +'<nav class="bottom-nav" aria-label="Main"><div class="inner">'
+    +nav.map(([v,l,ic])=>'<button type="button" class="pressable" data-action="nav" data-arg="'+v+'" aria-label="'+esc(l)+'"'
+      +(navView===v?' aria-current="page"':"")+'>'+icon(ic,22)+l+'</button>').join("")
+    +'</div></nav>'+sheet;
+}
+function shiftSelectedDay(n){
+  const [y,m,d]=S.selectedDay.split("-").map(Number);
+  const dt=new Date(y,m-1,d+n);
+  S.selectedDay=dayKey(dt);
+}
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-action]");
+  if(!el)return;
+  const action=el.dataset.action,arg=el.dataset.arg;
+  if(action==="close-sheet"&&el.classList.contains("overlay")&&e.target.closest("[data-stop]"))return;
+  switch(action){
+    case "nav": S.view=arg; window.scrollTo(0,0); break;
+    case "lang": S.lang=S.lang==="ar"?"en":"ar"; break;
+    case "set-lang": S.lang=arg; break;
+    case "theme": S.theme=arg; break;
+    case "home-tab": S.homeTab=arg; break;
+    case "day-offset": S.selectedDay=offsetKey(Number(arg)); break;
+    case "shift-day": shiftSelectedDay(Number(arg)); break;
+    case "status-filter": S.statusFilter=arg; break;
+    case "collapse": S.collapsed.has(arg)?S.collapsed.delete(arg):S.collapsed.add(arg); break;
+    case "fav-comp": S.favComps.has(arg)?S.favComps.delete(arg):S.favComps.add(arg); el.classList.add("star-pop"); break;
+    case "fav-team": S.favTeams.has(arg)?S.favTeams.delete(arg):S.favTeams.add(arg); el.classList.add("star-pop"); break;
+    case "open-comp": S.openComp=arg; S.compTab="matches"; S.view="competition"; window.scrollTo(0,0); break;
+    case "back-competitions": S.view="matches"; S.homeTab="competitions"; window.scrollTo(0,0); break;
+    case "comp-page-switch": S.openComp=arg; break;
+    case "comp-tab": S.compTab=arg; break;
+    case "standings-comp": S.standingsComp=arg; break;
+    case "stats-comp": S.statsComp=arg; break;
+    case "stats-tab": S.statsTab=arg; break;
+    case "news-comp": S.newsComp=arg||null; break;
+    case "open-team":
+      S.teamReturn=S.view==="competition"?"competition":S.view;
+      S.openTeam=arg; S.view="team"; window.scrollTo(0,0); break;
+    case "back-team":
+      S.view=S.teamReturn==="competition"?"competition":S.teamReturn; window.scrollTo(0,0); break;
+    case "match": S.sheetMatch=Number(el.dataset.id); S.sheetTab="details"; S.sheet="match"; break;
+    case "sheet-tab": S.sheetTab=arg; break;
+    case "player":
+      e.stopPropagation();
+      S.sheetPlayer={name:el.dataset.name,team:el.dataset.team,compId:el.dataset.comp};
+      S.sheet="player"; break;
+    case "open-calendar": {
+      const [y,m]=S.selectedDay.split("-").map(Number);
+      S.calCursor={y,m:m-1}; S.sheet="calendar"; break; }
+    case "cal-shift": {
+      const dt=new Date(Date.UTC(S.calCursor.y,S.calCursor.m+Number(arg),1));
+      S.calCursor={y:dt.getUTCFullYear(),m:dt.getUTCMonth()}; break; }
+    case "pick-day": S.selectedDay=arg; S.sheet=null; break;
+    case "register": S.sheet="register"; break;
+    case "close-sheet": S.sheet=null; break;
+    default: return;
+  }
+  render();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&S.sheet){S.sheet=null;render();return}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="button"][data-action]')){
+    e.preventDefault(); e.target.click();
+  }
+});
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{
+  if(S.theme==="system")render();
+});
 render();
-</script></body></html>
+</script>
+</body>
+</html>
