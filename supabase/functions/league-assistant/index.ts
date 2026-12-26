@@ -79,7 +79,7 @@ Deno.serve(async (req) => {
   let reply = text.trim(), proposal = null;
   const pm = text.match(/```action\s*([\s\S]*?)```/);
   if (pm) { try { const p = JSON.parse(pm[1]);
-    if (ACTIONS.has(p.type)) { reply = text.replace(pm[0], "").trim();
+    if (ACTIONS.has(p.type) && p.type !== "other") { reply = text.replace(pm[0], "").trim();
       proposal = { type: p.type, summary: clean(p.summary, 300), payload: p.payload || {} }; } } catch { /* ignore */ } }
 
   let convId = body.conversationId || null;
