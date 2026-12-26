@@ -454,13 +454,18 @@ body{font-weight:400}h1,h2,.pts{font-weight:700!important}
 .oauth-btn.ready{opacity:1}.me{display:flex;align-items:center;gap:.75rem;margin:.75rem 0}.me img{width:3rem;height:3rem;border-radius:50%}
 .auth-err{color:var(--danger);font-weight:600}
 </style>
+<style>
+.eform{display:flex;flex-direction:column;gap:.6rem;margin-top:.5rem}.eform label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;font-weight:600}
+.eform input{font:inherit;font-size:16px;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:.6rem;padding:.65rem .75rem}
+.alinks{display:flex;justify-content:space-between;gap:.5rem}.alink{color:var(--accent);font-size:.8rem;font-weight:600}.amsg{font-weight:600;text-align:center}
+</style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 "use strict";
-const AUTH={user:null,on:{},error:false};
+const AUTH={user:null,on:{},error:false,mode:"in",msg:"",email:"",recovery:false};
 let PAL=0; try{PAL=(+localStorage.getItem("pal")||0)%4}catch(_){}
 document.documentElement.dataset.pal=PAL;
 /* Embedded snapshot data (30 matches) — exported from the league app. */
@@ -980,18 +985,43 @@ function newsView(){
     +'<div class="empty-box" style="margin-top:1.5rem">'+icon("news",40)
     +'<p class="t1" style="font-size:.9375rem">'+t().noNews+'</p></div></div>';
 }
+function emailForm(){
+  const ar=S.lang==="ar", L=(x,y)=>ar?x:y;
+  const mode=AUTH.recovery?"newpass":AUTH.mode;
+  const field=(name,type,label,auto,extra)=>'<label>'+label+'<input name="'+name+'" type="'+type+'" autocomplete="'+auto+'" required '+(extra||"")+'></label>';
+  const link=(m,label)=>'<button type="button" class="alink" data-action="auth-mode" data-arg="'+m+'">'+label+'</button>';
+  const submit={in:L("دخول","Sign in"),up:L("اعمل حساب","Create account"),reset:L("ابعت لينك تغيير الباسورد","Send reset link"),newpass:L("احفظ الباسورد الجديد","Save new password")}[mode];
+  return '<form class="eform" data-mode="'+mode+'">'
+    +(mode==="up"?field("name","text",L("الاسم","Name"),"name"):"")
+    +(mode!=="newpass"?field("email","email",L("البريد الإلكتروني","Email"),"email",'dir="ltr" value="'+esc(AUTH.email)+'"'):"")
+    +(mode!=="reset"?field("password","password",mode==="newpass"?L("الباسورد الجديد","New password"):L("الباسورد","Password"),mode==="in"?"current-password":"new-password",'dir="ltr"'+(mode==="in"?"":' minlength="8"')):"")
+    +'<button type="submit" class="btn-primary">'+submit+'</button>'
+    +(AUTH.msg?'<p role="status" class="amsg">'+esc(AUTH.msg)+'</p>':"")
+    +'<div class="alinks">'+(mode==="in"?link("up",L("معندكش حساب؟ سجّل","New here? Sign up"))+link("reset",L("نسيت الباسورد؟","Forgot password?")):mode==="newpass"?"":link("in",L("رجوع للدخول","Back to sign in")))+'</div></form>';
+}
+function authError(e){
+  const ar=S.lang==="ar";
+  const known={invalid_credentials:["الإيميل أو الباسورد غلط.","Wrong email or password."],
+    email_not_confirmed:["أكد إيميلك من الرسالة اللي وصلتك الأول.","Confirm your email first."],
+    email_address_not_authorized:["التسجيل بالإيميل لسه مش متاح، ادخل بجوجل.","Email sign-up is not available yet."],
+    over_email_send_rate_limit:["محاولات كتير، جرّب بعد شوية.","Too many emails, try again later."],
+    weak_password:["الباسورد ضعيف، اختار واحد أقوى.","Choose a stronger password."]}[e.code];
+  return known?known[ar?0:1]:(ar?"حصلت مشكلة، جرّب تاني.":"Something went wrong, try again.");
+}
 function authHtml(){
   const ar=S.lang==="ar", err=AUTH.error?'<p class="auth-err" role="alert">'+(ar?"الدخول ما تمش، جرّب تاني.":"Sign-in failed, please try again.")+'</p>':"";
-  if(AUTH.user){
+  if(AUTH.user&&!AUTH.recovery){
     const m=AUTH.user.user_metadata||{}, name=m.full_name||m.name||AUTH.user.email||"";
     return '<div class="me">'+(m.avatar_url?'<img alt="" referrerpolicy="no-referrer" src="'+esc(m.avatar_url)+'">':avatar(name,48))
       +'<div><b>'+esc(name)+'</b><p class="dim">'+esc(AUTH.user.email||"")+'</p></div></div>'
       +'<button type="button" class="btn-ghost" data-action="logout">'+(ar?"تسجيل الخروج":"Sign out")+'</button>';
   }
   const btn=(id,cls,letter,label)=>'<button type="button" class="oauth-btn'+(AUTH.on[id]?" ready":"")+'" data-action="login" data-arg="'+id+'"'+(AUTH.on[id]?"":" disabled")+'><span class="'+cls+'" aria-hidden="true">'+letter+'</span>'+label+'</button>';
-  const off=!AUTH.on.google&&!AUTH.on.facebook;
+  if(AUTH.recovery)return emailForm();
+  const off=!AUTH.on.email&&!AUTH.on.google&&!AUTH.on.facebook;
   return '<p class="dim" style="margin-top:.5rem">'+(off?(ar?"تسجيل الدخول لسه ما اتفعلش.":"Sign-in is not switched on yet."):(ar?"سجّل دخولك بحسابك.":"Sign in with your account."))+'</p>'+err
     +'<div class="oauth-row" style="margin-top:.6rem">'+btn("google","g","G",t().google)+btn("facebook","f","f",t().facebook)+'</div>'
+    +(AUTH.on.email?'<p class="legend">'+(ar?"أو بالبريد الإلكتروني":"or with email")+'</p>'+emailForm():"")
     +'<p class="legend"><a href="privacy.html">'+(ar?"سياسة الخصوصية":"Privacy policy")+'</a></p>';
 }
 function accountView(){
@@ -1384,7 +1414,7 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>
 const SB_URL="https://facfhplpwvbamchohjad.supabase.co", SB_KEY="sb_publishable_FCaiHXn58FbvQEBbiOW1hQ_1iKhInoP";
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
 if(sb){
-  sb.auth.onAuthStateChange((_,session)=>{AUTH.user=session?session.user:null;setTimeout(render,0)});
+  sb.auth.onAuthStateChange((ev,session)=>{AUTH.user=session?session.user:null;if(ev==="PASSWORD_RECOVERY"){AUTH.recovery=true;S.view="account"}setTimeout(render,0)});
   fetch(SB_URL+"/auth/v1/settings",{headers:{apikey:SB_KEY}}).then(r=>r.json()).then(j=>{AUTH.on=j.external||{};render()}).catch(()=>{});
 }
 if(/[?#&]error=/.test(window.location?location.href:""))AUTH.error=true;
@@ -1394,6 +1424,29 @@ document.addEventListener("click",async e=>{
   if(el.dataset.action==="logout"){await sb.auth.signOut();return}
   const {error}=await sb.auth.signInWithOAuth({provider:el.dataset.arg,options:{redirectTo:location.origin+location.pathname}});
   if(error){AUTH.error=true;render()}
+});
+document.addEventListener("click",e=>{
+  const el=e.target.closest('[data-action="auth-mode"]');
+  if(!el)return;
+  const i=document.querySelector('.eform input[name="email"]'); if(i)AUTH.email=i.value;
+  AUTH.mode=el.dataset.arg; AUTH.msg=""; render();
+});
+document.addEventListener("submit",async e=>{
+  const f=e.target.closest(".eform"); if(!f)return;
+  e.preventDefault(); if(!sb)return;
+  const d=Object.fromEntries(new FormData(f)), mode=f.dataset.mode, back=location.origin+location.pathname, ar=S.lang==="ar";
+  if(d.email)AUTH.email=d.email;
+  f.querySelector('[type="submit"]').disabled=true;
+  const r=mode==="up"?await sb.auth.signUp({email:d.email,password:d.password,options:{data:{full_name:d.name},emailRedirectTo:back}})
+    :mode==="reset"?await sb.auth.resetPasswordForEmail(d.email,{redirectTo:back})
+    :mode==="newpass"?await sb.auth.updateUser({password:d.password})
+    :await sb.auth.signInWithPassword({email:d.email,password:d.password});
+  AUTH.msg="";
+  if(r.error)AUTH.msg=authError(r.error);
+  else if(mode==="up"&&!r.data.session)AUTH.msg=ar?"بص في إيميلك ودوس على لينك التأكيد.":"Check your email for the confirmation link.";
+  else if(mode==="reset")AUTH.msg=ar?"لو الإيميل مسجل هيوصلك لينك.":"If the email is registered, a link is on its way.";
+  else if(mode==="newpass")AUTH.recovery=false;
+  render();
 });
 /* ---------------- motion ---------------- */
 let tapped=null,shown=null;
