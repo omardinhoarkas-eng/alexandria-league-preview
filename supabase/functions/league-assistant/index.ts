@@ -37,8 +37,10 @@ Deno.serve(async (req) => {
     return json({ message: "اتسجل التأكيد، والإجراء جاهز للتنفيذ من لوحة التحكم." });
   }
 
-  const nvidia = Deno.env.get("NVIDIA_API_KEY");
-  if (!nvidia) return json({ message: "المساعد لسه ما اتفعّلش: حط NVIDIA_API_KEY في أسرار Supabase Edge Functions." }, 503);
+  const keys = [Deno.env.get("NVIDIA_API_KEYS") || "", Deno.env.get("NVIDIA_API_KEY") || "",
+    Deno.env.get("NVIDIA_API_KEY_2") || "", Deno.env.get("NVIDIA_API_KEY_3") || ""]
+    .join(",").split(",").map((k) => k.trim()).filter(Boolean);
+  if (!keys.length) return json({ message: "المساعد لسه ما اتفعّلش: حط NVIDIA_API_KEY في أسرار Supabase Edge Functions." }, 503);
   const msgs = (Array.isArray(body.messages) ? body.messages : []).slice(-12)
     .filter((m: any) => ["user","assistant"].includes(m?.role) && clean(m.content))
     .map((m: any) => ({ role: m.role, content: clean(m.content) }));
@@ -63,17 +65,22 @@ Deno.serve(async (req) => {
   ].filter(Boolean).join("\n");
 
   let text = "", model = "";
-  for (const m of MODELS) {
-    try {
+  // Race every model x key combo (capped), first valid reply wins, failures skipped.
+  const combos = MODELS.flatMap((m) => keys.map((k) => ({ m, k }))).slice(0, 6);
+  try {
+    const winner = await Promise.any(combos.map(async ({ m, k }) => {
       const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
-        method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + nvidia },
-        body: JSON.stringify({ model: m, messages: [{ role: "system", content: system }, ...msgs], temperature: 0.4, max_tokens: 700, chat_template_kwargs: { enable_thinking: false } }), signal: AbortSignal.timeout(30000) });
-      if (!r.ok) continue;
+        method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + k },
+        body: JSON.stringify({ model: m, messages: [{ role: "system", content: system }, ...msgs], temperature: 0.4, max_tokens: 700, chat_template_kwargs: { enable_thinking: false } }),
+        signal: AbortSignal.timeout(30000) });
+      if (!r.ok) throw new Error(m + " HTTP " + r.status);
       const j = await r.json();
-      text = j?.choices?.[0]?.message?.content || ""; model = m;
-      if (text) break;
-    } catch { /* try next model */ }
-  }
+      const t = j?.choices?.[0]?.message?.content || "";
+      if (!t) throw new Error(m + " empty");
+      return { t, m };
+    }));
+    text = winner.t; model = winner.m;
+  } catch { /* all combos failed */ }
   if (!text) return json({ message: "الموديلات مش متاحة دلوقتي، جرّب تاني." }, 502);
 
   let reply = text.trim(), proposal = null;
