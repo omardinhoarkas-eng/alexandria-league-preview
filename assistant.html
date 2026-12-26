@@ -1,0 +1,70 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المساعد الشخصي · دوري نجوم الإسكندرية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
+<style>body{font-family:'IBM Plex Sans Arabic',system-ui;background:#070d1a;color:#fff;max-width:36rem;margin:auto;padding:.75rem;font-size:14px}a{color:#d9ac52}
+section,.card{background:#111a2e;border-radius:.8rem;padding:.75rem;margin:.6rem 0}h1{font-size:1.1rem}h2{font-size:.95rem;margin:0 0 .5rem}
+input,select,button{font:inherit;font-size:16px;border-radius:.5rem;border:1px solid #26324f;background:#1b2744;color:#fff;padding:.55rem;margin:.2rem 0;width:100%;box-sizing:border-box}
+button{background:#d9ac52;color:#171003;font-weight:700;border:0;cursor:pointer}button.s{width:auto;background:#1b2744;color:#fff}
+#msgs{display:flex;flex-direction:column;gap:.5rem;min-height:14rem}.m{max-width:90%;padding:.55rem .8rem;border-radius:.8rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.m.me{align-self:flex-start;background:#d9ac52;color:#171003}.m.bot{align-self:flex-end;background:#1b2744}
+.ch{display:flex;flex-wrap:wrap;gap:.3rem;margin:.3rem 0}.ch button{width:auto;margin:0}button:disabled{opacity:.45}
+.prop{border:1px solid #d9ac52}.row{display:flex;gap:.4rem}.row button{flex:1}</style></head>
+<body><h1>المساعد الشخصي · <a href="admin.html">لوحة التحكم</a> · <a href="./">الموقع</a></h1>
+<div id="msg" role="status"></div><div id="app">بيحمّل…</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+const sb=supabase.createClient("https://facfhplpwvbamchohjad.supabase.co","sb_publishable_FCaiHXn58FbvQEBbiOW1hQ_1iKhInoP");
+const $=q=>document.querySelector(q), esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let admin=null,context="",history=[],convId=null,busy=false;
+const ROLE={owner:"super_admin",organizer:"admin",manager:"team_manager"};
+async function load(){
+  const user=(await sb.auth.getSession()).data.session?.user;
+  if(!user){$("#app").innerHTML='<section>سجّل دخولك من صفحة "حسابي" في <a href="./">الموقع</a> وارجع هنا.</section>';return}
+  const [r,m,p]=await Promise.all([sb.from("roles").select("*"),sb.from("matches").select("*").order("id"),sb.from("players").select("*").order("number")]);
+  const mine=(r.data||[]).filter(x=>x.email===user.email.toLowerCase());
+  if(!mine.length){$("#app").innerHTML="<section>حسابك ملوش صلاحيات، المساعد للإدارة وإداريي الفرق بس.</section>";return}
+  const top=mine.find(x=>x.role==="owner")||mine.find(x=>x.role==="organizer")||mine[0];
+  admin={name:user.email.split("@")[0],team:top.team_key?top.team_key.split("|")[1]:"",role:ROLE[top.role]||"admin"};
+  const matches=m.data||[],players=p.data||[];
+  const recent=matches.slice(-40).map(x=>{const d=x.data;return d.competition+" | "+(d.date||"")+" | "+d.home+" "+(d.home_score??"-")+":"+(d.away_score??"-")+" "+d.away+" | "+x.status}).join("\n");
+  const squads={};players.forEach(pl=>{(squads[pl.team_key]=squads[pl.team_key]||[]).push((pl.number??"")+" "+pl.name+" ("+pl.position+")")});
+  context="الماتشات (الأحدث):\n"+recent+"\n\nالقوايم:\n"+Object.entries(squads).map(([k,v])=>k+": "+v.join("، ")).join("\n");
+  draw();
+}
+function draw(){
+  $("#app").innerHTML='<section><div id="msgs"></div>'
+    +'<div class="ch">'+["راجع قايمة فريقي وقولي ناقصها إيه","اقترح تشكيل أساسي 11 وبدلاء للماتش الجاي","ساعدني أحدّث نتيجة ماتش لايف","إيه آخر النتايج والترتيب؟"].map(q=>'<button type="button" class="s" data-q="'+esc(q)+'">'+esc(q)+"</button>").join("")+"</div>"
+    +'<form id="f"><input id="in" placeholder="اكتب طلبك بالعامية…" autocomplete="off"><button id="send">ابعت</button></form>'
+    +"<small>المساعد بيقترح بس، وأي إجراء مش بيتنفذ غير لما تأكده بنفسك. بيفتكر تفضيلاتك ودروسك من مرة للتانية.</small></section>";
+  add("bot","أهلًا يا "+admin.name+" 👋 أنا مساعدك الشخصي في الدوري. اسألني عن القوايم والتشكيل والنتايج، أو قولي مهمة وأنا أجهزها لك للتأكيد.");
+  $("#f").onsubmit=e=>{e.preventDefault();const v=$("#in").value.trim();$("#in").value="";if(v)send(v)};
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>send(b.dataset.q));
+}
+function add(who,text){const d=document.createElement("div");d.className="m "+who;d.textContent=text;$("#msgs").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});return d}
+async function send(text){
+  if(busy)return;busy=true;$("#send").disabled=true;add("me",text);history.push({role:"user",content:text});
+  const wait=add("bot","بفكّر…");
+  try{
+    const r=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({admin,context,messages:history,conversationId:convId})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){wait.textContent=j.message||"المساعد مش متاح دلوقتي، جرّب تاني بعد شوية.";return}
+    convId=j.conversationId||convId;wait.textContent=j.reply;history.push({role:"assistant",content:j.reply});
+    if(j.proposal)proposal(j.proposal);
+  }catch(e){wait.textContent="المساعد بيشتغل من نسخة Vercel بس، افتحه من هناك."}
+  finally{busy=false;const b=$("#send");if(b)b.disabled=false}
+}
+function proposal(p){
+  const c=document.createElement("section");c.className="card prop";
+  c.innerHTML="<h2>اقتراح إجراء</h2><p>"+esc(p.summary)+'</p><div class="row"><button type="button">تأكيد</button><button type="button" class="s">رفض</button></div>';
+  $("#msgs").appendChild(c);c.scrollIntoView({behavior:"smooth"});
+  const[yes,no]=c.querySelectorAll("button");
+  no.onclick=()=>{c.innerHTML="<p>اترفض، ما اتنفذش حاجة.</p>"};
+  yes.onclick=async()=>{yes.disabled=no.disabled=true;
+    try{const r=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({admin,conversationId:convId,action:{type:p.type,summary:p.summary,payload:p.payload},confirmed:true})});
+      const j=await r.json().catch(()=>({}));
+      c.innerHTML="<p>"+esc(r.ok?(j.message||"اتسجل التأكيد."):("ما اتسجلش: "+(j.message||r.status)))+"</p>";
+    }catch(e){c.innerHTML="<p>ما وصلش للسيرفر، جرّب من نسخة Vercel.</p>"}};
+}
+load();
+</script></body></html>
