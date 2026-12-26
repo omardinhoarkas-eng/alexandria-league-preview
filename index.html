@@ -392,7 +392,9 @@ main{max-width:42rem;padding:0 .75rem 6rem}
 @keyframes pop{45%{transform:scale(1.6) rotate(20deg)}}
 .star-btn.popped svg{animation:pop .45s}
 ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.85,.2,1)}
-html[data-vt="slide"] main{view-transition-name:page}
+html[data-vt="slide"] .pagewrap{view-transition-name:page}
+html[data-vt="slide"] .appbar{view-transition-name:bar}
+html[data-vt="slide"] .side{view-transition-name:side}
 html[data-vt="slide"] .bottom-nav{view-transition-name:nav}
 html[data-vt="slide"] .days button[aria-pressed="true"]{view-transition-name:daysel}
 html[data-vt="slide"] .tabs button[aria-selected="true"]::after{view-transition-name:tabline}
@@ -460,6 +462,11 @@ body{font-weight:400}h1,h2,.pts{font-weight:700!important}
 .alinks{display:flex;justify-content:space-between;gap:.5rem}.alink{color:var(--accent);font-size:.8rem;font-weight:600}.amsg{font-weight:600;text-align:center}
 </style>
 <style>.lv{color:#f04448}.adm{display:block;text-align:center;margin-bottom:.5rem;text-decoration:none}.ph-img{width:34px;height:34px;border-radius:50%;object-fit:cover}.pl small{display:block;color:var(--dim);font-size:.65rem}</style>
+<style>html{scrollbar-gutter:stable}.pagewrap{min-height:80vh}.stream{display:inline-block;text-decoration:none;padding:.6rem 1.2rem}
+::view-transition-old(bar),::view-transition-old(side),::view-transition-old(nav){display:none}
+::view-transition-new(bar),::view-transition-new(side),::view-transition-new(nav),::view-transition-group(bar),::view-transition-group(side),::view-transition-group(nav){animation:none}
+@media(min-width:900px){.shell{grid-template-columns:19rem minmax(0,1fr);width:min(62rem,100% - 2rem);margin:auto}.shell main{max-width:none}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -637,6 +644,7 @@ const compName=c=>S.lang==="ar"?c.nameAr:c.nameEn;
 const compSeason=c=>S.lang==="ar"?c.seasonAr:c.seasonEn;
 const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function fmtDay(key){
+  if(!key)return S.lang==="ar"?"لم يحدد":"TBD";
   const [y,m,d]=key.split("-").map(Number);
   return new Intl.DateTimeFormat(S.lang==="ar"?"ar-EG":"en-GB",
     {weekday:"long",day:"numeric",month:"long",timeZone:"UTC"})
@@ -775,7 +783,7 @@ function squadOf(team){
   const names=new Map();
   for(const p of PLAYERS) if(p.team_key===team.key)names.set(p.name,true);
   for(const m of matchesOf(team.compId)){
-    for(const s of (m.scorers||[])) if(s.team===team.name&&!s.own_goal)names.set(s.player,true);
+    for(const s of (m.scorers||[])) if(s.team===team.name){if(!s.own_goal)names.set(s.player,true);if(s.assist)names.set(s.assist,true)}
     for(const c of (m.cards||[])) if(c.team===team.name)names.set(c.player,true);
   }
   return[...names.keys()].sort((a,b)=>a.localeCompare(b,"ar"))
@@ -791,8 +799,8 @@ function matchCard(m){
     if(!isHome)parts.reverse();
     return '<span class="side-team'+(isHome?" h":"")+(win?" win":"")+'">'+parts.join("")+'</span>';
   };
-  const ar=S.lang==="ar", past=!m.finished&&m.date<todayKey();
-  const status=m.live?'<b class="lv">'+(ar?"مباشر":"LIVE")+"</b>":m.finished?(ar?"انتهى":"FT"):past?(ar?"بدون نتيجة":"No result"):(ar?"لسه":"Soon");
+  const ar=S.lang==="ar", past=!m.finished&&m.date&&m.date<todayKey();
+  const status=m.live?'<b class="lv">'+(ar?"مباشر":"LIVE")+"</b>":m.state==="postponed"?(ar?"متأجل":"PPD"):!m.date?(ar?"لم يحدد":"TBD"):m.finished?(ar?"انتهى":"FT"):past?(ar?"بدون نتيجة":"No result"):(ar?"لسه":"Soon");
   return '<button type="button" class="row" data-action="match" data-id="'+MATCHES.indexOf(m)+'">'
     +(S.view==="matches"?"":'<span class="date">'+esc(fmtDay(m.date))+'</span>')
     +'<span class="st">'+status+'</span>'+side(m.home,true)
@@ -828,6 +836,8 @@ function registerCta(){
 }
 function visibleDayMatches(){
   return MATCHES.filter(m=>{
+    if(S.statusFilter==="live")return !!m.live;
+    if(m.live&&S.statusFilter==="all"&&S.homeTab==="all")return false;
     if(m.date!==S.selectedDay)return false;
     if(S.statusFilter==="finished")return m.finished;
     if(S.statusFilter==="upcoming")return !m.finished;
@@ -838,10 +848,7 @@ function visibleDayMatches(){
 function matchesView(){
   const dayOffset=S.selectedDay===todayKey()?0:S.selectedDay===offsetKey(-1)?-1:S.selectedDay===offsetKey(1)?1:null;
   const loc=S.lang==="ar"?"ar-EG":"en-GB";
-  let h='<header class="appbar"><img class="logo" alt="" src="'+document.querySelector('link[rel=icon]').href+'"><div class="t"><h1>'+t().league+'</h1><p>'+t().leagueSub+'</p></div>'
-    +'<button type="button" data-action="pal" aria-label="الألوان">🎨 '+(PAL+1)+'</button>'
-    +'<button type="button" data-action="open-calendar" aria-label="'+esc(t().pickDate)+'">'+icon("calendar",18)+'</button>'
-    +'<button type="button" data-action="lang" aria-label="'+esc(t().language)+'">'+(S.lang==="ar"?"EN":"عربي")+'</button></header>'
+  let h=''
     +'<div class="tabs" role="tablist">'+[["all",t().all],["favourites",t().favourites],["competitions",t().competitions]].map(([v,l])=>
       '<button type="button" role="tab" data-action="home-tab" data-arg="'+v+'" aria-selected="'+(S.homeTab===v)+'">'+l+'</button>').join("")+'</div>';
   if(S.homeTab!=="competitions"){
@@ -1133,14 +1140,14 @@ function teamView(){
   const table=computeStandings(team.compId), pos=table.findIndex(r=>r.team.name===team.name)+1, row=table[pos-1];
   const all=matchesOf(team.compId).filter(m=>m.home===team.name||m.away===team.name);
   const done=all.filter(m=>m.finished).sort((x,y)=>y.date.localeCompare(x.date));
-  const next=all.filter(m=>!m.finished&&m.date>=todayKey()).sort((x,y)=>x.date.localeCompare(y.date));
-  const missing=all.filter(m=>!m.finished&&m.date<todayKey());
+  const next=all.filter(m=>!m.finished&&(m.state==="postponed"||!m.date||m.date>=todayKey())).sort((x,y)=>x.date.localeCompare(y.date));
+  const missing=all.filter(m=>!m.finished&&m.state!=="postponed"&&m.date&&m.date<todayKey());
   const squad=squadOf(team).sort((x,y)=>y.goals-x.goals||x.name.localeCompare(y.name,"ar"));
   const card=(title,body)=>'<section class="tc"><h2>'+title+'</h2>'+body+'</section>';
   const empty=x=>'<p class="empty-line">'+x+'</p>';
   const list=(ms,x)=>ms.length?ms.map(m=>matchCard(m)).join(""):empty(x);
   const player=(pl,i)=>'<button type="button" class="pl" data-action="player" data-name="'+esc(pl.name)+'" data-team="'+esc(team.name)+'" data-comp="'+team.compId+'">'
-    +(pl.info&&pl.info.photo_url?'<img class="ph-img" alt="" src="'+esc(pl.info.photo_url)+'">':avatar(pl.name,34))+'<span class="n">'+(pl.info&&pl.info.number!=null?'<bdi>'+pl.info.number+'</bdi> · ':'')+esc(pl.name)+(pl.info&&pl.info.position?'<small>'+esc(pl.info.position)+'</small>':'')+'</span><b>'+pl.goals+'</b><span>'+pl.yellow+'</span><span>'+pl.red+'</span></button>';
+    +(pl.info&&pl.info.photo_url?'<img class="ph-img" alt="" src="'+esc(pl.info.photo_url)+'">':avatar(pl.name,34))+'<span class="n">'+(pl.info&&pl.info.number!=null?'<bdi>'+pl.info.number+'</bdi> · ':'')+esc(pl.name)+'<small>'+esc((pl.info&&pl.info.position)||"")+(n=>n?' · '+(S.lang==="ar"?'صناعة ':'assists ')+n:'')(matchesOf(team.compId).reduce((n,m)=>n+(m.scorers||[]).filter(x=>x.team===team.name&&x.assist===pl.name).length,0))+'</small>'+'</span><b>'+pl.goals+'</b><span>'+pl.yellow+'</span><span>'+pl.red+'</span></button>';
   const head='<div class="pl ph"><span class="n">'+L("اللاعب","Player")+'</span><b>'+L("أهداف","Goals")+'</b><span><i class="card-rect yellow sm"></i></span><span><i class="card-rect red sm"></i></span></div>';
   let body="";
   if(S.teamTab==="matches"){
@@ -1195,7 +1202,7 @@ function matchSheet(m){
     +'<div class="match-center" style="min-width:5rem">'
     +(m.finished
       ?'<span class="status-pill">'+t().finished+'</span>'+resultHtml(m)
-      :'<span class="status-pill upcoming">'+t().scheduled+'</span><span class="vs" style="font-size:1.125rem">'+t().vs+'</span>')
+      :'<span class="status-pill upcoming">'+(m.state==="postponed"?(S.lang==="ar"?"متأجل":"Postponed"):t().scheduled)+'</span><span class="vs" style="font-size:1.125rem">'+t().vs+'</span>')
     +'</div>'
     +'<div class="match-team">'+crest(away,64)+'<p style="font-weight:900;line-height:1.3">'+esc(m.away)+'</p></div>'
     +'</div>';
@@ -1204,6 +1211,9 @@ function matchSheet(m){
       +'<a class="fb-btn pressable" href="'+esc(m.source_url)+'" target="_blank" rel="noreferrer" aria-label="'+esc(t().fbPost)+'">'
       +icon("external",16)+t().fbPost+'</a></div>';
   }
+  if(/^https:\/\//.test(m.stream_url||""))body+='<p style="text-align:center;margin-top:.6rem"><a class="btn-primary stream" target="_blank" rel="noopener noreferrer" href="'+esc(m.stream_url)+'">▶ '+(S.lang==="ar"?(m.live?"شاهد البث المباشر":"رابط البث"):"Watch stream")+'</a></p>';
+  const as=(m.scorers||[]).filter(x=>x.assist);
+  if(as.length)body+='<p class="legend">'+(S.lang==="ar"?"صناعة الأهداف: ":"Assists: ")+as.map(x=>esc(x.assist)+" ("+esc(x.team)+")").join(" · ")+'</p>';
   body+='<div class="seg seg-2" style="margin-top:1rem" role="tablist" aria-label="'+esc(t().lineup)+'">'
     +[["details",t().matchDetails],["lineup",t().lineup]].map(([v,l])=>
       '<button type="button" role="tab" class="pressable" data-action="sheet-tab" data-arg="'+v+'" aria-selected="'+(S.sheetTab===v)+'" aria-label="'+esc(l)+'">'+l+'</button>').join("")
@@ -1314,6 +1324,16 @@ function sidebar(){
     +'</section><section><h2>'+t().standings+' · '+esc(S.lang==="ar"?c.shortAr:c.shortEn||compName(c))+'</h2>'+computeStandings(c.id).slice(0,8).map((r,i)=>'<button type="button" data-action="open-team" data-arg="'+esc(r.team.key)+'"><span>'+(i+1)+'</span>'+crest(r.team,18)+'<span class="n">'+esc(r.team.name)+'</span><b>'+r.pts+'</b></button>').join("")+'</section></aside>';
 }
 let lastKey=null,lastSheet=null,popped=null;
+const section=(title,list)=>list.length?'<section class="tc"><h2>'+title+'</h2>'+list.map(m=>matchCard(m)).join("")+'</section>':"";
+const liveSection=()=>S.statusFilter==="all"?section('<span class="lv">● '+(S.lang==="ar"?"مباشر الآن":"Live now")+'</span>',MATCHES.filter(m=>m.live)):"";
+const pendingSection=()=>S.statusFilter==="all"||S.statusFilter==="upcoming"?section(S.lang==="ar"?"مؤجلة وبدون ميعاد":"Postponed / no date",MATCHES.filter(m=>m.state==="postponed"||!m.date)):"";
+function appbar(){
+  return '<header class="appbar"><img class="logo" alt="" src="'+document.querySelector('link[rel=icon]').href+'"><div class="t"><h1>'+t().league+'</h1><p>'+t().leagueSub+'</p></div>'
+    +'<button type="button" data-action="pal" aria-label="الألوان">🎨 '+(PAL+1)+'</button>'
+    +'<button type="button" data-action="open-calendar" aria-label="'+esc(t().pickDate)+'">'+icon("calendar",18)+'</button>'
+    +'<button type="button" data-action="lang" aria-label="'+esc(t().language)+'">'+(S.lang==="ar"?"EN":"عربي")+'</button></header>'
+    ;
+}
 function paint(){
   document.documentElement.lang=S.lang;
   document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";
@@ -1342,7 +1362,7 @@ function paint(){
   app.className=(first?"first ":"")+(S.sheet&&S.sheet===lastSheet?"still":"");
   lastKey=key; lastSheet=S.sheet;
   app.innerHTML=
-    '<div class="shell">'+sidebar()+'<main><div class="'+(changed?"anim":"")+'">'+main+'</div></main></div>'
+    '<div class="shell">'+sidebar()+'<main>'+(["competition","team"].includes(S.view)?"":appbar())+'<div class="pagewrap'+(changed?" anim":"")+'">'+(S.view==="matches"&&S.homeTab==="all"?liveSection():"")+main+(S.view==="matches"&&S.homeTab==="all"?pendingSection():"")+'</div></main></div>'
     +'<nav class="bottom-nav" aria-label="Main"><div class="inner">'
     +nav.map(([v,l,ic])=>'<button type="button" class="pressable" data-action="nav" data-arg="'+v+'" aria-label="'+esc(l)+'"'
       +(navView===v?' aria-current="page"':"")+'>'+icon(ic,22)+l+'</button>').join("")
@@ -1458,10 +1478,10 @@ async function loadData(){
   if(m.data&&m.data.length){
     MATCHES.length=0; MATCH_DAYS.clear();
     for(const row of m.data){
-      const x={...row.data,live:row.status==="live"};
+      const x={...row.data,date:row.data.date||"",state:row.status,live:row.status==="live"};
       x.compId=COMP_BY_DATA_NAME[x.competition]||"pro";
       x.finished=row.status!=="scheduled"&&x.home_score!=null;
-      teamOf(x.compId,x.home);teamOf(x.compId,x.away);MATCHES.push(x);MATCH_DAYS.add(x.date);
+      teamOf(x.compId,x.home);teamOf(x.compId,x.away);MATCHES.push(x);if(x.date)MATCH_DAYS.add(x.date);
     }
   }
   render();
