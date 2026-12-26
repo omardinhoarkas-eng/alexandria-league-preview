@@ -25,7 +25,7 @@ async function load(){
   const top=mine.find(x=>x.role==="owner")||mine.find(x=>x.role==="organizer")||mine[0];
   admin={name:user.email.split("@")[0],team:top.team_key?top.team_key.split("|")[1]:"",role:ROLE[top.role]||"admin"};
   const matches=m.data||[],players=p.data||[];
-  const recent=matches.slice(-40).map(x=>{const d=x.data;return d.competition+" | "+(d.date||"")+" | "+d.home+" "+(d.home_score??"-")+":"+(d.away_score??"-")+" "+d.away+" | "+x.status}).join("\n");
+  const recent=matches.slice(-15).map(x=>{const d=x.data;return d.competition+" | "+(d.date||"")+" | "+d.home+" "+(d.home_score??"-")+":"+(d.away_score??"-")+" "+d.away+" | "+x.status}).join("\n");
   const squads={};players.forEach(pl=>{(squads[pl.team_key]=squads[pl.team_key]||[]).push((pl.number??"")+" "+pl.name+" ("+pl.position+")")});
   context="الماتشات (الأحدث):\n"+recent+"\n\nالقوايم:\n"+Object.entries(squads).map(([k,v])=>k+": "+v.join("، ")).join("\n");
   draw();

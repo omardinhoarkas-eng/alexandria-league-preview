@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
     try {
       const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
         method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + nvidia },
-        body: JSON.stringify({ model: m, messages: [{ role: "system", content: system }, ...msgs], temperature: 0.4, max_tokens: 1200 }) });
+        body: JSON.stringify({ model: m, messages: [{ role: "system", content: system }, ...msgs], temperature: 0.4, max_tokens: 700 }) });
       if (!r.ok) continue;
       const j = await r.json();
       text = j?.choices?.[0]?.message?.content || ""; model = m;
