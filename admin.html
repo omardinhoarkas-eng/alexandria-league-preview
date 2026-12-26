@@ -1,0 +1,109 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة تحكم الدوري</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700&display=swap">
+<style>body{font-family:Alexandria,system-ui;background:#070d1a;color:#fff;max-width:36rem;margin:auto;padding:.75rem;font-size:14px}a{color:#d9ac52}
+section,.card{background:#111a2e;border-radius:.8rem;padding:.75rem;margin:.6rem 0}h1{font-size:1.1rem}h2{font-size:.95rem;margin:0 0 .5rem}
+input,select,button{font:inherit;font-size:16px;border-radius:.5rem;border:1px solid #26324f;background:#1b2744;color:#fff;padding:.55rem;margin:.2rem 0;width:100%;box-sizing:border-box}
+button{background:#d9ac52;color:#171003;font-weight:700;border:0;cursor:pointer}button.s{width:auto;background:#1b2744;color:#fff}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-bottom:1px solid #26324f}.score{font-size:1.6rem;text-align:center}</style></head>
+<body><h1>لوحة تحكم الدوري · <a href="./">الموقع</a></h1><div id="msg" role="status"></div><div id="app">بيحمّل…</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+const sb=supabase.createClient("https://facfhplpwvbamchohjad.supabase.co","sb_publishable_FCaiHXn58FbvQEBbiOW1hQ_1iKhInoP");
+const COMP={"دوري المحترفين (السن المفتوح)":"pro","Alex Pro Liga - دوري النخبة (الموسم الثالث)":"alex"};
+const COMPNAME={pro:"دوري المحترفين",alex:"دوري النخبة"};
+const TYPES={goal:"هدف",penalty:"ضربة جزاء (هدف)",own_goal:"هدف عكسي (يتحسب للفريق المختار)",yellow:"إنذار",red:"طرد"};
+const $=q=>document.querySelector(q), esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let user,roles=[],matches=[],players=[],tab="matches",sel=null,team="";
+const is=(...r)=>roles.some(x=>r.includes(x.role)), org=()=>is("owner","organizer");
+const say=t=>{$("#msg").textContent=t};
+const check=r=>{if(r.error){say("ما اتحفظش: "+r.error.message);return false}say("");return true};
+const key=(m,n)=>(COMP[m.competition]||"pro")+"|"+n;
+const teams=()=>[...new Set(matches.flatMap(r=>[key(r.data,r.data.home),key(r.data,r.data.away)]))].sort();
+const teamLabel=k=>{const [c,n]=k.split("|");return n+" — "+COMPNAME[c]};
+const opts=(a,v,f=x=>x)=>a.map(x=>'<option value="'+esc(x)+'"'+(x===v?" selected":"")+'>'+esc(f(x))+'</option>').join("");
+async function load(){
+  user=(await sb.auth.getSession()).data.session?.user;
+  if(!user){$("#app").innerHTML='<section>سجّل دخولك من صفحة "حسابي" في <a href="./">الموقع</a> وارجع هنا.</section>';return}
+  const [r,m,p]=await Promise.all([sb.from("roles").select("*"),sb.from("matches").select("*").order("id"),sb.from("players").select("*").order("number")]);
+  const email=user.email.toLowerCase(); window.allRoles=r.data||[]; roles=allRoles.filter(x=>x.email===email);
+  matches=m.data||[]; players=p.data||[]; draw();
+}
+function draw(){
+  if(!roles.length){$("#app").innerHTML="<section>حسابك ("+esc(user.email)+") ملوش صلاحيات. اطلب من مدير المسابقة يضيفك.</section>";return}
+  const tabs=[org()&&["matches","الماتشات"],["squad","القوايم"],org()&&["roles","الصلاحيات"]].filter(Boolean);
+  if(!tabs.some(t=>t[0]===tab))tab=tabs[0][0];
+  let h='<div style="display:flex;gap:.4rem">'+tabs.map(([v,l])=>'<button data-tab="'+v+'" class="'+(v===tab?"":"s")+'">'+l+'</button>').join("")+'</div>';
+  if(tab==="matches"){
+    const r=matches.find(x=>x.id===sel);
+    if(!matches.length&&is("owner"))h+='<section><button data-do="import">استيراد الماتشات الحالية من الموقع</button></section>';
+    if(r){const d=r.data, ev=[...d.scorers.map((e,i)=>({...e,k:"scorers",i,type:e.own_goal?"own_goal":e.penalty?"penalty":"goal"})),...d.cards.map((e,i)=>({...e,k:"cards",i}))];
+      h+='<section><button class="s" data-do="close">→ كل الماتشات</button><div class="score">'+esc(d.home)+' <bdi>'+(d.home_score??"-")+'</bdi> : <bdi>'+(d.away_score??"-")+'</bdi> '+esc(d.away)+'</div>';
+      h+=r.status==="scheduled"?'<button data-do="start">ابدأ الماتش (مباشر)</button><button class="s" data-do="end">سجّل كماتش منتهي</button>':r.status==="live"?'<button data-do="end">إنهاء المباراة</button>':'<button class="s" data-do="start">إعادة فتح الماتش</button>';
+      if(r.status!=="scheduled"){
+        h+='<div class="card"><h2>إضافة بالصوت</h2><div class="g"><button data-do="mic">🎙️ اتكلم</button><button data-do="ai">حلّل الجملة</button></div><input id="say" placeholder="مثال: هدف للورديان سجله بازوكا في الدقيقة 12"></div>'
+        +'<form id="ev"><select name="type">'+opts(Object.keys(TYPES),"goal",x=>TYPES[x])+'</select><select name="team">'+opts([d.home,d.away])+'</select><input name="player" list="pl" placeholder="اسم اللاعب" required><input name="minute" type="number" min="0" max="130" placeholder="الدقيقة"><datalist id="pl">'+players.filter(p=>p.team_key===key(d,d.home)||p.team_key===key(d,d.away)).map(p=>'<option value="'+esc(p.name)+'">').join("")+'</datalist><button>أضف الحدث</button></form>';
+      }
+      h+=ev.map(e=>'<div class="li"><span>'+TYPES[e.type].split(" (")[0]+" · "+esc(e.player)+" · "+esc(e.team)+(e.minute!=null?" · "+Number(e.minute)+"'":"")+'</span><button class="s" data-del="'+e.k+":"+e.i+'">حذف</button></div>').join("")+'</section>';
+    }else{
+      h+='<section><h2>ماتش جديد</h2><form id="nm"><select name="competition">'+opts(Object.keys(COMP),"",x=>COMPNAME[COMP[x]])+'</select><div class="g"><input name="home" list="tm" placeholder="الفريق الأول" required><input name="away" list="tm" placeholder="الفريق التاني" required></div><input name="date" type="date" required><datalist id="tm">'+[...new Set(teams().map(k=>k.split("|")[1]))].map(n=>'<option value="'+esc(n)+'">').join("")+'</datalist><button>أضف الماتش</button></form></section><section>'
+        +[...matches].sort((a,b)=>b.data.date.localeCompare(a.data.date)).map(r=>'<div class="li"><span>'+esc(r.data.home)+" × "+esc(r.data.away)+"<br><small><bdi>"+esc(r.data.date)+"</bdi>"+(r.status==="live"?" · 🔴 مباشر":"")+'</small></span><button class="s" data-open="'+r.id+'">فتح</button></div>').join("")+'</section>';
+    }
+  }else if(tab==="squad"){
+    const mine=org()?teams():roles.map(r=>r.team_key); if(!mine.includes(team))team=mine[0]||"";
+    h+='<section><select id="team">'+opts(mine,team,teamLabel)+'</select><form id="pf"><input name="name" placeholder="اسم اللاعب" required><div class="g"><input name="number" type="number" min="0" max="999" placeholder="رقم القميص"><select name="position">'+opts(["حارس مرمى","دفاع","وسط","هجوم"])+'</select></div><input name="birth_year" type="number" min="1940" max="2025" placeholder="سنة الميلاد"><label>صورة اللاعب<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button>حفظ اللاعب</button></form><small>لو كتبت اسم موجود، بياناته بتتحدث.</small>'
+      +players.filter(p=>p.team_key===team).map(p=>'<div class="li"><span>'+esc(p.number??"")+" "+esc(p.name)+" · "+esc(p.position)+'</span><button class="s" data-rm="'+p.id+'">حذف</button></div>').join("")+'</section>';
+  }else{
+    h+='<section><h2>إضافة صلاحية بالإيميل</h2><form id="rf"><input name="email" type="email" dir="ltr" placeholder="name@gmail.com" required><select name="role">'+opts(is("owner")?["manager","organizer"]:["manager"],"",x=>x==="manager"?"إداري فريق":"مدير مسابقة")+'</select><select name="team_key"><option value="">اختار الفريق (للإداري)</option>'+opts(teams(),"",teamLabel)+'</select><button>إضافة</button></form>'
+      +allRoles.map((r,i)=>'<div class="li"><span><bdi>'+esc(r.email)+"</bdi><br><small>"+({owner:"المالك",organizer:"مدير مسابقة",manager:"إداري "+esc(r.team_key&&teamLabel(r.team_key))})[r.role]+'</small></span>'+(r.role==="owner"?"":'<button class="s" data-unrole="'+i+'">حذف</button>')+'</div>').join("")+'</section>';
+  }
+  $("#app").innerHTML=h;
+}
+/* every change goes through here; refuses to overwrite someone else's newer edit */
+async function save(r,change){
+  const d=structuredClone(r.data); d.scorers||=[]; d.cards||=[]; let status=change(d)||r.status;
+  const res=await sb.from("matches").update({data:d,status}).eq("id",r.id).eq("updated_at",r.updated_at).select();
+  if(check(res)&&!res.data.length)say("الماتش اتعدل من حد تاني، راجع وحاول تاني.");
+  await load();
+}
+const bump=(d,t,n)=>{const k=t===d.home?"home_score":"away_score";d[k]=Math.max(0,(d[k]||0)+n)};
+const cur=()=>matches.find(x=>x.id===sel);
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button"); if(!b)return; const x=b.dataset;
+  if(x.tab){tab=x.tab;draw()}
+  if(x.open){sel=+x.open; const r=cur(); r.data.scorers||=[]; r.data.cards||=[]; draw()}
+  if(x.do==="close"){sel=null;draw()}
+  if(x.do==="start")save(cur(),d=>{d.home_score??=0;d.away_score??=0;return "live"});
+  if(x.do==="end"&&confirm("تأكيد إنهاء المباراة؟"))save(cur(),d=>{d.home_score??=0;d.away_score??=0;return "finished"});
+  if(x.del&&confirm("حذف الحدث؟")){const [k,i]=x.del.split(":");save(cur(),d=>{const [ev]=d[k].splice(+i,1);if(k==="scorers")bump(d,ev.team,-1)})}
+  if(x.rm&&confirm("حذف اللاعب؟")){check(await sb.from("players").delete().eq("id",x.rm));load()}
+  if(x.unrole&&confirm("حذف الصلاحية؟")){const r=allRoles[x.unrole];check(await sb.from("roles").delete().match(r));load()}
+  if(x.do==="import"){b.disabled=true;
+    const src=await (await fetch("index.html",{cache:"no-store"})).text(), list=JSON.parse(src.match(/const MATCHES = (\[[\s\S]*?\]);\r?\n/)[1]);
+    check(await sb.from("matches").insert(list.map(data=>({data,status:data.home_score!=null&&data.away_score!=null?"finished":"scheduled"}))));load()}
+  if(x.do==="mic"){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!R){say("المتصفح ده مش بيدعم الصوت، اكتب الجملة.");return}
+    const rec=new R();rec.lang="ar-EG";rec.onresult=ev=>{$("#say").value=ev.results[0][0].transcript;say("راجع الجملة ودوس حلّل.")};rec.onerror=()=>say("ما سمعتش، جرّب تاني.");rec.start();say("سامعك…")}
+  if(x.do==="ai"){const d=cur().data;say("بحلّل…");
+    const {data,error}=await sb.functions.invoke("voice-event",{body:{text:$("#say").value,home:d.home,away:d.away,players:players.filter(p=>[key(d,d.home),key(d,d.away)].includes(p.team_key)).map(p=>p.name)}});
+    if(error||!TYPES[data?.type]){say("الذكاء الاصطناعي مش متاح أو ما فهمش، املى الخانات بإيدك.");return}
+    const f=$("#ev");f.type.value=data.type;f.team.value=data.team;f.player.value=data.player||"";f.minute.value=data.minute??"";say("راجع الخانات ودوس أضف الحدث.")}
+});
+document.addEventListener("change",e=>{if(e.target.id==="team"){team=e.target.value;draw()}});
+document.addEventListener("submit",async e=>{
+  e.preventDefault(); const f=e.target, v=Object.fromEntries(new FormData(f)), btn=f.querySelector("button"); btn.disabled=true;
+  if(f.id==="ev")await save(cur(),d=>{const ev={team:v.team,player:v.player.trim(),minute:v.minute===""?null:+v.minute};
+    if(v.type==="yellow"||v.type==="red")d.cards.push({...ev,type:v.type});
+    else{d.scorers.push({...ev,...(v.type==="penalty"&&{penalty:true}),...(v.type==="own_goal"&&{own_goal:true})});bump(d,v.team,1)}});
+  if(f.id==="nm"){if(v.home.trim()===v.away.trim())say("اختار فريقين مختلفين.");
+    else if(check(await sb.from("matches").insert({data:{...v,home:v.home.trim(),away:v.away.trim(),home_score:null,away_score:null,scorers:[],cards:[]}})))await load()}
+  if(f.id==="pf"){const row={team_key:team,name:v.name.trim(),number:v.number===""?null:+v.number,position:v.position,birth_year:v.birth_year===""?null:+v.birth_year};
+    if(v.photo.size){const path=user.id+"/"+crypto.randomUUID()+"."+v.photo.type.split("/")[1];
+      if(!check(await sb.storage.from("photos").upload(path,v.photo))){btn.disabled=false;return}
+      row.photo_url=sb.storage.from("photos").getPublicUrl(path).data.publicUrl}
+    if(check(await sb.from("players").upsert(row,{onConflict:"team_key,name"})))await load()}
+  if(f.id==="rf"){const row={email:v.email.trim().toLowerCase(),role:v.role,team_key:v.role==="manager"?v.team_key:""};
+    if(v.role==="manager"&&!v.team_key)say("اختار الفريق.");else if(check(await sb.from("roles").insert(row)))await load()}
+  btn.disabled=false;
+});
+load();
+</script></body></html>

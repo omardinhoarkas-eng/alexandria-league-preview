@@ -459,12 +459,14 @@ body{font-weight:400}h1,h2,.pts{font-weight:700!important}
 .eform input{font:inherit;font-size:16px;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:.6rem;padding:.65rem .75rem}
 .alinks{display:flex;justify-content:space-between;gap:.5rem}.alink{color:var(--accent);font-size:.8rem;font-weight:600}.amsg{font-weight:600;text-align:center}
 </style>
+<style>.lv{color:#f04448}.adm{display:block;text-align:center;margin-bottom:.5rem;text-decoration:none}.ph-img{width:34px;height:34px;border-radius:50%;object-fit:cover}.pl small{display:block;color:var(--dim);font-size:.65rem}</style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 "use strict";
+const PLAYERS=[];
 const AUTH={user:null,on:{},error:false,mode:"in",msg:"",email:"",recovery:false};
 let PAL=0; try{PAL=(+localStorage.getItem("pal")||0)%4}catch(_){}
 document.documentElement.dataset.pal=PAL;
@@ -697,7 +699,7 @@ function starBtn(followed,label,action,arg){
 function computeStandings(compId,beforeKey){
   const comp=compById(compId);
   const rows=new Map(teamsOf(compId).map(tm=>[tm.name,{team:tm,p:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0}]));
-  const fin=matchesOf(compId).filter(m=>m.finished&&(!beforeKey||m.date<=beforeKey));
+  const fin=matchesOf(compId).filter(m=>(m.finished)&&(!beforeKey||m.date<=beforeKey));
   for(const m of fin){
     const h=rows.get(m.home),a=rows.get(m.away); if(!h||!a)continue;
     h.p++;a.p++;h.gf+=m.home_score;h.ga+=m.away_score;a.gf+=m.away_score;a.ga+=m.home_score;
@@ -771,12 +773,13 @@ function playerTotals(name,teamName,compId){
 }
 function squadOf(team){
   const names=new Map();
+  for(const p of PLAYERS) if(p.team_key===team.key)names.set(p.name,true);
   for(const m of matchesOf(team.compId)){
     for(const s of (m.scorers||[])) if(s.team===team.name&&!s.own_goal)names.set(s.player,true);
     for(const c of (m.cards||[])) if(c.team===team.name)names.set(c.player,true);
   }
   return[...names.keys()].sort((a,b)=>a.localeCompare(b,"ar"))
-    .map(name=>({name,...playerTotals(name,team.name,team.compId)}));
+    .map(name=>({name,info:PLAYERS.find(p=>p.team_key===team.key&&p.name===name),...playerTotals(name,team.name,team.compId)}));
 }
 /* ---------------- match card (approved layout) ---------------- */
 function resultHtml(m){return '<span class="res"><span>'+m.home_score+'</span><span>-</span><span>'+m.away_score+'</span></span>'}
@@ -789,7 +792,7 @@ function matchCard(m){
     return '<span class="side-team'+(isHome?" h":"")+(win?" win":"")+'">'+parts.join("")+'</span>';
   };
   const ar=S.lang==="ar", past=!m.finished&&m.date<todayKey();
-  const status=m.finished?(ar?"انتهى":"FT"):past?(ar?"بدون نتيجة":"No result"):(ar?"لسه":"Soon");
+  const status=m.live?'<b class="lv">'+(ar?"مباشر":"LIVE")+"</b>":m.finished?(ar?"انتهى":"FT"):past?(ar?"بدون نتيجة":"No result"):(ar?"لسه":"Soon");
   return '<button type="button" class="row" data-action="match" data-id="'+MATCHES.indexOf(m)+'">'
     +(S.view==="matches"?"":'<span class="date">'+esc(fmtDay(m.date))+'</span>')
     +'<span class="st">'+status+'</span>'+side(m.home,true)
@@ -828,7 +831,7 @@ function visibleDayMatches(){
     if(m.date!==S.selectedDay)return false;
     if(S.statusFilter==="finished")return m.finished;
     if(S.statusFilter==="upcoming")return !m.finished;
-    if(S.statusFilter==="live")return false;
+    if(S.statusFilter==="live")return !!m.live;
     return true;
   }).sort((a,b)=>a.compId.localeCompare(b.compId));
 }
@@ -1014,7 +1017,7 @@ function authHtml(){
     const m=AUTH.user.user_metadata||{}, name=m.full_name||m.name||AUTH.user.email||"";
     return '<div class="me">'+(m.avatar_url?'<img alt="" referrerpolicy="no-referrer" src="'+esc(m.avatar_url)+'">':avatar(name,48))
       +'<div><b>'+esc(name)+'</b><p class="dim">'+esc(AUTH.user.email||"")+'</p></div></div>'
-      +'<button type="button" class="btn-ghost" data-action="logout">'+(ar?"تسجيل الخروج":"Sign out")+'</button>';
+      +(AUTH.staff?'<a class="btn-primary adm" href="admin.html">'+(ar?"لوحة التحكم":"Dashboard")+'</a>':"")+'<button type="button" class="btn-ghost" data-action="logout">'+(ar?"تسجيل الخروج":"Sign out")+'</button>';
   }
   const btn=(id,cls,letter,label)=>'<button type="button" class="oauth-btn'+(AUTH.on[id]?" ready":"")+'" data-action="login" data-arg="'+id+'"'+(AUTH.on[id]?"":" disabled")+'><span class="'+cls+'" aria-hidden="true">'+letter+'</span>'+label+'</button>';
   if(AUTH.recovery)return emailForm();
@@ -1137,7 +1140,7 @@ function teamView(){
   const empty=x=>'<p class="empty-line">'+x+'</p>';
   const list=(ms,x)=>ms.length?ms.map(m=>matchCard(m)).join(""):empty(x);
   const player=(pl,i)=>'<button type="button" class="pl" data-action="player" data-name="'+esc(pl.name)+'" data-team="'+esc(team.name)+'" data-comp="'+team.compId+'">'
-    +avatar(pl.name,34)+'<span class="n">'+esc(pl.name)+'</span><b>'+pl.goals+'</b><span>'+pl.yellow+'</span><span>'+pl.red+'</span></button>';
+    +(pl.info&&pl.info.photo_url?'<img class="ph-img" alt="" src="'+esc(pl.info.photo_url)+'">':avatar(pl.name,34))+'<span class="n">'+(pl.info&&pl.info.number!=null?'<bdi>'+pl.info.number+'</bdi> · ':'')+esc(pl.name)+(pl.info&&pl.info.position?'<small>'+esc(pl.info.position)+'</small>':'')+'</span><b>'+pl.goals+'</b><span>'+pl.yellow+'</span><span>'+pl.red+'</span></button>';
   const head='<div class="pl ph"><span class="n">'+L("اللاعب","Player")+'</span><b>'+L("أهداف","Goals")+'</b><span><i class="card-rect yellow sm"></i></span><span><i class="card-rect red sm"></i></span></div>';
   let body="";
   if(S.teamTab==="matches"){
@@ -1145,7 +1148,7 @@ function teamView(){
       +(missing.length?card(L("نتيجتها لسه ما اتسجلتش","Result not entered"),list(missing,"")):"");
   }else if(S.teamTab==="squad"){
     body=card(t().squad+" ("+squad.length+")",squad.length?head+squad.map(player).join(""):empty(t().noPlayers))
-      +'<p class="legend">'+L("القايمة فيها اللعيبة اللي سجلوا أو خدوا كروت بس","Only players with a goal or a card are listed")+'</p>';
+      +'<p class="legend">'+L("الأرقام بتتحسب تلقائيًا من أحداث الماتشات","Stats update automatically from match events")+'</p>';
   }else if(S.teamTab==="table"){
     body=standingsTable(comp.id).replace('data-arg="'+esc(team.key)+'"','data-arg="'+esc(team.key)+'" data-me');
   }else if(S.teamTab==="news"){
@@ -1448,6 +1451,31 @@ document.addEventListener("submit",async e=>{
   else if(mode==="newpass")AUTH.recovery=false;
   render();
 });
+/* ---------------- live data ---------------- */
+async function loadData(){
+  const [m,p]=await Promise.all([sb.from("matches").select("*").order("id"),sb.from("players").select("*")]);
+  if(p.data){PLAYERS.length=0;PLAYERS.push(...p.data)}
+  if(m.data&&m.data.length){
+    MATCHES.length=0; MATCH_DAYS.clear();
+    for(const row of m.data){
+      const x={...row.data,live:row.status==="live"};
+      x.compId=COMP_BY_DATA_NAME[x.competition]||"pro";
+      x.finished=row.status!=="scheduled"&&x.home_score!=null;
+      teamOf(x.compId,x.home);teamOf(x.compId,x.away);MATCHES.push(x);MATCH_DAYS.add(x.date);
+    }
+  }
+  render();
+}
+if(sb){
+  loadData();
+  sb.channel("m").on("postgres_changes",{event:"*",schema:"public",table:"matches"},loadData).subscribe();
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadData()});
+  sb.auth.onAuthStateChange((_,session)=>{setTimeout(async()=>{
+    AUTH.staff=false;
+    if(session){const {data}=await sb.from("roles").select("role").eq("email",(session.user.email||"").toLowerCase());AUTH.staff=!!(data&&data.length)}
+    render();
+  },0)});
+}
 /* ---------------- motion ---------------- */
 let tapped=null,shown=null;
 document.addEventListener("click",e=>{
