@@ -467,6 +467,31 @@ body{font-weight:400}h1,h2,.pts{font-weight:700!important}
 ::view-transition-new(bar),::view-transition-new(side),::view-transition-new(nav),::view-transition-group(bar),::view-transition-group(side),::view-transition-group(nav){animation:none}
 @media(min-width:900px){.shell{grid-template-columns:19rem minmax(0,1fr);width:min(62rem,100% - 2rem);margin:auto}.shell main{max-width:none}}
 </style>
+<style>
+[data-arg="pro"]{opacity:.55;cursor:default;position:relative}[data-arg="pro"]::after{content:"قريبًا";font-size:.55rem;font-weight:700;background:#d9ac52;color:#171003;border-radius:9px;padding:0 .35rem;margin-inline-start:.3rem}
+html[lang="en"] [data-arg="pro"]::after{content:"Soon"}
+.soon-card{display:flex;align-items:center;gap:1rem;margin-top:.6rem;padding:1rem;border-radius:.9rem;border:1px dashed #d9ac52;background:linear-gradient(110deg,var(--surface) 40%,color-mix(in srgb,#d9ac52 22%,var(--surface)) 50%,var(--surface) 60%) 0 0/250% 100%;animation:shine 4s linear infinite}
+.soon-card b{color:var(--gold);font-size:1.1rem}.soon-card p{font-weight:600}.soon-card small{color:var(--dim)}
+.soon-ball{color:var(--gold);display:flex;animation:bob 2.4s ease-in-out infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}@keyframes bob{50%{transform:translateY(-7px) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.soon-card,.soon-ball{animation:none}}
+</style>
+<style>
+.teams-strip{display:flex;gap:.25rem;overflow-x:auto;margin:0 -.75rem;padding:.6rem .75rem;background:var(--surface);scrollbar-width:none}
+.teams-strip button{flex:0 0 4.3rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.3rem 0;border-radius:.8rem;border:2px solid transparent;font-size:.65rem;color:var(--dim)}
+.teams-strip button span:last-child{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.teams-strip i{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--surface2);font-style:normal;color:var(--gold)}
+.teams-strip button[aria-pressed="true"]{border-color:var(--accent);color:var(--text);font-weight:700}
+.feed-h{font-size:.8rem;color:var(--dim);margin:1rem .25rem .4rem}
+.mc{display:block;width:100%;background:var(--surface);border-radius:1rem;padding:.6rem .75rem .75rem;margin-bottom:.5rem;transition:transform .15s}.mc:active{transform:scale(.98)}
+.mc.is-live{box-shadow:inset 0 0 0 2px #f04448}
+.mc-tag{display:block;text-align:center;font-size:.65rem;color:var(--dim);margin-bottom:.35rem}.mc-tag.live{color:#f04448;font-weight:700}
+.mc-main{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.5rem}
+.mc-team{display:flex;flex-direction:column;align-items:center;gap:.35rem;text-align:center;font-size:.8rem;line-height:1.3}.mc-team.lost{opacity:.6}
+.mc .res{font-size:1.6rem;gap:.5rem;background:var(--surface2);border-radius:.7rem;padding:.2rem .8rem}.mc-vs{color:var(--dim);font-weight:700}
+.mc-goals{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;margin-top:.6rem;padding-top:.5rem;border-top:1px solid var(--border);font-size:.68rem;color:var(--dim);text-align:center}.mc-goals i{font-style:normal;opacity:.6}
+.soon-card{margin-top:1.25rem}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -478,7 +503,7 @@ const AUTH={user:null,on:{},error:false,mode:"in",msg:"",email:"",recovery:false
 let PAL=0; try{PAL=(+localStorage.getItem("pal")||0)%4}catch(_){}
 document.documentElement.dataset.pal=PAL;
 /* Embedded snapshot data (30 matches) — exported from the league app. */
-const MATCHES = [{"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-01", "home": "اتحاد العوائد", "away": "بلو ستار", "home_score": 3, "away_score": 1, "scorers": [{"team": "اتحاد العوائد", "player": "أحمد محمد", "minute": 14}, {"team": "اتحاد العوائد", "player": "خميس", "minute": 43}, {"team": "اتحاد العوائد", "player": "خميس", "minute": 77}, {"team": "بلو ستار", "player": "هدف عكسي", "minute": 50, "own_goal": true}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02GWMKcqB95NBDs37PD6ofbFhXJ6eLeNsczdHtDi2fDv8hMZwrMFzcDkWeXcJt9Dpdl&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-02", "home": "النصر", "away": "ريد كينج", "home_score": 3, "away_score": 0, "scorers": [{"team": "النصر", "player": "مصطفى عبده", "minute": 18}, {"team": "النصر", "player": "محمد علي", "minute": 20}, {"team": "النصر", "player": "عبد النبي", "minute": 52}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0C9rnuxQZoA7jDFreRQAwYux425f9UmQSpRfbkfXz7DKFPQXq3nbuXS6pAsMULQral&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-03", "home": "يونايتد", "away": "الأرسنال", "home_score": 2, "away_score": 0, "scorers": [{"team": "يونايتد", "player": "علاء", "minute": 36}, {"team": "يونايتد", "player": "رأفت", "minute": 70}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1509676308019515/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-07", "home": "الورديان", "away": "برشلونة", "home_score": 2, "away_score": 2, "scorers": [{"team": "الورديان", "player": "بازوكا", "minute": 5}, {"team": "برشلونة", "player": "محمد جابر", "minute": 8}, {"team": "الورديان", "player": "بازوكا", "minute": 58}, {"team": "برشلونة", "player": "هشام", "minute": 58, "penalty": true}], "cards": [{"team": "الورديان", "player": "عربي الورديان (كما قُرئ)", "type": "yellow"}, {"team": "برشلونة", "player": "أبو حبيبة (كما قُرئ)", "type": "yellow"}], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02PSTy9hb2CvjR75CJhK8KiAgDeehhLJtbC6AKPLua6nHMcifR1ergSEYX18ERnEdDl&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-08", "home": "الأرسنال", "away": "فرنسا", "home_score": 2, "away_score": 0, "scorers": [{"team": "الأرسنال", "player": "بودة", "minute": 8}, {"team": "الأرسنال", "player": "علي", "minute": 72}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02UvbUhJmcPUxkFewKiqbCzKon71nAo3T2MzmsRhASdow7V59fhP78761zfzkskyg2l&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-08", "home": "وادي دجلة", "away": "جيم أوفر", "home_score": 3, "away_score": 3, "scorers": [{"team": "وادي دجلة", "player": "يوسف", "minute": 2}, {"team": "وادي دجلة", "player": "محمد علي", "minute": 24}, {"team": "جيم أوفر", "player": "مروان", "minute": 27}, {"team": "وادي دجلة", "player": "أسامة", "minute": 34}, {"team": "جيم أوفر", "player": "الباجوري", "minute": 53}, {"team": "جيم أوفر", "player": "فادي", "minute": 78}], "cards": [{"team": "وادي دجلة", "player": "الكومي", "type": "yellow"}, {"team": "جيم أوفر", "player": "فادي", "type": "yellow"}, {"team": "جيم أوفر", "player": "شيكو", "type": "yellow"}, {"team": "وادي دجلة", "player": "الميحة (كما قُرئ)", "type": "red", "note": "second yellow"}, {"team": "جيم أوفر", "player": "أشرف نيجيريا", "type": "red"}], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0277HbXCQnJMpSjdk9b4CoQWiHaNAGpD7ko2Ypg4JvYhWtScU1qKxLDssNLDMHjSp1l&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-09", "home": "الفقي", "away": "سبورتنج لشبونة", "home_score": 6, "away_score": 1, "scorers": [{"player": "أحمد صافي", "team": "الفقي", "goals": 3}, {"player": "أبو الجنين", "team": "الفقي", "goals": 1}, {"player": "محمد حسني", "team": "الفقي", "goals": 1}, {"player": "باهي", "team": "الفقي", "goals": 1}, {"player": "بدر", "team": "سبورتنج لشبونة", "goals": 1}], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1630809771584956/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-12", "home": "إنتر ميامي", "away": "الترسانة", "home_score": 1, "away_score": 4, "scorers": [{"team": "إنتر ميامي", "player": "سايكو"}, {"team": "الترسانة", "player": "أحمد عباس"}, {"team": "الترسانة", "player": "كريم عيسى"}, {"team": "الترسانة", "player": "مارسيلو"}, {"team": "الترسانة", "player": "هنري"}], "cards": [{"team": "الترسانة", "player": "هنري", "type": "yellow"}], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0SA4S423g9ucXWLyno6p2kvyg6fiHpeJmQHoK4w9qwqteZXkWCZ3fFkG2MarfDGPCl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-12", "home": "أليكس ستورم", "away": "فلسطين", "home_score": 3, "away_score": 2, "scorers": [{"team": "أليكس ستورم", "player": "عاشور"}, {"team": "أليكس ستورم", "player": "سليمان"}, {"team": "أليكس ستورم", "player": "عبده حسام"}, {"team": "فلسطين", "player": "إسلام مصطى (كما قُرئ)"}, {"team": "فلسطين", "player": "خالد"}], "cards": [{"team": "أليكس ستورم", "player": "خالد", "type": "yellow"}, {"team": "أليكس ستورم", "player": "سليمان", "type": "yellow"}, {"team": "أليكس ستورم", "player": "زياد", "type": "yellow"}], "venue": null, "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0JZWKpTSq7KeZWwxxb6kXSDwBfEsDmTthvYqR1RFMdHoPCbFd945K3yo5q6Cx2jpBl&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-16", "home": "الرائد", "away": "ريدز يونايتد", "home_score": 4, "away_score": 4, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/2653678178466735/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-16", "home": "مان يونايتد", "away": "بلو ستار", "home_score": 5, "away_score": 1, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/2277957966485192/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-16", "home": "جرين ميلان", "away": "ريد كينج", "home_score": 4, "away_score": 3, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1130070853402811/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-16", "home": "الفقي", "away": "شباب النيل / فيكتوريا", "home_score": 6, "away_score": 2, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1781213453643414/"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-18", "home": "زوم", "away": "لشبونة", "home_score": 0, "away_score": 1, "scorers": [{"team": "لشبونة", "player": "عمرو"}], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0Tm12JNSguptR17zM5RQYyaudAEJ7y2HxEAF47GxvaKmKt9LxHm7adoDYfXZuCPStl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-18", "home": "فلسطين", "away": "مدريد", "home_score": 1, "away_score": 5, "scorers": [{"team": "فلسطين", "player": "إسلام جمعة"}, {"team": "مدريد", "player": "أحمد عصام"}, {"team": "مدريد", "player": "بلال جمعة"}, {"team": "مدريد", "player": "أحمد أيمن", "goals": 2}, {"team": "مدريد", "player": "محمد العلوي (كما قُرئ)"}], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid08PZDxHqzwGSLDsdoNsC2yeWrreuG24xat9i1vvHm6r9Bm8Bt9ovi3Cq7kP4GQCtdl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-18", "home": "المفتش", "away": "أليكس ستورم", "home_score": 4, "away_score": 3, "scorers": [{"team": "المفتش", "player": "لاظا (كما قُرئ)"}, {"team": "المفتش", "player": "بلوظة (كما قُرئ)"}, {"team": "المفتش", "player": "عبد الوهاب"}, {"team": "المفتش", "player": "السكري (كما قُرئ)"}, {"team": "أليكس ستورم", "player": "العجوز"}, {"team": "أليكس ستورم", "player": "عاشور"}, {"team": "أليكس ستورم", "player": "عبده"}], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid033s871JhSt1mzkYewMy9ZpH7Jme5RC1C4Zejqw3ZwZLFXLnqN4DHcG65Mjp34kPGSl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-18", "home": "الشباب", "away": "السويسي", "home_score": 1, "away_score": 3, "scorers": [{"team": "الشباب", "player": "أحمد السيد"}, {"team": "السويسي", "player": "محمد رجب", "goals": 2}, {"team": "السويسي", "player": "السويسي (كما ورد)"}], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0NDbWhvFxir6aSZgK1zwEVEZeyDwoMpJrWykXiqe9UsH42r67Zf2B8n4PHZcKAFuvl&id=100093576049033"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-19", "home": "الترسانة", "away": "نابولي", "home_score": 11, "away_score": 2, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1067334706384135/"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-19", "home": "أنشيلوتي", "away": "كاسل", "home_score": 2, "away_score": 1, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02FDsyZ2AAEgR8bSj6qejUZoY2mC5Ng88rJsKt256xFeQr4kqn4XbvAg1YPiiZt2Xgl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-19", "home": "باريس", "away": "مان سيتي", "home_score": 3, "away_score": 0, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid021N6PYcx1GzGf9ngfSe1uG5iGqEGS7jCQtzF5zAQXwkyEYQG8b2qssWRuCxDbBhGbl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-20", "home": "BMC", "away": "الفراعنة", "home_score": 5, "away_score": 3, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02U9VrZNJJQKXwY5sQc52rnYB7B9Pw3S9P2p7BqE4KSN64qwj1en3AUicMm2qmS8Axl&id=100093576049033"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-20", "home": "زوم", "away": "الجانرز", "home_score": 2, "away_score": 3, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1644827700132739/"}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-21", "home": "إنتر ميامي", "away": "AC Milan", "home_score": 8, "away_score": 1, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/1218790314152509/"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-21", "home": "المحترفين", "away": "بحري", "home_score": 0, "away_score": 3, "scorers": [], "cards": [], "venue": null, "source_url": "https://www.facebook.com/reel/4587446098160321/"}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-23", "home": "بحري", "away": "BMC", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": null}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-23", "home": "مدريد", "away": "أليكس ستورم", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": null}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-24", "home": "الترسانة", "away": "الفقي", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": null, "source_url": null}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-24", "home": "النصر", "away": "اتحاد العوائد", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": null, "source_url": null}, {"competition": "دوري المحترفين (السن المفتوح)", "date": "2026-12-25", "home": "الجانرز", "away": "لشبونة", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": "ملعب بشاير الخير", "source_url": null}, {"competition": "Alex Pro Liga - دوري النخبة (الموسم الثالث)", "date": "2026-12-25", "home": "إنتر ميامي", "away": "مان يونايتد", "home_score": null, "away_score": null, "scorers": [], "cards": [], "venue": null, "source_url": null}];
+const MATCHES = []; /* loaded from Supabase */
 
 /* ---------------- competitions & teams ---------------- */
 const COMPS = [
@@ -527,6 +552,8 @@ const COMP_BY_DATA_NAME = {
   "دوري المحترفين (السن المفتوح)":"pro",
   "Alex Pro Liga - دوري النخبة (الموسم الثالث)":"alex",
 };
+COMPS.find(c=>c.id==="pro").soon=true;
+COMPS.sort((a,b)=>(a.soon?1:0)-(b.soon?1:0));
 const PALETTE = [
   ["#7c3aed","#4c1d95"],["#ea580c","#9a3412"],["#0284c7","#0c4a6e"],["#dc2626","#7f1d1d"],
   ["#059669","#064e3b"],["#d97706","#78350f"],["#db2777","#831843"],["#2563eb","#1e3a8a"],
@@ -635,8 +662,8 @@ const S={
   lang:"ar", theme:"dark", view:"matches", homeTab:"all",
   selectedDay:todayKey(), statusFilter:"all",
   favComps:new Set(), favTeams:new Set(), collapsed:new Set(),
-  standingsComp:"pro", statsComp:"pro", statsTab:"goals", newsComp:null,
-  teamTab:"overview", openComp:null, compTab:"matches", openTeam:null, teamReturn:"standings",
+  standingsComp:"alex", statsComp:"alex", statsTab:"goals", newsComp:null,
+  mf:"", teamTab:"overview", openComp:null, compTab:"matches", openTeam:null, teamReturn:"standings",
   sheet:null, sheetMatch:null, sheetTab:"details", sheetPlayer:null, calCursor:null,
 };
 const t=()=>DICT[S.lang];
@@ -693,10 +720,10 @@ function crest(team,size){
   const initials=team.name.trim().slice(0,2);
   return '<span aria-hidden="true" class="crest" style="width:'+size+'px;height:'+size+'px;font-size:'+(size*0.34)+'px;background:linear-gradient(145deg,'+team.primary+','+team.secondary+')">'+esc(initials)+'</span>';
 }
+const PLAYER_IMG="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1b2744"/><circle cx="32" cy="24" r="12" fill="#d9ac52"/><path d="M10 64c0-16 10-23 22-23s22 7 22 23z" fill="#d9ac52"/></svg>');
 function avatar(name,size){
   size=size||44;
-  const ini=name.trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("")||"؟";
-  return '<span aria-hidden="true" class="avatar" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.max(13,size*0.36)+'px">'+esc(ini)+'</span>';
+  return '<img class="ph-img" alt="" src="'+PLAYER_IMG+'" style="width:'+size+'px;height:'+size+'px">';
 }
 function starBtn(followed,label,action,arg){
   return '<button type="button" class="star-btn pressable'+(followed?" followed":"")+(popped===arg?" popped":"")+'" data-action="'+action+'" data-arg="'+esc(arg)+'" aria-pressed="'+followed+'" aria-label="'+esc((followed?t().unfollow:t().follow)+": "+label)+'">'
@@ -800,13 +827,15 @@ function matchCard(m){
     return '<span class="side-team'+(isHome?" h":"")+(win?" win":"")+'">'+parts.join("")+'</span>';
   };
   const ar=S.lang==="ar", past=!m.finished&&m.date&&m.date<todayKey();
-  const status=m.live?'<b class="lv">'+(ar?"مباشر":"LIVE")+"</b>":m.state==="postponed"?(ar?"متأجل":"PPD"):!m.date?(ar?"لم يحدد":"TBD"):m.finished?(ar?"انتهى":"FT"):past?(ar?"بدون نتيجة":"No result"):(ar?"لسه":"Soon");
+  const status=m.live?'<b class="lv">'+(ar?"مباشر":"LIVE")+"</b>":m.state==="postponed"?(ar?"متأجل":"PPD"):!m.date&&!m.finished?(ar?"لم يحدد":"TBD"):m.finished?(ar?"انتهى":"FT"):past?(ar?"بدون نتيجة":"No result"):(ar?"لسه":"Soon");
   return '<button type="button" class="row" data-action="match" data-id="'+MATCHES.indexOf(m)+'">'
     +(S.view==="matches"?"":'<span class="date">'+esc(fmtDay(m.date))+'</span>')
     +'<span class="st">'+status+'</span>'+side(m.home,true)
     +(m.finished?resultHtml(m):'<span class="st">'+t().vs+'</span>')+side(m.away,false)+'</button>';
 }
 function competitionSection(comp,list){
+  if(comp.soon){const ar=S.lang==="ar";
+    return '<section class="soon-card"><span class="soon-ball" aria-hidden="true">'+soccerBall(46)+'</span><div><b>'+(ar?"قريبًا":"Coming soon")+'</b><p>'+esc(compName(comp))+'</p><small>'+(ar?"صافرة البداية في المرحلة الجاية":"Kicks off in the next phase")+'</small></div></section>';}
   const collapsed=S.collapsed.has(comp.id);
   const body=collapsed?""
     :'<div class="comp-body">'
@@ -845,58 +874,44 @@ function visibleDayMatches(){
     return true;
   }).sort((a,b)=>a.compId.localeCompare(b.compId));
 }
+/* matches screen: one feed, only sections that have something in them */
+function scorerLine(m,team){
+  const by=new Map();
+  for(const g of m.scorers||[]) if(g.team===team){const n=g.own_goal?t().ownGoal:g.player;by.set(n,(by.get(n)||0)+1)}
+  return [...by].map(([n,c])=>esc(n)+(c>1?' <bdi>×'+c+'</bdi>':"")).join("<br>");
+}
+function scoreCard(m){
+  const ar=S.lang==="ar", show=m.finished;
+  const side=(name,mine,other)=>'<span class="mc-team'+(show&&mine<other?" lost":"")+'">'+crest(teamOf(m.compId,name),46)+'<b>'+esc(name)+'</b></span>';
+  const tag=m.live?'<span class="mc-tag live">● '+(ar?"مباشر":"LIVE")+'</span>'
+    :m.state==="postponed"?'<span class="mc-tag">'+(ar?"متأجل":"Postponed")+'</span>'
+    :show?'<span class="mc-tag">'+(ar?"انتهت":"Full time")+'</span>'
+    :'<span class="mc-tag">'+esc(m.date?fmtDay(m.date):(ar?"الميعاد لم يحدد":"Date TBD"))+'</span>';
+  const h=scorerLine(m,m.home), g=scorerLine(m,m.away);
+  return '<button type="button" class="mc'+(m.live?" is-live":"")+'" data-action="match" data-id="'+MATCHES.indexOf(m)+'">'+tag
+    +'<span class="mc-main">'+side(m.home,m.home_score,m.away_score)+(show?resultHtml(m):'<span class="mc-vs">'+t().vs+'</span>')+side(m.away,m.away_score,m.home_score)+'</span>'
+    +(show&&(h||g)?'<span class="mc-goals"><span>'+h+'</span><i>⚽</i><span>'+g+'</span></span>':"")+'</button>';
+}
 function matchesView(){
-  const dayOffset=S.selectedDay===todayKey()?0:S.selectedDay===offsetKey(-1)?-1:S.selectedDay===offsetKey(1)?1:null;
-  const loc=S.lang==="ar"?"ar-EG":"en-GB";
-  let h=''
-    +'<div class="tabs" role="tablist">'+[["all",t().all],["favourites",t().favourites],["competitions",t().competitions]].map(([v,l])=>
-      '<button type="button" role="tab" data-action="home-tab" data-arg="'+v+'" aria-selected="'+(S.homeTab===v)+'">'+l+'</button>').join("")+'</div>';
-  if(S.homeTab!=="competitions"){
-    const [y,mo,d]=S.selectedDay.split("-").map(Number);
-    h+='<div class="days">';
-    for(let i=-3;i<=3;i++){
-      const dt=new Date(y,mo-1,d+i),key=dayKey(dt);
-      const wd=key===todayKey()?t().today:new Intl.DateTimeFormat(loc,{weekday:"short"}).format(dt);
-      h+='<button type="button" class="'+(MATCH_DAYS.has(key)?"has":"")+'" data-action="pick-day" data-arg="'+key+'" aria-pressed="'+(i===0)+'" aria-label="'+esc(fmtDay(key))+'"><span>'+wd+'</span><b>'+dt.getDate()+'</b></button>';
-    }
-    h+='</div><div class="chips" role="radiogroup">'+[["all",t().all],["live",t().live],["finished",t().finishedChip],["upcoming",t().upcomingChip]].map(([v,l])=>
-      '<button type="button" role="radio" data-action="status-filter" data-arg="'+v+'" aria-checked="'+(S.statusFilter===v)+'">'+l+'</button>').join("")+'</div>';
-  }
-  const vis=visibleDayMatches();
-  if(S.homeTab==="all"){
-    for(const comp of COMPS) h+=competitionSection(comp,vis.filter(m=>m.compId===comp.id));
-  }else if(S.homeTab==="favourites"){
-    if(S.favComps.size===0&&S.favTeams.size===0){
-      h+='<div class="empty-box" style="margin-top:1.5rem"><span class="gold" style="display:block">'
-        +'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin:0 auto">'+ICONS.star+'</svg></span>'
-        +'<p class="t1" style="font-size:.9375rem">'+t().noFavourites+'</p></div>';
-    }else{
-      const followed=m=>S.favComps.has(m.compId)
-        ||S.favTeams.has(m.compId+"|"+m.home)||S.favTeams.has(m.compId+"|"+m.away);
-      let any=false;
-      for(const comp of COMPS){
-        const list=vis.filter(m=>m.compId===comp.id&&followed(m));
-        if(S.favComps.has(comp.id)||list.length){h+=competitionSection(comp,list);any=true}
-      }
-      if(!vis.some(followed))h+='<p class="empty-line" style="margin-top:1.5rem;background:var(--surface);border-radius:1rem;padding:2rem 1rem">'
-        +(S.statusFilter==="live"?t().noLive:t().noMatchesDay)+'</p>';
-    }
-  }else{
-    h+='<div class="stack" style="margin-top:1rem">';
-    COMPS.forEach((comp,i)=>{
-      h+='<div class="list-card card-in" style="animation-delay:'+(i*40)+'ms">'
-        +'<button type="button" class="list-card-main pressable" data-action="open-comp" data-arg="'+comp.id+'" aria-label="'+esc(compName(comp))+'">'
-        +'<span class="comp-tile" style="background:'+comp.accent+'26;color:'+comp.accent+'">'+icon("trophy",27)+'</span>'
-        +'<span style="min-width:0;flex:1"><span style="display:block;font-size:1.0625rem;font-weight:900;line-height:1.4">'+esc(compName(comp))+'</span>'
-        +'<span class="dim" style="display:block;font-size:.8125rem;font-weight:700">'+esc(compSeason(comp))+'</span>'
-        +(comp.venueAr&&S.lang==="ar"?'<span class="dim" style="display:flex;align-items:center;gap:.25rem;font-size:.8125rem;font-weight:700">'+icon("pin",14)+esc(comp.venueAr)+'</span>':"")
-        +'</span>'+icon("chevL",20,"chev")+'</button>'
-        +starBtn(S.favComps.has(comp.id),compName(comp),"fav-comp",comp.id)
-        +'</div>';
-    });
-    h+='</div>';
-  }
-  h+=registerCta();
+  const ar=S.lang==="ar", L=(x,y)=>ar?x:y, comp=compById("alex");
+  const names=teamsOf("alex").map(x=>x.name), fav=n=>S.favTeams.has("alex|"+n);
+  if(S.mf&&S.mf!=="fav"&&!names.includes(S.mf))S.mf="";
+  const list=matchesOf("alex").filter(m=>!S.mf||(S.mf==="fav"?fav(m.home)||fav(m.away):m.home===S.mf||m.away===S.mf));
+  const chip=(v,inner,label)=>'<button type="button" data-action="mf" data-arg="'+esc(v)+'" aria-pressed="'+(S.mf===v)+'">'+inner+'<span>'+esc(label)+'</span></button>';
+  let h='<div class="teams-strip">'+chip("",'<i>⚽</i>',L("كل الفرق","All teams"))+chip("fav",'<i>★</i>',L("فرقي","Following"))
+    +names.map(n=>chip(n,crest(teamOf("alex",n),40),n)).join("")+'</div>';
+  const block=(title,ms)=>ms.length?'<h2 class="feed-h">'+title+'</h2>'+ms.map(scoreCard).join(""):"";
+  const open=list.filter(m=>!m.finished&&!m.live), today=todayKey();
+  h+=block('<span class="lv">● '+L("بتتلعب دلوقتي","Playing now")+'</span>',list.filter(m=>m.live));
+  h+=block(L("المباريات القادمة","Next matches"),open.filter(m=>m.state!=="postponed"&&(!m.date||m.date>=today)).sort((x,y)=>(x.date||"9").localeCompare(y.date||"9")));
+  h+=block(L("في انتظار النتيجة","Awaiting result"),open.filter(m=>m.state!=="postponed"&&m.date&&m.date<today));
+  h+=block(L("مباريات متأجلة","Postponed"),open.filter(m=>m.state==="postponed"));
+  const done=list.filter(m=>m.finished&&!m.live);
+  for(const d of [...new Set(done.map(m=>m.date))].sort((x,y)=>y.localeCompare(x)))
+    h+=block(d?esc(fmtDay(d)):L("نتائج سابقة","Earlier results"),done.filter(m=>m.date===d));
+  if(!list.length)h+='<p class="empty-box">'+(S.mf==="fav"?L("دوس على النجمة في صفحة أي فريق عشان ماتشاته تظهر هنا.","Follow a team from its page to see its matches here."):MATCHES.length?L("مفيش ماتشات للفريق ده لسه.","No matches for this team yet."):L("بنحمّل الماتشات…","Loading matches…"))+'</p>';
+  if(S.mf&&S.mf!=="fav")h+='<button type="button" class="btn-ghost" data-action="open-team" data-arg="alex|'+esc(S.mf)+'">'+L("صفحة ","Team page: ")+esc(S.mf)+'</button>';
+  if(!S.mf)h+=COMPS.filter(c=>c.soon).map(c=>competitionSection(c,[])).join("")+registerCta();
   return h;
 }
 /* ---------------- competition switcher / standings / stats ---------------- */
@@ -1214,6 +1229,7 @@ function matchSheet(m){
   if(/^https:\/\//.test(m.stream_url||""))body+='<p style="text-align:center;margin-top:.6rem"><a class="btn-primary stream" target="_blank" rel="noopener noreferrer" href="'+esc(m.stream_url)+'">▶ '+(S.lang==="ar"?(m.live?"شاهد البث المباشر":"رابط البث"):"Watch stream")+'</a></p>';
   const as=(m.scorers||[]).filter(x=>x.assist);
   if(as.length)body+='<p class="legend">'+(S.lang==="ar"?"صناعة الأهداف: ":"Assists: ")+as.map(x=>esc(x.assist)+" ("+esc(x.team)+")").join(" · ")+'</p>';
+  if(m.estimated)body+='<p class="legend">'+(S.lang==="ar"?"تفاصيل الماتش ده تقديرية ولسه ما اتأكدتش":"Details of this match are provisional")+'</p>';
   body+='<div class="seg seg-2" style="margin-top:1rem" role="tablist" aria-label="'+esc(t().lineup)+'">'
     +[["details",t().matchDetails],["lineup",t().lineup]].map(([v,l])=>
       '<button type="button" role="tab" class="pressable" data-action="sheet-tab" data-arg="'+v+'" aria-selected="'+(S.sheetTab===v)+'" aria-label="'+esc(l)+'">'+l+'</button>').join("")
@@ -1253,19 +1269,23 @@ function matchSheet(m){
   return sheetWrap(m.home+" "+t().vs+" "+m.away,body);
 }
 function playerSheet(p){
+  const info=PLAYERS.find(x=>x.team_key===p.compId+"|"+p.team&&x.name===p.name)||{};
+  const born=info.birth_date?new Date(info.birth_date+"T00:00:00"):null, now=new Date();
+  const age=born?now.getFullYear()-born.getFullYear()-(now<new Date(now.getFullYear(),born.getMonth(),born.getDate())?1:0):null;
   const comp=compById(p.compId);
   const inComp=playerTotals(p.name,p.team,p.compId);
   const total=playerTotals(p.name,p.team,null);
   const row=(l,v)=>'<div class="line" style="display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;border-radius:.75rem;background:var(--surface2);padding:.625rem .75rem">'
     +'<dt class="dim" style="font-weight:700">'+l+'</dt><dd style="text-align:end;font-weight:900">'+v+'</dd></div>';
-  let body='<div style="display:flex;align-items:center;gap:1rem">'+avatar(p.name,64)
+  let body='<div style="display:flex;align-items:center;gap:1rem">'+(info.photo_url?'<img class="ph-img" alt="" style="width:64px;height:64px" src="'+esc(info.photo_url)+'">':avatar(p.name,64))
     +'<div style="min-width:0"><p style="font-size:1.125rem;font-weight:900;line-height:1.3">'+esc(p.name)+'</p>'
     +'<p class="dim" style="font-weight:700">'+esc(p.team)+' · '+esc(compName(comp))+'</p></div></div>'
     +'<dl style="margin-top:1rem;display:flex;flex-direction:column;gap:.5rem">'
-    +row(t().age,t().ageNotRecorded)
-    +row(t().position,t().notRecorded)
+    +row(t().age,age==null?t().ageNotRecorded:'<bdi>'+age+'</bdi>')
+    +(born?row(S.lang==="ar"?"تاريخ الميلاد":"Date of birth",esc(new Intl.DateTimeFormat(S.lang==="ar"?"ar-EG":"en-GB",{day:"numeric",month:"long",year:"numeric"}).format(born))):"")
+    +row(t().position,info.position?esc(info.position):t().notRecorded)
     +row(t().team,esc(p.team))
-    +row(t().shirt,"–")
+    +row(t().shirt,info.number!=null?String(info.number):"–")
     +row(t().goals+' ('+esc(S.lang==="ar"?comp.shortAr:comp.shortEn||compName(comp))+')','<span class="ltr">'+inComp.goals+'</span>')
     +row(t().assists,'<span class="ltr">'+inComp.assists+'</span>')
     +(total.goals!==inComp.goals?row(t().goals+" · "+t().total,'<span class="ltr">'+total.goals+'</span>'):"")
@@ -1326,11 +1346,12 @@ function sidebar(){
 let lastKey=null,lastSheet=null,popped=null;
 const section=(title,list)=>list.length?'<section class="tc"><h2>'+title+'</h2>'+list.map(m=>matchCard(m)).join("")+'</section>':"";
 const liveSection=()=>S.statusFilter==="all"?section('<span class="lv">● '+(S.lang==="ar"?"مباشر الآن":"Live now")+'</span>',MATCHES.filter(m=>m.live)):"";
-const pendingSection=()=>S.statusFilter==="all"||S.statusFilter==="upcoming"?section(S.lang==="ar"?"مؤجلة وبدون ميعاد":"Postponed / no date",MATCHES.filter(m=>m.state==="postponed"||!m.date)):"";
+const pendingSection=()=>S.statusFilter==="all"||S.statusFilter==="upcoming"?section(S.lang==="ar"?"مؤجلة وبدون ميعاد":"Postponed / no date",MATCHES.filter(m=>m.state==="postponed"||(!m.date&&!m.finished))):"";
+const undatedSection=()=>S.statusFilter==="all"||S.statusFilter==="finished"?section(S.lang==="ar"?"نتايج من غير تاريخ":"Results without a date",MATCHES.filter(m=>m.finished&&!m.date)):"";
 function appbar(){
   return '<header class="appbar"><img class="logo" alt="" src="'+document.querySelector('link[rel=icon]').href+'"><div class="t"><h1>'+t().league+'</h1><p>'+t().leagueSub+'</p></div>'
     +'<button type="button" data-action="pal" aria-label="الألوان">🎨 '+(PAL+1)+'</button>'
-    +'<button type="button" data-action="open-calendar" aria-label="'+esc(t().pickDate)+'">'+icon("calendar",18)+'</button>'
+    
     +'<button type="button" data-action="lang" aria-label="'+esc(t().language)+'">'+(S.lang==="ar"?"EN":"عربي")+'</button></header>'
     ;
 }
@@ -1356,13 +1377,13 @@ function paint(){
   else if(S.sheet==="player"&&S.sheetPlayer)sheet=playerSheet(S.sheetPlayer);
   else if(S.sheet==="calendar")sheet=calendarSheet();
   else if(S.sheet==="register")sheet=registerSheet();
-  const key=[S.view,S.homeTab,S.selectedDay,S.statusFilter,S.standingsComp,S.statsComp,S.statsTab,S.compTab,S.openComp,S.openTeam,S.teamTab,S.newsComp,S.lang].join("|");
+  const key=[S.view,S.homeTab,S.selectedDay,S.statusFilter,S.standingsComp,S.statsComp,S.statsTab,S.compTab,S.openComp,S.openTeam,S.teamTab,S.newsComp,S.mf,S.lang].join("|");
   const app=document.getElementById("app");
   const first=lastKey===null, changed=key!==lastKey;
   app.className=(first?"first ":"")+(S.sheet&&S.sheet===lastSheet?"still":"");
   lastKey=key; lastSheet=S.sheet;
   app.innerHTML=
-    '<div class="shell">'+sidebar()+'<main>'+(["competition","team"].includes(S.view)?"":appbar())+'<div class="pagewrap'+(changed?" anim":"")+'">'+(S.view==="matches"&&S.homeTab==="all"?liveSection():"")+main+(S.view==="matches"&&S.homeTab==="all"?pendingSection():"")+'</div></main></div>'
+    '<div class="shell">'+sidebar()+'<main>'+(["competition","team"].includes(S.view)?"":appbar())+'<div class="pagewrap'+(changed?" anim":"")+'">'+main+'</div></main></div>'
     +'<nav class="bottom-nav" aria-label="Main"><div class="inner">'
     +nav.map(([v,l,ic])=>'<button type="button" class="pressable" data-action="nav" data-arg="'+v+'" aria-label="'+esc(l)+'"'
       +(navView===v?' aria-current="page"':"")+'>'+icon(ic,22)+l+'</button>').join("")
@@ -1386,6 +1407,7 @@ document.addEventListener("click",e=>{
     case "home-tab": S.homeTab=arg; break;
     case "day-offset": S.selectedDay=offsetKey(Number(arg)); break;
     case "shift-day": shiftSelectedDay(Number(arg)); break;
+    case "mf": S.mf=arg; break;
     case "status-filter": S.statusFilter=arg; break;
     case "collapse": S.collapsed.has(arg)?S.collapsed.delete(arg):S.collapsed.add(arg); break;
     case "fav-comp": S.favComps.has(arg)?S.favComps.delete(arg):S.favComps.add(arg); el.classList.add("star-pop"); break;
@@ -1471,6 +1493,7 @@ document.addEventListener("submit",async e=>{
   else if(mode==="newpass")AUTH.recovery=false;
   render();
 });
+document.addEventListener("click",e=>{if(e.target.closest('[data-arg="pro"]'))e.stopImmediatePropagation()},true);
 /* ---------------- live data ---------------- */
 async function loadData(){
   const [m,p]=await Promise.all([sb.from("matches").select("*").order("id"),sb.from("players").select("*")]);
@@ -1506,7 +1529,7 @@ document.addEventListener("click",e=>{
 });
 const calm=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const snap=()=>({sheet:S.sheet,match:S.sheetMatch,day:S.selectedDay,
-  page:[S.view,S.homeTab,S.selectedDay,S.statusFilter,S.standingsComp,S.statsComp,S.statsTab,S.compTab,S.openComp,S.openTeam,S.teamTab,S.newsComp,S.lang].join("|"),
+  page:[S.view,S.homeTab,S.selectedDay,S.statusFilter,S.standingsComp,S.statsComp,S.statsTab,S.compTab,S.openComp,S.openTeam,S.teamTab,S.newsComp,S.mf,S.lang].join("|"),
   pos:["matches","standings","stats","news","account"].indexOf(S.view)*100+["all","favourites","competitions"].indexOf(S.homeTab)*10+["matches","standings","stats","teams","rules"].indexOf(S.compTab)+["overview","matches","squad","table","news"].indexOf(S.teamTab)});
 /* crests and score fly between the list row and the match sheet */
 function tag(root){
@@ -1514,7 +1537,7 @@ function tag(root){
   const c=root.querySelectorAll(".crest"),r=root.querySelector(".res");
   [c[0],c[1],r].forEach((el,i)=>{if(el)el.style.viewTransitionName="m"+i});
 }
-const rowOf=id=>document.querySelector('.row[data-id="'+id+'"]');
+const rowOf=id=>document.querySelector('.row[data-id="'+id+'"],.mc[data-id="'+id+'"]');
 function render(){
   const prev=shown,now=snap(); shown=now;
   if(!prev||!document.startViewTransition||calm()){paint();return}
@@ -1526,7 +1549,7 @@ function render(){
   const h=document.documentElement;
   h.dataset.vt=vt;
   h.dataset.dir=(now.day!==prev.day?now.day>prev.day:now.pos>=prev.pos)?"next":"prev";
-  if(vt==="open"&&now.sheet==="match")tag(tapped&&tapped.closest(".row"));
+  if(vt==="open"&&now.sheet==="match")tag(tapped&&tapped.closest(".row,.mc"));
   if(vt==="close"&&prev.sheet==="match")tag(document.querySelector(".sheet .match-grid"));
   const tr=document.startViewTransition(()=>{
     paint();
@@ -1541,7 +1564,7 @@ let T=null;
 document.addEventListener("touchstart",e=>{
   const p=e.touches[0],sh=e.target.closest(".sheet");
   T={x:p.clientX,y:p.clientY,dy:0,sheet:sh&&sh.scrollTop<=0?sh:null,
-    swipe:!sh&&S.view==="matches"&&S.homeTab!=="competitions"&&!!e.target.closest("main")};
+    swipe:false&&!sh&&!!e.target.closest("main")};
 },{passive:true});
 document.addEventListener("touchmove",e=>{
   if(!T||!T.sheet)return;

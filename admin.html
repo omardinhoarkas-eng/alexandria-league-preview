@@ -56,7 +56,7 @@ function draw(){
   let h='<div style="display:flex;gap:.4rem">'+tabs.map(([v,l])=>'<button data-tab="'+v+'" class="'+(v===tab?"":"s")+'">'+l+'</button>').join("")+'</div>';
   if(tab==="matches"){
     const r=matches.find(x=>x.id===sel);
-    if(!matches.length&&is("owner"))h+='<section><button data-do="import">استيراد الماتشات الحالية من الموقع</button></section>';
+    
     if(r){const d=r.data, ev=[...d.scorers.map((e,i)=>({...e,k:"scorers",i,type:e.own_goal?"own_goal":e.penalty?"penalty":"goal"})),...d.cards.map((e,i)=>({...e,k:"cards",i}))];
       h+='<section><button class="s" data-do="close">→ كل الماتشات</button><div class="score">'+esc(d.home)+' <bdi>'+(d.home_score??"-")+'</bdi> : <bdi>'+(d.away_score??"-")+'</bdi> '+esc(d.away)+'</div>';
       h+=r.status==="scheduled"||r.status==="postponed"?'<button data-do="start">ابدأ الماتش (مباشر)</button><button class="s" data-do="end">سجّل كماتش منتهي</button>':r.status==="live"?'<button data-do="end">إنهاء المباراة</button>':'<button class="s" data-do="start">إعادة فتح الماتش</button>';
@@ -70,7 +70,7 @@ function draw(){
       if(r.status==="postponed")h+='<button class="s" data-do="unpostpone">إلغاء التأجيل</button>';
       h+=ev.map(e=>'<div class="li"><span>'+TYPES[e.type].split(" (")[0]+" · "+esc(e.player)+(e.assist?" (صناعة "+esc(e.assist)+")":"")+" · "+esc(e.team)+(e.minute!=null?" · "+Number(e.minute)+"'":"")+'</span><button class="s" data-del="'+e.k+":"+e.i+'">حذف</button></div>').join("")+'</section>';
     }else{
-      h+='<section><h2>ماتش جديد</h2><form id="nm"><select name="competition">'+opts(Object.keys(COMP),"",x=>COMPNAME[COMP[x]])+'</select><div class="g"><input name="home" list="tm" placeholder="الفريق الأول" required><input name="away" list="tm" placeholder="الفريق التاني" required></div><input name="date" type="date" title="اختياري"><datalist id="tm">'+[...new Set(teams().map(k=>k.split("|")[1]))].map(n=>'<option value="'+esc(n)+'">').join("")+'</datalist><button>أضف الماتش</button></form></section><section>'
+      h+='<section><h2>ماتش جديد</h2><form id="nm"><select name="competition">'+opts(Object.keys(COMP).filter(x=>COMP[x]!=="pro"),"",x=>COMPNAME[COMP[x]])+'</select><div class="g"><input name="home" list="tm" placeholder="الفريق الأول" required><input name="away" list="tm" placeholder="الفريق التاني" required></div><input name="date" type="date" title="اختياري"><datalist id="tm">'+[...new Set(teams().map(k=>k.split("|")[1]))].map(n=>'<option value="'+esc(n)+'">').join("")+'</datalist><button>أضف الماتش</button></form></section><section>'
         +[...matches].sort((a,b)=>b.data.date.localeCompare(a.data.date)).map(r=>'<div class="li"><span>'+esc(r.data.home)+" × "+esc(r.data.away)+"<br><small><bdi>"+esc(r.data.date)+"</bdi>"+(r.status==="live"?" · 🔴 مباشر":r.status==="postponed"?" · متأجل":!r.data.date?" · لم يحدد":"")+'</small></span><button class="s" data-open="'+r.id+'">فتح</button></div>').join("")+'</section>';
     }
   }else if(tab==="squad"){
