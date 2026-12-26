@@ -1,0 +1,1 @@
+{"dependencies":{"pg":"^8.13.0"},"description":"دوري نجوم الإسكندرية للهواة — static preview + AI assistant serverless API (Vercel)","engines":{"node":">=18"},"name":"alexandria-league-preview","private":true,"version":"1.0.0"}
