@@ -37,10 +37,14 @@ Deno.serve(async (req) => {
     return json({ message: "اتسجل التأكيد، والإجراء جاهز للتنفيذ من لوحة التحكم." });
   }
 
-  const keys = [Deno.env.get("NVIDIA_API_KEYS") || "", Deno.env.get("NVIDIA_API_KEY") || "",
-    Deno.env.get("NVIDIA_API_KEY_2") || "", Deno.env.get("NVIDIA_API_KEY_3") || ""]
-    .join(",").split(",").map((k) => k.trim()).filter(Boolean);
-  if (!keys.length) return json({ message: "المساعد لسه ما اتفعّلش: حط NVIDIA_API_KEY في أسرار Supabase Edge Functions." }, 503);
+  const envKeys = (names: string[]) => names.flatMap((n) => (Deno.env.get(n) || "").split(",")).map((k) => k.trim()).filter(Boolean);
+  const providers = [
+    ...envKeys(["GROQ_API_KEYS","GROQ_API_KEY"]).map((k) => ({ name: "groq", url: "https://api.groq.com/openai/v1/chat/completions", model: "qwen/qwen3.8-27b", key: k })),
+    ...envKeys(["NVIDIA_API_KEYS","NVIDIA_API_KEY","NVIDIA_API_KEY_2","NVIDIA_API_KEY_3"]).map((k) => ({ name: "nvidia", url: "https://integrate.api.nvidia.com/v1/chat/completions", model: "qwen/qwen4-35b-a3b", key: k })),
+    ...envKeys(["GEMINI_API_KEYS","GEMINI_API_KEY","GOOGLE_API_KEY"]).map((k) => ({ name: "gemini", url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", model: "gemini-3.5-flash", key: k })),
+    ...envKeys(["AGNES_API_KEYS","AGNES_API_KEY"]).map((k) => ({ name: "agnes", url: "https://apihub.agnes-ai.com/v1/chat/completions", model: "agnes-3.0-flash", key: k })),
+  ];
+  if (!providers.length) return json({ message: "المساعد لسه ما اتفعّلش: حط مفتاح واحد على الأقل في أسرار Supabase Edge Functions." }, 503);
   const msgs = (Array.isArray(body.messages) ? body.messages : []).slice(-12)
     .filter((m: any) => ["user","assistant"].includes(m?.role) && clean(m.content))
     .map((m: any) => ({ role: m.role, content: clean(m.content) }));
@@ -65,22 +69,21 @@ Deno.serve(async (req) => {
   ].filter(Boolean).join("\n");
 
   let text = "", model = "";
-  // Race every model x key combo (capped), first valid reply wins, failures skipped.
-  const combos = MODELS.flatMap((m) => keys.map((k) => ({ m, k }))).slice(0, 6);
+  // Race all provider/key combos, fastest valid reply wins, failures skipped.
   try {
-    const winner = await Promise.any(combos.map(async ({ m, k }) => {
-      const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
-        method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + k },
-        body: JSON.stringify({ model: m, messages: [{ role: "system", content: system }, ...msgs], temperature: 0.4, max_tokens: 700, chat_template_kwargs: { enable_thinking: false } }),
+    const winner = await Promise.any(providers.slice(0, 8).map(async (pr) => {
+      const r = await fetch(pr.url, {
+        method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + pr.key },
+        body: JSON.stringify({ model: pr.model, messages: [{ role: "system", content: system }, ...msgs], temperature: 0.4, max_tokens: 700, chat_template_kwargs: { enable_thinking: false } }),
         signal: AbortSignal.timeout(30000) });
-      if (!r.ok) throw new Error(m + " HTTP " + r.status);
+      if (!r.ok) throw new Error(pr.name + " HTTP " + r.status);
       const j = await r.json();
       const t = j?.choices?.[0]?.message?.content || "";
-      if (!t) throw new Error(m + " empty");
-      return { t, m };
+      if (!t) throw new Error(pr.name + " empty");
+      return { t, m: pr.name + "/" + pr.model };
     }));
     text = winner.t; model = winner.m;
-  } catch { /* all combos failed */ }
+  } catch { /* all providers failed */ }
   if (!text) return json({ message: "الموديلات مش متاحة دلوقتي، جرّب تاني." }, 502);
 
   let reply = text.trim(), proposal = null;
