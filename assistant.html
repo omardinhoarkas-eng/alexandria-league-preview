@@ -44,13 +44,11 @@ async function send(text){
   if(busy)return;busy=true;$("#send").disabled=true;add("me",text);history.push({role:"user",content:text});
   const wait=add("bot","بفكّر…");
   try{
-    const r=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({admin,context,messages:history,conversationId:convId})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok){wait.textContent=j.message||"المساعد مش متاح دلوقتي، جرّب تاني بعد شوية.";return}
+    const {data:j,error}=await sb.functions.invoke("league-assistant",{body:{context,messages:history,conversationId:convId}});
+    if(error||!j||!j.reply){wait.textContent=(j&&j.message)||"المساعد مش متاح دلوقتي، جرّب تاني بعد شوية.";return}
     convId=j.conversationId||convId;wait.textContent=j.reply;history.push({role:"assistant",content:j.reply});
     if(j.proposal)proposal(j.proposal);
-  }catch(e){wait.textContent="المساعد بيشتغل من نسخة Vercel بس، افتحه من هناك."}
+  }catch(e){wait.textContent="ما وصلش للمساعد، جرّب تاني."}
   finally{busy=false;const b=$("#send");if(b)b.disabled=false}
 }
 function proposal(p){
@@ -60,11 +58,9 @@ function proposal(p){
   const[yes,no]=c.querySelectorAll("button");
   no.onclick=()=>{c.innerHTML="<p>اترفض، ما اتنفذش حاجة.</p>"};
   yes.onclick=async()=>{yes.disabled=no.disabled=true;
-    try{const r=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({admin,conversationId:convId,action:{type:p.type,summary:p.summary,payload:p.payload},confirmed:true})});
-      const j=await r.json().catch(()=>({}));
-      c.innerHTML="<p>"+esc(r.ok?(j.message||"اتسجل التأكيد."):("ما اتسجلش: "+(j.message||r.status)))+"</p>";
-    }catch(e){c.innerHTML="<p>ما وصلش للسيرفر، جرّب من نسخة Vercel.</p>"}};
+    try{const {data:j,error}=await sb.functions.invoke("league-assistant",{body:{conversationId:convId,action:{type:p.type,summary:p.summary,payload:p.payload},confirmed:true}});
+      c.innerHTML="<p>"+esc(!error?(j.message||"اتسجل التأكيد."):("ما اتسجلش: "+((j&&j.message)||error.message)))+"</p>";
+    }catch(e){c.innerHTML="<p>ما وصلش للسيرفر، جرّب تاني.</p>"}};
 }
 load();
 </script></body></html>
