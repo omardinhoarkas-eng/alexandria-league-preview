@@ -492,6 +492,19 @@ html[lang="en"] [data-arg="pro"]::after{content:"Soon"}
 .mc-goals{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;margin-top:.6rem;padding-top:.5rem;border-top:1px solid var(--border);font-size:.68rem;color:var(--dim);text-align:center}.mc-goals i{font-style:normal;opacity:.6}
 .soon-card{margin-top:1.25rem}
 </style>
+<style>
+.mtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;margin-top:.6rem;padding:.25rem;background:var(--surface);border-radius:999px}
+.mtabs button{display:flex;align-items:center;justify-content:center;gap:.35rem;padding:.45rem;border-radius:999px;font-weight:600;color:var(--dim)}
+.mtabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}.mtabs small{font-size:.65rem;opacity:.75}
+.pulse{width:.5rem;height:.5rem;border-radius:50%;background:currentColor;opacity:.4}.pulse.on{background:#f04448;opacity:1;animation:beat 1.2s infinite}@keyframes beat{50%{opacity:.25}}
+.tsel{width:100%;margin-top:.5rem;padding:.5rem .75rem;font:inherit;font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:.8rem}
+.daybar{display:flex;align-items:center;gap:.25rem;margin-top:.5rem;background:var(--surface);border-radius:.9rem;padding:.3rem}
+.dscroll{display:flex;gap:.3rem;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.dscroll button{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:2.8rem;padding:.2rem .7rem;border-radius:.7rem;font-size:.65rem;line-height:1.5;color:var(--dim)}
+.dscroll b{font-size:.8rem;color:var(--text)}.dscroll button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}.dscroll button[aria-pressed="true"] b{color:var(--on-accent)}
+.arw,.cal{display:grid;place-items:center;width:2rem;height:2.8rem;flex:0 0 auto}.arw:disabled{opacity:.25}
+.cal{position:relative;color:var(--accent)}.dpick{position:absolute;inset:0;opacity:0;width:100%}.dpick::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -663,7 +676,7 @@ const S={
   selectedDay:todayKey(), statusFilter:"all",
   favComps:new Set(), favTeams:new Set(), collapsed:new Set(),
   standingsComp:"alex", statsComp:"alex", statsTab:"goals", newsComp:null,
-  mf:"", teamTab:"overview", openComp:null, compTab:"matches", openTeam:null, teamReturn:"standings",
+  mf:"", mt:null, day:null, teamTab:"overview", openComp:null, compTab:"matches", openTeam:null, teamReturn:"standings",
   sheet:null, sheetMatch:null, sheetTab:"details", sheetPlayer:null, calCursor:null,
 };
 const t=()=>DICT[S.lang];
@@ -893,26 +906,39 @@ function scoreCard(m){
     +(show&&(h||g)?'<span class="mc-goals"><span>'+h+'</span><i>⚽</i><span>'+g+'</span></span>':"")+'</button>';
 }
 function matchesView(){
-  const ar=S.lang==="ar", L=(x,y)=>ar?x:y, comp=compById("alex");
-  const names=teamsOf("alex").map(x=>x.name), fav=n=>S.favTeams.has("alex|"+n);
-  if(S.mf&&S.mf!=="fav"&&!names.includes(S.mf))S.mf="";
-  const list=matchesOf("alex").filter(m=>!S.mf||(S.mf==="fav"?fav(m.home)||fav(m.away):m.home===S.mf||m.away===S.mf));
-  const chip=(v,inner,label)=>'<button type="button" data-action="mf" data-arg="'+esc(v)+'" aria-pressed="'+(S.mf===v)+'">'+inner+'<span>'+esc(label)+'</span></button>';
-  let h='<div class="teams-strip">'+chip("",'<i>⚽</i>',L("كل الفرق","All teams"))+chip("fav",'<i>★</i>',L("فرقي","Following"))
-    +names.map(n=>chip(n,crest(teamOf("alex",n),40),n)).join("")+'</div>';
+  const ar=S.lang==="ar", L=(x,y)=>ar?x:y, loc=ar?"ar-EG":"en-GB", today=todayKey();
+  const names=teamsOf("alex").map(x=>x.name), all=matchesOf("alex").filter(m=>!S.mf||m.home===S.mf||m.away===S.mf);
+  const sets={live:all.filter(m=>m.live),results:all.filter(m=>m.finished&&!m.live),next:all.filter(m=>!m.finished&&!m.live)};
+  const tab=S.mt||(sets.live.length?"live":"results"), list=sets[tab];
+  let h='<div class="mtabs" role="tablist">'+[["live",L("مباشر","Live")],["results",L("النتائج","Results")],["next",L("القادمة","Upcoming")]]
+    .map(([v,l])=>'<button type="button" role="tab" data-action="mt" data-arg="'+v+'" aria-selected="'+(tab===v)+'">'+(v==="live"?'<i class="pulse'+(sets.live.length?" on":"")+'"></i>':"")+l+'<small>'+sets[v].length+'</small></button>').join("")+'</div>'
+    +'<select class="tsel" aria-label="'+L("الفريق","Team")+'"><option value="">'+L("كل الفرق","All teams")+'</option>'+names.map(n=>'<option'+(S.mf===n?" selected":"")+'>'+esc(n)+'</option>').join("")+'</select>';
   const block=(title,ms)=>ms.length?'<h2 class="feed-h">'+title+'</h2>'+ms.map(scoreCard).join(""):"";
-  const open=list.filter(m=>!m.finished&&!m.live), today=todayKey();
-  h+=block('<span class="lv">● '+L("بتتلعب دلوقتي","Playing now")+'</span>',list.filter(m=>m.live));
-  h+=block(L("المباريات القادمة","Next matches"),open.filter(m=>m.state!=="postponed"&&(!m.date||m.date>=today)).sort((x,y)=>(x.date||"9").localeCompare(y.date||"9")));
-  h+=block(L("في انتظار النتيجة","Awaiting result"),open.filter(m=>m.state!=="postponed"&&m.date&&m.date<today));
-  h+=block(L("مباريات متأجلة","Postponed"),open.filter(m=>m.state==="postponed"));
-  const done=list.filter(m=>m.finished&&!m.live);
-  for(const d of [...new Set(done.map(m=>m.date))].sort((x,y)=>y.localeCompare(x)))
-    h+=block(d?esc(fmtDay(d)):L("نتائج سابقة","Earlier results"),done.filter(m=>m.date===d));
-  if(!list.length)h+='<p class="empty-box">'+(S.mf==="fav"?L("دوس على النجمة في صفحة أي فريق عشان ماتشاته تظهر هنا.","Follow a team from its page to see its matches here."):MATCHES.length?L("مفيش ماتشات للفريق ده لسه.","No matches for this team yet."):L("بنحمّل الماتشات…","Loading matches…"))+'</p>';
-  if(S.mf&&S.mf!=="fav")h+='<button type="button" class="btn-ghost" data-action="open-team" data-arg="alex|'+esc(S.mf)+'">'+L("صفحة ","Team page: ")+esc(S.mf)+'</button>';
-  if(!S.mf)h+=COMPS.filter(c=>c.soon).map(c=>competitionSection(c,[])).join("")+registerCta();
-  return h;
+  const empty=x=>'<p class="empty-box">'+(MATCHES.length?x:L("بنحمّل الماتشات…","Loading matches…"))+'</p>';
+  if(tab==="live"){
+    if(list.length)return h+list.map(scoreCard).join("");
+    const nx=sets.next.filter(m=>m.date>=today).sort((x,y)=>x.date.localeCompare(y.date))[0];
+    return h+empty(L("مفيش ماتشات شغالة دلوقتي. أول ما ماتش يبدأ هيظهر هنا لوحده.","No match is being played right now. It will appear here when one kicks off."))+block(L("الماتش الجاي","Next match"),nx?[nx]:[]);
+  }
+  /* day bar: only days that actually have matches in this tab, plus any date picked in the calendar */
+  const days=[...new Set(list.map(m=>m.date).filter(Boolean))].sort(), day=S.day;
+  if(day&&!days.includes(day)){days.push(day);days.sort()}
+  const at=day?days.indexOf(day):-1;
+  const step=(d,icn,label)=>'<button type="button" class="arw" data-action="day" data-arg="'+(d||"")+'" aria-label="'+label+'"'+(d?"":" disabled")+'>'+icon(icn,18)+'</button>';
+  const prev=day?days[at-1]:days[days.length-1], nxt=day?days[at+1]:days[0];
+  const pill=d=>{const x=new Date(d+"T00:00:00");return '<button type="button" data-action="day" data-arg="'+d+'" aria-pressed="'+(day===d)+'"><span>'+(d===today?t().today:new Intl.DateTimeFormat(loc,{weekday:"short"}).format(x))+'</span><b>'+new Intl.DateTimeFormat(loc,{day:"numeric",month:"short"}).format(x)+'</b></button>'};
+  h+='<div class="daybar">'+step(prev,ar?"chevR":"chevL",L("اليوم السابق","Previous day"))
+    +'<div class="dscroll"><button type="button" data-action="day" data-arg="all" aria-pressed="'+!day+'"><b>'+L("كل الأيام","All days")+'</b></button>'+days.map(pill).join("")+'</div>'
+    +step(nxt,ar?"chevL":"chevR",L("اليوم التالي","Next day"))
+    +'<label class="cal" aria-label="'+esc(t().pickDate)+'">'+icon("calendar",18)+'<input type="date" class="dpick" value="'+(day||"")+'"></label></div>';
+  const shown=day?list.filter(m=>m.date===day):list;
+  if(!shown.length)return h+empty(day?L("مفيش ماتشات في اليوم ده.","No matches on this day."):tab==="next"?L("مفيش ماتشات متحددة لسه.","No matches scheduled yet."):L("مفيش نتائج لسه.","No results yet."));
+  const byDay=(ms,desc)=>[...new Set(ms.map(m=>m.date))].sort((x,y)=>!x?1:!y?-1:desc?y.localeCompare(x):x.localeCompare(y))
+    .map(d=>block(d?esc(fmtDay(d)):L("من غير تاريخ","No date"),ms.filter(m=>m.date===d))).join("");
+  if(tab==="results")return h+byDay(shown,true);
+  const late=m=>m.state!=="postponed"&&m.date&&m.date<today;
+  return h+byDay(shown.filter(m=>m.state!=="postponed"&&!late(m)),false)
+    +block(L("مؤجلة","Postponed"),shown.filter(m=>m.state==="postponed"))+block(L("في انتظار النتيجة","Awaiting result"),shown.filter(late));
 }
 /* ---------------- competition switcher / standings / stats ---------------- */
 function readableOn(hex){
@@ -1377,7 +1403,7 @@ function paint(){
   else if(S.sheet==="player"&&S.sheetPlayer)sheet=playerSheet(S.sheetPlayer);
   else if(S.sheet==="calendar")sheet=calendarSheet();
   else if(S.sheet==="register")sheet=registerSheet();
-  const key=[S.view,S.homeTab,S.selectedDay,S.statusFilter,S.standingsComp,S.statsComp,S.statsTab,S.compTab,S.openComp,S.openTeam,S.teamTab,S.newsComp,S.mf,S.lang].join("|");
+  const key=[S.view,S.homeTab,S.selectedDay,S.statusFilter,S.standingsComp,S.statsComp,S.statsTab,S.compTab,S.openComp,S.openTeam,S.teamTab,S.newsComp,S.mf,S.mt,S.day,S.lang].join("|");
   const app=document.getElementById("app");
   const first=lastKey===null, changed=key!==lastKey;
   app.className=(first?"first ":"")+(S.sheet&&S.sheet===lastSheet?"still":"");
@@ -1407,7 +1433,8 @@ document.addEventListener("click",e=>{
     case "home-tab": S.homeTab=arg; break;
     case "day-offset": S.selectedDay=offsetKey(Number(arg)); break;
     case "shift-day": shiftSelectedDay(Number(arg)); break;
-    case "mf": S.mf=arg; break;
+    case "mt": S.mt=arg; S.day=null; break;
+    case "day": S.day=arg==="all"?null:arg; break;
     case "status-filter": S.statusFilter=arg; break;
     case "collapse": S.collapsed.has(arg)?S.collapsed.delete(arg):S.collapsed.add(arg); break;
     case "fav-comp": S.favComps.has(arg)?S.favComps.delete(arg):S.favComps.add(arg); el.classList.add("star-pop"); break;
@@ -1494,6 +1521,10 @@ document.addEventListener("submit",async e=>{
   render();
 });
 document.addEventListener("click",e=>{if(e.target.closest('[data-arg="pro"]'))e.stopImmediatePropagation()},true);
+document.addEventListener("change",e=>{
+  if(e.target.matches(".tsel")){S.mf=e.target.value;S.day=null;render()}
+  if(e.target.matches(".dpick")){S.day=e.target.value||null;render()}
+});
 /* ---------------- live data ---------------- */
 async function loadData(){
   const [m,p]=await Promise.all([sb.from("matches").select("*").order("id"),sb.from("players").select("*")]);
@@ -1529,7 +1560,7 @@ document.addEventListener("click",e=>{
 });
 const calm=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const snap=()=>({sheet:S.sheet,match:S.sheetMatch,day:S.selectedDay,
-  page:[S.view,S.homeTab,S.selectedDay,S.statusFilter,S.standingsComp,S.statsComp,S.statsTab,S.compTab,S.openComp,S.openTeam,S.teamTab,S.newsComp,S.mf,S.lang].join("|"),
+  page:[S.view,S.homeTab,S.selectedDay,S.statusFilter,S.standingsComp,S.statsComp,S.statsTab,S.compTab,S.openComp,S.openTeam,S.teamTab,S.newsComp,S.mf,S.mt,S.day,S.lang].join("|"),
   pos:["matches","standings","stats","news","account"].indexOf(S.view)*100+["all","favourites","competitions"].indexOf(S.homeTab)*10+["matches","standings","stats","teams","rules"].indexOf(S.compTab)+["overview","matches","squad","table","news"].indexOf(S.teamTab)});
 /* crests and score fly between the list row and the match sheet */
 function tag(root){
